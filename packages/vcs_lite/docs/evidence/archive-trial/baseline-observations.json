@@ -1,0 +1,9 @@
+{
+  "kind": "baseline_observations_not_archive_acceptance",
+  "missing_entry_forgotten_after_deselect": true,
+  "note_bytes_preserved_after_deselect": true,
+  "hypothetical_unknown_metadata_dropped_on_roundtrip": true,
+  "controlled_save_failure_leaves_model_settings_and_views_inconsistent": true,
+  "production_code_changed": false,
+  "personal_data_used": false
+}

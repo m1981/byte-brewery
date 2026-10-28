@@ -1,0 +1,2 @@
+3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]
+/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/src/vcs_lite/core/settings.py

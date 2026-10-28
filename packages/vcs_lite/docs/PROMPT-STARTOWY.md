@@ -1,3 +1,7 @@
+## Punkt wejścia gałęzi próby — 2026-10-28
+
+W tym worktree prowadzimy odizolowaną próbę SDLC. Najpierw przeczytaj `docs/PROBA-ARCHIWIZACJI.md`: zakres zgody, rejestr zmian, dowody P0 i następny przyrost. Oryginalny checkout pozostaje osobno; nie używaj osobistych ustawień aplikacji. Poniższe historyczne listy funkcji nie zastępują punktu wznowienia próby.
+
 Kontynuujemy projekt vcs-lite (lekki panel gita w Tkinterze na macOS) w ~/PycharmProjects/byte-brewery/packages/vcs_lite.
 
 Zanim cokolwiek zrobisz, przeczytaj:
