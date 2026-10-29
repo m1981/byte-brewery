@@ -1,8 +1,8 @@
 # Próba zmiany SDLC — rejestr i punkt wznowienia
 
-Zaktualizowano: 2026-10-29. Status: **P0/P1/P2 wykonane technicznie; następne P3/P4 i ocena całej próby. Odbiór U pozostaje otwarty.**
+Zaktualizowano: 2026-10-29. Status: **P0–P2 wykonane technicznie; P3 rozpoczyna nowy wykonawca bez historii rozmowy. P4 i odbiór U otwarte.**
 
-**Bieżący punkt wznowienia:** wynik P2 i „Wnioski dla celu głównego” na końcu tego pliku. Zachowana B1: trial-archive-b1. Dostawa P2: lokalny tag trial-archive-p2 (tworzony wraz z końcowym commitem); 783 testy dokładnego indeksu passed, R bez blokerów. Historyczne „następne kroki” poniżej opisują chwilę ich zapisania i nie zastępują tego punktu.
+**Bieżący punkt wznowienia:** „Kontrakt P3 — wykonanie przez nowego agenta” na końcu tego pliku. Zachowane B1: trial-archive-b1 / 5dafd1e; P2: trial-archive-p2 / ea81d9c, 783 testy dokładnego indeksu passed. Historyczne „następne kroki” niżej nie zastępują bieżącego zlecenia. P3 ma być wykonane i niezależnie ocenione przed P4.
 
 ## Zamiar i upoważnienie
 
@@ -219,3 +219,37 @@ W oknie: **Repozytoria… → Archiwum… → wybierz alpha → Archiwizuj → w
 **ARC-DA11 / decyzja agenta:** wnioski przekazać do już zaplanowanych E3–E5 i zakończyć próbę po P3/P4 oraz jednej rundzie korekt, bez tworzenia N4, systemu śledzenia dla samej próby czy kolejnego API. Powód: archiwizacja jest narzędziem badania kontroli zmian, a nie nowym celem projektu.
 
 **Otwarte:** A — P3/P4: pełne przełączenie testowych kohort, uzgodnienie poleceń w toku i usunięcie zbędnego przejściowego kodu/flagi z testami i R; potem zbiorczy wynik również z ograniczeniami. U — ocena wyglądu/użyteczności i progi narzutu przed ich użyciem jako bramki; odbiór całej próby pozostaje osobny. A — po próbie powrót do pozostałego E3, potem E4/E5 zgodnie z nadrzędnym PLAN. N1–N3 nie uzyskały odbioru przez samo wykonanie P2.
+
+
+## Kontrakt P3 — wykonanie przez nowego agenta, 2026-10-29
+
+**ARC-Z21 / źródło zlecenia:** U: „Ty bedziesz wiedzial jak to zrobic bo pamietasz. Przemysl czy mozemy to dac subagentowi bez specjalnej wiedzy o procesie?”, następnie „wykonaj Dalej”. Przyjęta metoda: nowy wykonawca bez historii rozmowy wykonuje P3 z repozytorium i punktu wejścia; osobny R ocenia wynik przed P4. U wcześniej upoważnił lokalne zmiany w gałęzi próby. Nie jest to odbiór P2/P3 ani zgoda na push, produkcję i osobiste ustawienia. Przesłany zrzut P2 pokazał czytelny układ bez zauważonych przez A problemów blokujących; sam zrzut nie jest jawnym odbiorem U.
+
+**Cel P3:** doprowadzić obie testowe kohorty do kompletnej migracji i włączonej archiwizacji, rozliczyć znane operacje oczekujące i przedstawić sprawdzalny dowód gotowości do P4. **Cel doświadczenia:** ustalić, czy nowy kompetentny wykonawca potrafi wykonać przyrost korzystając z zapisanych reguł i zamiaru, bez pamięci poprzednika.
+
+**Zakres i granice:** wyłącznie P3, w obecnym worktree produktu, na nowych izolowanych fixture. Nie zmieniać działającego demo P2, na którym użytkownik mógł już wykonać ręczne próby. Nie usuwać jeszcze flagi ani starej implementacji — to P4. Nie zmieniać process.yaml, nie budować ogólnego systemu wdrożeń, kolejki poleceń ani produkcyjnego CLI. Jeżeli istniejące operacje wystarczą, przyrost może polegać na odtwarzalnej procedurze, sprawdzeniu gotowości i testach; nowy kod domeny nie jest obowiązkowym celem. Minimalne rozszerzenie uzasadnić wymaganiem i listą wpływu przed kodem. Schemat i zachowane tagi B1/P2 pozostają historyczne.
+
+### Oczekiwane wyniki, zapisane przed wykonaniem
+
+| ID | Warunek i oczekiwanie |
+|---|---|
+| P3-01 | Nowe fixture odtwarzają punkt startowy P2: pilot on, kontrola off, retired=true, migracja częściowa, wpisy aktywne/archiwalne i notatki. Po wykonaniu P3 obie wskazane kohorty mają ekspozycję on, retired=true, brak zaległej migracji oraz katalog obejmujący wszystkie bieżące wpisy aktywne i archiwalne z prawidłowymi tożsamościami. Sama pusta kolejka nie wystarcza, jeśli brakuje nowo dodanego wpisu. Nazwy/ścieżki, notatki i skutki wcześniej wykonanych poleceń są zachowane. |
+| P3-02 | Znane operacje w toku mają jawną listę zamiarów i wynik końcowy: stary wybór próbujący zapomnieć wpis odmawia; archiwizacja z utraconym potwierdzeniem odtwarza receipt; późniejsze restore nie jest cofnięte przez retry starego ID; nowe polecenie ze starą migawką odmawia i wymaga świadomego odświeżenia. Po rozliczeniu brak nierozstrzygniętej pozycji w tej liście. Nie deklarować wykrywania wszystkich poleceń nieznanych procesów ani trwałego odtwarzania ID z zamkniętego UI — produkt tego nie ma. |
+| P3-03 | Przerwanie lub błąd między krokami/kohortami nie daje fałszywego globalnego sukcesu i nie cofa już poprawnych danych. Wynik częściowy identyfikuje stan każdej kohorty; ponowienie po usunięciu przyczyny prowadzi do P3-01 bez podwójnych skutków. Nie wymaga się transakcji atomowej między dwoma plikami ustawień. Granice współbieżności i warunek wstrzymania innych zapisów przy końcowym pomiarze są jawne. |
+| P3-04 | Ocena gotowości wykrywa konfigurację off, niekompletny katalog/postęp, brakującą/niepoprawną kohortę i nierozliczone znane polecenie. Raport identyfikuje kod, schemat, pliki danych i konfigurację wraz z rewizją/hashami. Zmiana danych/konfiguracji po pass unieważnia zastosowanie starego dowodu; kontrolowany przypadek negatywny jest zapisany, a nowy pass wymaga ponownej weryfikacji. Nie utożsamiać snapshotu raportu z wieczystym stanem systemu. |
+| P3-05 | Na końcowych danych obu kohort rzeczywisty model/UI umożliwia archive/restore, a stare wejście dalej odmawia. Zachować wynik kompatybilności magazynu B1 na danych zapisanych przez przełączone P3 i granicę B0; jawnie wskazać, że test magazynu nie uruchamia całego GUI B1. Rollback wyłącza ekspozycję na kopii, zachowuje politykę/dane; nie stosować starego backupu jako domyślnie bezstratnego powrotu. |
+| P3-06 | Drugi wykonawca dostarcza rejestr zmian, dowody i jednoznaczny punkt wznowienia dla P4; źródła i testy przeglądu odpowiadają dostawie. Wynik techniczny oraz wynik przekazania pracy oceniane osobno; nie nadawać odbioru U. |
+
+**DoD P3:** powiązane REQ/DES/AT w dotychczasowych dokumentach produktu i lista wpływu przed kodem; zachowaniowy RED dla nowych kontroli, GREEN oraz czułość na co najmniej błędne uznanie gotowości/stary dowód; odtwarzalne wykonanie P3-01–05 na rzeczywistym magazynie; pełna regresja dokładnego indeksu; niezależny R bez otwartych blokerów; zapisany wynik i ograniczenia P3-06. Przy zmianie samych dowodów po regresji wystarczy wykazać tożsamość kodu/testów i ponowić adekwatne kontrole dokumentacji. B1/P2 bez przesuwania tagów; dostawę P3 zachować osobnym lokalnym commitem/tagiem po recenzji. Brak nowego wyglądu oznacza brak potrzeby kolejnej makiety. Nie znosi to testu dostępności operacji w obu kohortach.
+
+### Sposób przekazania i obserwacji
+
+**ARC-DA12 / decyzja agenta:** wykonawca otrzyma `fork_turns=none`, jedno zlecenie P3, ścieżkę repo i punkt wejścia. W repo znajduje wszystkie oczekiwania i ograniczenia, może czytać źródła nadrzędne wskazane linkami. Nie dostaje ukrytej listy pułapek ani instrukcji rozwiązania. Ma ogólne kompetencje inżynierskie; „bez specjalnej wiedzy” oznacza brak historii projektu, nie brak umiejętności programowania. To celowe wykorzystanie zapisanej wiedzy P0–P2.
+
+Przed kodem wykonawca zapisuje w tym rejestrze krótkie własne rozumienie: cel, obowiązująca reguła, wariant/baza, granice zgody i najbliższa dostawa. Prowadzi krótką listę potrzebnych wyjaśnień i decyzji technicznych oraz czas ścienny pracy; na końcu podaje wykorzystane pliki i brakujące informacje. Nie tworzymy kolejnej ręcznej bazy śledzenia. Test nie ma zatwierdzonego limitu czasu ani liczby plików; aktywny czas człowieka pozostaje niezmierzony.
+
+Root nadzoruje zakres i prowadzi obserwację interwencji. Po przekazaniu nie edytuje równolegle plików produktu ani nie podpowiada implementacji. Każda wiadomość merytoryczna do wykonawcy po starcie trafia do rejestru: powód, treść, czy informacji brakowało w repo. Zwykłe nadanie zadania, narzędziowe zezwolenie sandboxa i wynik odrębnej recenzji rozróżniamy od podpowiedzi z pamięci. Nie ukrywamy zmian kontraktu po starcie.
+
+Osobny R z czystym kontekstem, zorganizowany przez root, oceni finalny materiał, własne próby negatywne, zgodność z P3-01–06 i użyteczność punktu wznowienia. Wykonawca może przygotować commit specyfikacji i kandydat dostawy, ale nie ogłasza własnej niezależnej recenzji. Root organizuje jedną rundę poprawek; konieczna dalsza korekta krytyczna nie może zostać przemianowana na pass dla dotrzymania limitu. P4 nie rozpoczyna się w ramach tego zlecenia.
+
+**Punkt wznowienia:** A-root — zapisać kontrakt i przekazać P3 nowemu wykonawcy; A-wykonawca — specyfikacja, TDD, odtwarzalne wykonanie i raport; R — niezależna recenzja przed lokalną dostawą P3; U — późniejsza ocena całej próby i kosztu. Po ocenie P3 następne P4, następnie końcowa ocena próby i powrót do E3–E5.
