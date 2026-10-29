@@ -253,3 +253,12 @@ Root nadzoruje zakres i prowadzi obserwację interwencji. Po przekazaniu nie edy
 Osobny R z czystym kontekstem, zorganizowany przez root, oceni finalny materiał, własne próby negatywne, zgodność z P3-01–06 i użyteczność punktu wznowienia. Wykonawca może przygotować commit specyfikacji i kandydat dostawy, ale nie ogłasza własnej niezależnej recenzji. Root organizuje jedną rundę poprawek; konieczna dalsza korekta krytyczna nie może zostać przemianowana na pass dla dotrzymania limitu. P4 nie rozpoczyna się w ramach tego zlecenia.
 
 **Punkt wznowienia:** A-root — zapisać kontrakt i przekazać P3 nowemu wykonawcy; A-wykonawca — specyfikacja, TDD, odtwarzalne wykonanie i raport; R — niezależna recenzja przed lokalną dostawą P3; U — późniejsza ocena całej próby i kosztu. Po ocenie P3 następne P4, następnie końcowa ocena próby i powrót do E3–E5.
+
+
+## P3 — zapis wykonawcy przed kodem
+
+**ARC-Z22 / A-wykonawca, 2026-10-29:** odtworzone rozumienie: celem jest sprawdzalne domknięcie przełączenia dwóch testowych plików i przekazanie P4, a równolegle badanie odtwarzalności pracy bez pamięci poprzednika. Obowiązuje trwałe wycofanie zapominania, niezależne od flagi. Baza wykonania 26e1256; B1 5dafd1e i P2 ea81d9c pozostają niezmienne. Zgoda obejmuje lokalny worktree/commity, bez push, instalacji, danych osobistych i P4. Najbliższa dostawa: specyfikacja, testy/procedura i dowody do odrębnego R, dopiero potem tag P3.
+
+**ARC-DA13 / decyzja techniczna przed kodem:** publiczne operacje P2 wystarczają; implementacja procedury pozostaje w katalogu dowodów, bez nowego modułu domeny i UI. Lista wpływu: SettingsStore (CAS/guard/preferencje), ArchiveService (katalog, migracja, receipts), model/MainWindow/ArchiveDialog (dostępność obu kohort), NoteStore (bajty), testy traceability i dokumenty REQ/DES/AT. Nie zmieniam tych kontraktów; kontroluję ich złożenie. Nowa kontrola gotowości musi odrzucać pusty pending z brakującym wpisem; fingerprint obejmie także preferencje i znane zamiary. Jawny krok odświeżenia odrzuconego nowego zamiaru jest decyzją scenariusza, nie automatyczną zgodą na retry.
+
+**Wyjaśnienia:** brak luk wymagających U/root przy odtworzeniu. Historyczne instrukcje UI/testów czytane w świetle aktualnego kontraktu P3. Odczyt i rozpoczęcie pracy około 20:32 UTC; punkt pomiaru przed kodem 20:35:47 UTC. Jest to czas ścienny A, nie aktywny czas U. Root dostał tylko informację o odtworzeniu zakresu; nie otrzymano podpowiedzi rozwiązania. Dalej: commit specyfikacji po kontroli indeksu, zachowaniowy RED.
