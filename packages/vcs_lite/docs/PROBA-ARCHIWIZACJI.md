@@ -1,6 +1,6 @@
 # Próba zmiany SDLC — rejestr i punkt wznowienia
 
-Data: 2026-10-28. Status: **P0 ukończone — izolacja, 693 testy bazowe i dopasowanie przypadku; implementacja nie rozpoczęta**.
+Data: 2026-10-28. Status: **P0 ukończone; P1 w toku — kontrakt zapisany przed kodem**.
 
 ## Zamiar i upoważnienie
 
@@ -65,6 +65,27 @@ Nie używać `uv run vcs-lite` do próby: instalacja edytowalna wskazuje orygina
 - Osobne pliki ustawień mogą reprezentować kohorty konfiguracji, lecz aplikacja nie ma wieloużytkownikowej autoryzacji. Nie będziemy raportować zaliczenia prób obcego użytkownika. Nowe kryteria muszą być wyraźnie oznaczone jako adaptacja, z zachowaniem pierwotnego planu.
 - Migracja dotyczy wpisów obserwowania; notatki pozostają osobnym magazynem. Test restore ma potwierdzić zachowanie ich treści. Nie odtwarzamy nazw zapomnianych przed granicą.
 
+## Kontrakt P1 przed kodem
+
+2026-10-29, polecenie U: „wykoanj Dalej rzetelnie”. Wykonujemy REQ-VCS-047–049 / DES-VCS-081–083 / AT-VCS-071–074. Granica przyrostu: działająca B1 i jej dowody; bez P2–P4, backfillu, poleceń archive/restore ani aktywacji na danych osobistych. Makieta nowych kontrolek należy do P2, bo w P1 dostępne są tylko dotychczasowe kontrolki i komunikaty odmowy; korekta wcześniejszego przypisania makiety do P1 (decyzja agenta ARC-DA08).
+
+| Próba | Wejście / oczekiwanie zapisane przed implementacją |
+|---|---|
+| P1-01 | Legacy repos=[alpha]; load nie zmienia bajtów, save motywu daje schemat 2 i zachowuje wybór. |
+| P1-02 | Schemat 2, active alpha, archived /root/ghost, retired=true, enabled=false, dodatkowe migration/receipts; każda preferencja i restart zachowują archiwum/metadane, ghost poza aktywnymi. |
+| P1-03 | Schemat 3, bool zamiast numeru, zły typ flagi, względna/powtórzona ścieżka, aktywne w archiwum, archiwum bez polityki: jawna odmowa bez nadpisania pliku. |
+| P1-04 | Dwa niezależne odczyty i dwa procesy: pierwszy zapis skuteczny; drugi z tą samą rewizją odmawia. Zajęta blokada daje szybką odmowę. Badamy te konkretne harmonogramy, nie wszystkie możliwe przeploty; także pierwszy zapis nieistniejącego pliku i ponowienie po odczycie. Odmowa zajętości w lokalnym teście ma wrócić w czasie poniżej 1 s. |
+| P1-05 | Wstrzyknięty błąd os.replace: stare bajty, rewizja i dane modelu bez zmian; plik tymczasowy posprzątany; poprawione ponowienie może przejść. |
+| P1-06 | Stary wybór usuwa ghost przed granicą; po activate_archive_policy odmawia. Także żądanie z odczytem sprzed aktywacji i po rzeczywistym disable_archive_exposure(expected) na fixture z enabled=true; żadne usunięcie nie dochodzi do zapisu. |
+| P1-07 | Próby wyczyszczenia archiwum, zmiany rootdir po polityce, cofnięcia retired lub usunięcia dodatkowych metadanych zwykłym save: odmowa. |
+| P1-08 | set_repos i wszystkie trzy preferencje przy błędzie zachowują pamięć; UI pokazuje błąd, dialog nie zamyka się, wybory kontrolek odpowiadają modelowi. |
+| P1-09 | Sterowany callback operacji Git po wyłączeniu repo oraz po ponownym dodaniu tej samej nazwy: brak KeyError, brak odświeżenia nowego RepoView i brak dalszej operacji on_success. |
+| P1-10 | Zapis pliku fixture przez niezależnego producenta schematu 2; B1 czyta i zapisuje preferencje bez utraty danych. Procedura odrzuca B0, zachowuje B1 jako rzeczywisty commit. To nie dowód P2, który jeszcze nie istnieje. |
+
+**DoD P1:** wszystkie powyższe przypadki wykonane, istotne RED z asercji zachowania, regresja produktu, kontrola czułości (pominięcie CAS, strażnika, zachowania danych i kolejności zapisu), niezależny przegląd bez otwartych uwag blokujących, commit B1 i instrukcja użycia/rollbacku. Odbiór całej próby pozostaje po P4. Miary kosztu U z planu głównego nadal nieustalone — P1 nie deklaruje ich spełnienia.
+
+**Granica ochrony:** współpracujące instancje B1 na lokalnym systemie plików macOS. Przed pierwszym zapisem schematu 2 (także zwykłej preferencji, jeszcze bez aktywacji polityki) zakończyć wszystkie B0 i nie uruchamiać ich na nowym pliku; flock nie zatrzyma B0 ani ręcznego edytora ignorującego blokadę. Nie obiecujemy odporności na utratę zasilania, współdzielony sieciowy system plików ani naprawy historycznie zapomnianych wpisów.
+
 ## Punkt wznowienia
 
 **Wykonano:** P0, niezależne dopasowanie i charakterystykę bazowej operacji; 693/693 testy. **Nie wykonano:** P1–P4, migracji, flag, archiwizacji w UI, kontroli czułości, pomiaru użytkowego ani odbioru.
@@ -72,3 +93,8 @@ Nie używać `uv run vcs-lite` do próby: instalacja edytowalna wskazuje orygina
 **Następny przyrost / A — P1:** zapisać REQ/DES/AT i konkretne wyrocznie dla wpisów obserwowania, przygotować makietę jasno nazwanych archive/restore, następnie TDD wydania zgodności B1: format danych, wspólny zapis, obsługa błędu, ochrona metadanych przez każdy zapis i strażnik starego wejścia. Zachować B1 jako rzeczywisty punkt rollbacku przed P2. P2: kontrolowana ekspozycja i migracja z przerwaniem/ponowieniem; P3/P4: pełne przełączenie, usunięcie przejściowego kodu i ponowna ocena. Zakres technicznego DoD musi zostać dopasowany **przed** kodem, bez wpisywania pass za przypadki nieobecne w aplikacji.
 
 **Otwarte / A:** potwierdzić zachowanie callbacka Git po wyłączeniu repo; ustalić współdzieloną granicę zapisu i wyrocznie P1. **R:** kolejny przegląd konkretnego kontraktu oraz końcowej implementacji, nie powtórny odczyt P0. **U:** ocena użyteczności i odbiór konkretnego wyniku na końcu; nie przypisano domyślnego zatwierdzenia. Pełny DoD próby pozostaje niespełniony.
+
+
+2026-10-29 / ARC-Z09: zapisano kontrakt i wyrocznie P1 przed kodem; źródło zgody powyżej. Następny krok A: niezależny R, commit specyfikacji, testy RED.
+
+2026-10-29 / ARC-Z10: niezależny R `p1_contract_review` wskazał zbyt późną granicę B0 i niejednoznaczności formatu/awarii. Poprawiono przed implementacją: zakaz B0 od pierwszego zapisu schematu 2, pola wymagane i normalizacja w DES-VCS-081, wyłączenie ekspozycji osobną metodą, atomowy punkt zatwierdzenia i skończone harmonogramy. RED początkowy: 36 failed, 1 passed; brak schematu, utrata danych, przyjęcie starych zapisów i zmiana pamięci są porażkami zachowania. Część testów nowego API upadła z powodu brakujących pól/metod — nie liczymy ich jako dowodu czułości. Log red.log zachowany.
