@@ -1,0 +1,45 @@
+{
+  "phase": "P4 technical delivery; user acceptance pending",
+  "candidate_commit": "7e2c1fd0030d5e696846641fcbb0dd257001d2f7",
+  "candidate_manifest_sha256": "218cadd0db10760275c79e0691a1f96486c3a9c0198b43dfeee828c5db70af35",
+  "runtime_tests_scripts_unchanged": true,
+  "regression": {
+    "passed": 800,
+    "seconds": 83.56,
+    "skipped": 0,
+    "exact_index_export": "/tmp/p4-final-index.yIsfxz"
+  },
+  "independent_review": "review/REVIEW-7e2c1fd.md",
+  "review_files": {
+    "REVIEW-7e2c1fd.md": "999740496069cd8589f761528cf316eedbc9a3aa87862a160f2d5ce837b58208",
+    "review_cases.py": "89009e0001c928943d2303554195370b85f6a605977f2fecd5e49b87e9f16e7c",
+    "check_evidence.py": "dc3e99bbd0c3b484b78ada23579d423330385d9295df51a606540da26abdbb6f",
+    "test-transition-audit.json": "05661786e3fa5b28e5079ee3020c25daeec4c6e06b8480c683ca73e5c7b95881",
+    "negative-cases.log": "869c0da4dcea85c2ee3e61b5f96bbd41785e6a38a8e0a54654addfed355d4224",
+    "evidence-check.log": "d75b1a2ae80ad8d9d8e8c9b6f844da79e71124b186dd396e15f05d05521c4354",
+    "selected-tests.log": "357d535aa9d8fc7feff09bd5d58b23377af48beece51d9fb6212298c3a164d6e",
+    "selected-ui.log": "ea76b9b65323a876cd1ccef38d90b3309fe7a32b7e3e7536604210c538a68170",
+    "selected-ui-desktop.log": "09fdcf6f3a39dab8e999bc6d43b701dcd803f7fa013ea861f35281305d6a12e2",
+    "reproduced-trial.log": "eae8abbdcb1e2e88ae448cc7772b23c1acb75961f653d523b068bd86f9e89753",
+    "mutants-run.log": "9262e3181becc2aea1de71ec8512de6c287e5f55fb7fb529352ec8c1591a175f",
+    "CRITERIA.md": "b1fe807eae81338c82ace53f18ac222b55369202ea0c51b30b1c6198462dd18b",
+    "NEGATIVE-PLAN.md": "85747ebddf2d705ba27c02d637e83ccbfaaba5c4027439d6facfd195b545dea4"
+  },
+  "test_transition_correction": {
+    "supersedes_candidate_counts_only": true,
+    "removed": 20,
+    "added": 17,
+    "changed": 16,
+    "unchanged": 650,
+    "audit": "review/test-transition-audit.json"
+  },
+  "resume_sha256": "566088994f0a1950c220300ad4fe91f911603a1535ea282a689e9511f9e733c0",
+  "whole_trial": "partial against full DoD: human cost, full ARC-11 and user acceptance not completed",
+  "final_documentation_check": {
+    "log": "delivery-index-traceability.log",
+    "sha256": "b7456fe1c73277ed8a41d0de67f445660ef54ae8186642ae68ec93519cc7ba5b",
+    "passed": 22,
+    "exact_index_export": "/tmp/p4-delivery-index-_4_jq00y",
+    "unchanged_118_material_files": true
+  }
+}
