@@ -1,0 +1,49 @@
+{
+  "cohorts": {
+    "control": {
+      "candidates": {
+        "B0": {
+          "commit": "c316fb77fe686dee8ecee0849ca1eef2be451843",
+          "compatible": false,
+          "module_sha256": "af5ad3db3aedabe7863f7fc09487aeb64e874204bb6bf11c606d73e43aa954c1",
+          "preserved": false,
+          "refusal_unchanged": false,
+          "refused": false
+        },
+        "B1": {
+          "commit": "5dafd1eec8d2aeb3f774917dba4a62391bd37a3c",
+          "compatible": true,
+          "module_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+          "preserved": true,
+          "refusal_unchanged": true,
+          "refused": true
+        }
+      },
+      "rollback_preserved": true,
+      "source_sha256": "6ad10e3e820c8ea9920c7557ea5399e60c522f97b2ddaeaeec9e1fadfd3c73b0"
+    },
+    "pilot": {
+      "candidates": {
+        "B0": {
+          "commit": "c316fb77fe686dee8ecee0849ca1eef2be451843",
+          "compatible": false,
+          "module_sha256": "af5ad3db3aedabe7863f7fc09487aeb64e874204bb6bf11c606d73e43aa954c1",
+          "preserved": false,
+          "refusal_unchanged": false,
+          "refused": false
+        },
+        "B1": {
+          "commit": "5dafd1eec8d2aeb3f774917dba4a62391bd37a3c",
+          "compatible": true,
+          "module_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+          "preserved": true,
+          "refusal_unchanged": true,
+          "refused": true
+        }
+      },
+      "rollback_preserved": true,
+      "source_sha256": "84344557ef078ffcf2153b8da7f5109bd185d597c7b68528ea14fa2107c030ca"
+    }
+  },
+  "scope": "actual P3 data copies; settings store only, not B1 GUI"
+}

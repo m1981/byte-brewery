@@ -1,0 +1,109 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_r1_invalid_known_intent_returns_partial_report_and_can_resume ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-608/test_r1_invalid_known_intent_r0')
+
+    def test_r1_invalid_known_intent_returns_partial_report_and_can_resume(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        journal = cohorts['control'].parent/'intents.json'
+        initial = json.loads(journal.read_text())
+        damaged = json.loads(journal.read_text())
+        del damaged['legacy']['revision']
+        p3.write_json(journal, damaged)
+>       report = p3.switch(cohorts)
+                 ^^^^^^^^^^^^^^^^^^
+
+/tmp/p3-independent-review/recheck/review_cases.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:240: in switch
+    report = assess(cohorts)
+             ^^^^^^^^^^^^^^^
+/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:153: in assess
+    'bindings_ok': bindings_ok, 'cohorts': states, 'code': code_identity(),
+                                                           ^^^^^^^^^^^^^^^
+/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:40: in code_identity
+    return {str(p.relative_to(PACKAGE)): digest(p) for p in sorted(paths)}
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/check_b1.py')
+other = PosixPath('/private/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite')
+walk_up = False, _deprecated = (), step = 0
+
+    def relative_to(self, other, /, *_deprecated, walk_up=False):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        related to the other path), raise ValueError.
+    
+        The *walk_up* parameter controls whether `..` may be used to resolve
+        the path.
+        """
+        if _deprecated:
+            msg = ("support for supplying more than one positional argument "
+                   "to pathlib.PurePath.relative_to() is deprecated and "
+                   "scheduled for removal in Python {remove}")
+            warnings._deprecated("pathlib.PurePath.relative_to(*args)", msg,
+                                 remove=(3, 14))
+        other = self.with_segments(other, *_deprecated)
+        for step, path in enumerate([other] + list(other.parents)):
+            if self.is_relative_to(path):
+                break
+            elif not walk_up:
+>               raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+E               ValueError: '/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/check_b1.py' is not in the subpath of '/private/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite'
+
+/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/pathlib.py:682: ValueError
+__________ test_r2_missing_refresh_evidence_should_not_get_a_new_pass __________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-608/test_r2_missing_refresh_eviden0')
+
+    def test_r2_missing_refresh_evidence_should_not_get_a_new_pass(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+>       old = p3.switch(cohorts)
+              ^^^^^^^^^^^^^^^^^^
+
+/tmp/p3-independent-review/recheck/review_cases.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:240: in switch
+    report = assess(cohorts)
+             ^^^^^^^^^^^^^^^
+/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:153: in assess
+    'bindings_ok': bindings_ok, 'cohorts': states, 'code': code_identity(),
+                                                           ^^^^^^^^^^^^^^^
+/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:40: in code_identity
+    return {str(p.relative_to(PACKAGE)): digest(p) for p in sorted(paths)}
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/check_b1.py')
+other = PosixPath('/private/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite')
+walk_up = False, _deprecated = (), step = 0
+
+    def relative_to(self, other, /, *_deprecated, walk_up=False):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        related to the other path), raise ValueError.
+    
+        The *walk_up* parameter controls whether `..` may be used to resolve
+        the path.
+        """
+        if _deprecated:
+            msg = ("support for supplying more than one positional argument "
+                   "to pathlib.PurePath.relative_to() is deprecated and "
+                   "scheduled for removal in Python {remove}")
+            warnings._deprecated("pathlib.PurePath.relative_to(*args)", msg,
+                                 remove=(3, 14))
+        other = self.with_segments(other, *_deprecated)
+        for step, path in enumerate([other] + list(other.parents)):
+            if self.is_relative_to(path):
+                break
+            elif not walk_up:
+>               raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+E               ValueError: '/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite/docs/evidence/archive-trial/p3/check_b1.py' is not in the subpath of '/private/tmp/p3-independent-review/recheck/candidate/packages/vcs_lite'
+
+/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/pathlib.py:682: ValueError
+=========================== short test summary info ============================
+FAILED ../../../../tmp/p3-independent-review/recheck/review_cases.py::test_r1_invalid_known_intent_returns_partial_report_and_can_resume
+FAILED ../../../../tmp/p3-independent-review/recheck/review_cases.py::test_r2_missing_refresh_evidence_should_not_get_a_new_pass
+2 failed in 0.24s

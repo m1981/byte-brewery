@@ -1,0 +1,16 @@
+{
+  "ANNEX-1193e5d.md": "ba3206f28faefa704fe15ff0c2e2987489bfbf8a06445e53287af683dcbf4200",
+  "annex-material-sha256.json": "9f6ca265de80968c4a114764499b756480b59a66348c54629c9f7bce219afa44",
+  "recheck/candidate-tests.log": "cbc025097f48b68f9127d3e6818f3f3664ae8a070828c4088ca3d4cf07b83534",
+  "recheck/initial-collection-error.log": "ea61805ba9306157ed838ed90603bbe14b72a8fff1de64cff7a1454ec6d4d34b",
+  "recheck/mutant-copy/docs/evidence/archive-trial/p3/mutant-ignore-catalog.log": "894d24e61b8b39a1e4b39e15dbb4119f6c36148ab18caec9a9345ff36593a784",
+  "recheck/mutant-copy/docs/evidence/archive-trial/p3/mutant-trust-stale-pass.log": "00861580ef8b8db4ad9fee84dd7ab6b6be4a70c5e619efb0443082a16e88d040",
+  "recheck/mutant-copy/docs/evidence/archive-trial/p3/mutants.json": "9b7f4baf5ca291e7b4dc5b2a4ede73da7db1c00d3e7e6686c76ec6f731a901c7",
+  "recheck/mutants.log": "8956f7b0fea9acd86d965fd12195a6a0452595d0b9dcc6caf0f135f0bd104aae",
+  "recheck/path-alias-error.log": "6bc289c7e3c00b35a31f26316432e9c2340a9e3caa3c06af6016ed5db05b5e89",
+  "recheck/reproductions.log": "3c82e1d3305214e6527e81a3191d87bd710aba47bc834df9a486aeefacb40faf",
+  "recheck/review_cases.py": "8d1dd8b17f28103111477f50a8a3f9a7bcd836f49acdcd3f69af6fa0a150de44",
+  "recheck/verification.json": "f680a489156c6d109cdb67e301e81cea52199898afeeef4d6d1e663e543eded3",
+  "recheck/verification.log": "f680a489156c6d109cdb67e301e81cea52199898afeeef4d6d1e663e543eded3",
+  "recheck/verify.py": "2adf8a48a65bbd85eca3dd28d910d809302026a56159049a559beac632e9071b"
+}

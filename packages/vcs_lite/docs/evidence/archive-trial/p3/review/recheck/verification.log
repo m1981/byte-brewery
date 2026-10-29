@@ -1,0 +1,124 @@
+{
+  "source_test_script_config_sha256": {
+    "count": 117,
+    "mismatches": []
+  },
+  "evidence_and_document_sha256": {
+    "count": 43,
+    "mismatches": []
+  },
+  "final_code_equals_manifest": true,
+  "db3_code_equals_final": true,
+  "ready_final_code_equals_current": true,
+  "current_report_applicable": true,
+  "regression_export_mismatches": [],
+  "retained_data": {
+    "control": {
+      "exact_file_set_and_bytes": true,
+      "files": {
+        "settings.json": "7391e6adc34da0c0c1d0eedb44debd9e8fda429b7ab389626e2351c170b1fcaa",
+        "intents.json": "001f514a0f8dfc83cccba88f7fb4b9eeaf7d78aeac04009bea8cd5c33ff10f9c",
+        "notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+      }
+    },
+    "pilot": {
+      "exact_file_set_and_bytes": true,
+      "files": {
+        "settings.json": "b6f61d6d3bd206c0924eff231240fa464e879d8fb34a8a12a2244d57c9a4f1aa",
+        "intents.json": "80cb1d66259b1fcd5f6cd665d73afbe8f91f8a8d7137427c09e1f9da445ab6b1",
+        "notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+      }
+    }
+  },
+  "old_report_inapplicable_after_code_change": true,
+  "extra_invalid_records": [
+    {
+      "kind": "legacy",
+      "field": "revision",
+      "value": false,
+      "partial_then_retry": true
+    },
+    {
+      "kind": "legacy",
+      "field": "resolution",
+      "value": [],
+      "partial_then_retry": true
+    },
+    {
+      "kind": "lost_ack",
+      "field": "id",
+      "value": null,
+      "partial_then_retry": true
+    },
+    {
+      "kind": "lost_ack",
+      "field": "action",
+      "value": {},
+      "partial_then_retry": true
+    },
+    {
+      "kind": "retry_after_restore",
+      "field": "path",
+      "value": "  ",
+      "partial_then_retry": true
+    },
+    {
+      "kind": "stale_new",
+      "field": "revision",
+      "value": [],
+      "partial_then_retry": true
+    }
+  ],
+  "journal_faults": [
+    {
+      "boundary": 1,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 2,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 3,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 4,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 5,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 6,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 7,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 8,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 9,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    },
+    {
+      "boundary": 10,
+      "partial_then_retry": true,
+      "receipts_each": 4
+    }
+  ]
+}

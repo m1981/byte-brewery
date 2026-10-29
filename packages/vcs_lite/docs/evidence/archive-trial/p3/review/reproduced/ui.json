@@ -1,0 +1,18 @@
+{
+  "control": {
+    "actual_composition_root": true,
+    "archive_restore": true,
+    "legacy_refused": true,
+    "manual_visual_acceptance": false,
+    "notes_preserved": true,
+    "settings": "/private/tmp/p3-independent-review/reproduced/ui-copies/control/settings.json"
+  },
+  "pilot": {
+    "actual_composition_root": true,
+    "archive_restore": true,
+    "legacy_refused": true,
+    "manual_visual_acceptance": false,
+    "notes_preserved": true,
+    "settings": "/private/tmp/p3-independent-review/reproduced/ui-copies/pilot/settings.json"
+  }
+}

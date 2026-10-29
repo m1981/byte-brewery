@@ -1,0 +1,54 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_r1_invalid_known_intent_returns_partial_report_and_can_resume ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-599/test_r1_invalid_known_intent_r0')
+
+    def test_r1_invalid_known_intent_returns_partial_report_and_can_resume(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        journal = cohorts['control'].parent/'intents.json'
+        initial = json.loads(journal.read_text())
+        damaged = json.loads(journal.read_text())
+        del damaged['legacy']['revision']
+        p3.write_json(journal, damaged)
+>       report = p3.switch(cohorts)
+                 ^^^^^^^^^^^^^^^^^^
+
+/tmp/p3-independent-review/review_cases.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:213: in switch
+    settle(path)
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:163: in settle
+    delayed = expect_refusal(lambda: store.save(replace(current, revision=item['revision'], repos=())), store)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:140: in expect_refusal
+    operation()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   delayed = expect_refusal(lambda: store.save(replace(current, revision=item['revision'], repos=())), store)
+                                                                          ^^^^^^^^^^^^^^^^
+E   KeyError: 'revision'
+
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:163: KeyError
+__________ test_r2_missing_refresh_evidence_should_not_get_a_new_pass __________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-599/test_r2_missing_refresh_eviden0')
+
+    def test_r2_missing_refresh_evidence_should_not_get_a_new_pass(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        old = p3.switch(cohorts)
+        assert old['ready'] is True
+        journal = cohorts['control'].parent/'intents.json'
+        value = json.loads(journal.read_text())
+        del value['stale_new']['refresh_decision']
+        p3.write_json(journal, value)
+        assert not p3.applicable(old, cohorts)
+        # Desired strengthening: assess must require the evidence settle itself requires.
+>       assert p3.assess(cohorts)['ready'] is False
+E       assert True is False
+
+/tmp/p3-independent-review/review_cases.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../../../../tmp/p3-independent-review/review_cases.py::test_r1_invalid_known_intent_returns_partial_report_and_can_resume
+FAILED ../../../../../../../tmp/p3-independent-review/review_cases.py::test_r2_missing_refresh_evidence_should_not_get_a_new_pass
+2 failed in 0.23s

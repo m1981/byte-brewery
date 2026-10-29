@@ -1,0 +1,8 @@
+{
+  "settings": "/private/tmp/p3-independent-review/reproduced/ui-copies/pilot/settings.json",
+  "archive_restore": true,
+  "legacy_refused": true,
+  "notes_preserved": true,
+  "actual_composition_root": true,
+  "manual_visual_acceptance": false
+}

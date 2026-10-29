@@ -1,0 +1,146 @@
+{
+  "source_test_script_config_sha256": {
+    "count": 117,
+    "mismatches": []
+  },
+  "evidence_and_document_sha256": {
+    "count": 37,
+    "mismatches": []
+  },
+  "current_report_applicable": true,
+  "manifest_code_equals_current": true,
+  "report_code_equals_manifest": true,
+  "index_exists": true,
+  "index_code_mismatches": [],
+  "retained_fixture_mismatches": [],
+  "note_change_invalidates_old_report": true,
+  "reopened_intent_invalidates_old_report": true,
+  "resolved_without_refresh_decision_ready": true,
+  "journal_write_boundary_crashes": [
+    {
+      "boundary": 1,
+      "partial_ready": false,
+      "partial_failures": {
+        "pilot": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 2,
+      "partial_ready": false,
+      "partial_failures": {
+        "pilot": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 3,
+      "partial_ready": false,
+      "partial_failures": {
+        "pilot": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 4,
+      "partial_ready": false,
+      "partial_failures": {
+        "pilot": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 5,
+      "partial_ready": false,
+      "partial_failures": {
+        "pilot": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 6,
+      "partial_ready": false,
+      "partial_failures": {
+        "control": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 7,
+      "partial_ready": false,
+      "partial_failures": {
+        "control": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 8,
+      "partial_ready": false,
+      "partial_failures": {
+        "control": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 9,
+      "partial_ready": false,
+      "partial_failures": {
+        "control": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    },
+    {
+      "boundary": 10,
+      "partial_ready": false,
+      "partial_failures": {
+        "control": "independent journal fault"
+      },
+      "retry_ready": true,
+      "receipts": {
+        "pilot": 4,
+        "control": 4
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+    "vcs_package": "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/src/vcs_lite/__init__.py"
+  }
+}
+invalid journal outcome: KeyError

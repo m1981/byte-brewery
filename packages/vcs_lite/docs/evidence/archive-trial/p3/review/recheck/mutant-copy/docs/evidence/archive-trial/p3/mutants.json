@@ -1,0 +1,19 @@
+{
+  "source_sha256": "d0d061c631dda4fa9bcbabc15beb2145d97db5c665b0b1fec0c423318b2400fe",
+  "outcomes": [
+    {
+      "name": "ignore-catalog",
+      "test": "test_at_vcs_081_readiness_rejects_incomplete_material[missing_catalog]",
+      "exit": 1,
+      "killed_by_behavior": true,
+      "mutant_sha256": "4bf861a610288601c1f7d2db3082516c17c4172d28b58856dd46f3ddae25662e"
+    },
+    {
+      "name": "trust-stale-pass",
+      "test": "test_req_vcs_056_stale_pass_rejected_after_preference_change",
+      "exit": 1,
+      "killed_by_behavior": true,
+      "mutant_sha256": "6a6f7cb090a050e7738500da8d93cf4a6494004031b1ff47b6b0fd7f2e0949bf"
+    }
+  ]
+}
