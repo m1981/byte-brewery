@@ -1,0 +1,34 @@
+{
+  "legacy": {
+    "delayed_reason": "Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.",
+    "reason": "Zapominanie wpisów jest wycofane. Użyj archiwizacji w zgodnym wydaniu; zachowano dane.",
+    "resolution": "refused",
+    "revision": "f97f059c7d9d1acf8fa4d95d187ccada295eb19a1353e25585971e060740f557"
+  },
+  "lost_ack": {
+    "action": "archive",
+    "current_generation": 11,
+    "id": "lost-beta",
+    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+    "receipt_generation": 5,
+    "resolution": "replayed"
+  },
+  "retry_after_restore": {
+    "action": "archive",
+    "current_generation": 11,
+    "id": "archive-alpha",
+    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+    "receipt_generation": 6,
+    "resolution": "replayed_active"
+  },
+  "stale_new": {
+    "action": "archive",
+    "id": "new-ghost",
+    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+    "reason": "Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.",
+    "receipt_generation": 12,
+    "refresh_decision": "Fixture operator explicitly re-read and confirmed archive ghost",
+    "resolution": "refused_then_refreshed",
+    "revision": "f97f059c7d9d1acf8fa4d95d187ccada295eb19a1353e25585971e060740f557"
+  }
+}

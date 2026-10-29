@@ -1,0 +1,55 @@
+{
+  "archive_v1": {
+    "entries": {
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha": "alpha",
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta": "beta",
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost": "ghost",
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/new-from-b1": "new-from-b1"
+    },
+    "pending": [],
+    "receipts": {
+      "archive-alpha": {
+        "action": "archive",
+        "generation": 6,
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+        "state": "archived"
+      },
+      "lost-beta": {
+        "action": "archive",
+        "generation": 5,
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+        "state": "archived"
+      },
+      "new-ghost": {
+        "action": "archive",
+        "generation": 14,
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+        "state": "archived"
+      },
+      "restore-alpha": {
+        "action": "restore",
+        "generation": 7,
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+        "state": "active"
+      }
+    },
+    "root": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos",
+    "version": 1
+  },
+  "rootdir": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos",
+  "repos": [
+    "alpha",
+    "new-from-b1"
+  ],
+  "list_view": "changes",
+  "markdown_theme": "dark",
+  "history_height": 240,
+  "schema_version": 2,
+  "generation": 15,
+  "delete_retired": true,
+  "archive_enabled": true,
+  "archived_repos": [
+    "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+    "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost"
+  ]
+}

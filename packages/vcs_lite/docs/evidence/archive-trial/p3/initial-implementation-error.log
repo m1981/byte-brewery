@@ -1,0 +1,167 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+__________ test_at_vcs_081_readiness_rejects_incomplete_material[off] __________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje0')
+fault = 'off'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+____ test_at_vcs_081_readiness_rejects_incomplete_material[missing_catalog] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje1')
+fault = 'missing_catalog'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+________ test_at_vcs_081_readiness_rejects_incomplete_material[pending] ________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje2')
+fault = 'pending'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+____ test_at_vcs_081_readiness_rejects_incomplete_material[missing_cohort] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje3')
+fault = 'missing_cohort'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+____ test_at_vcs_081_readiness_rejects_incomplete_material[invalid_cohort] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje4')
+fault = 'invalid_cohort'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+______ test_at_vcs_081_readiness_rejects_incomplete_material[open_intent] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje5')
+fault = 'open_intent'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+____ test_at_vcs_081_readiness_rejects_incomplete_material[missing_intent] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje6')
+fault = 'missing_intent'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+_______ test_at_vcs_081_readiness_rejects_incomplete_material[same_file] _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_081_readiness_reje7')
+fault = 'same_file'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+>       assert p3.assess(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:35: AssertionError
+_________ test_req_vcs_056_stale_pass_rejected_after_preference_change _________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_req_vcs_056_stale_pass_re0')
+
+    def test_req_vcs_056_stale_pass_rejected_after_preference_change(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+        report = p3.assess(cohorts)
+>       assert report['ready'] and p3.applicable(report, cohorts)
+E       assert (False)
+
+packages/vcs_lite/tests/core/test_archive_p3.py:58: AssertionError
+___ test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_079_interrupted_sw0')
+
+    def test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        notes = {p: p.read_bytes() for p in (tmp_path/'trial').glob('*/notes/*')}
+        before = p3.assess(cohorts)
+>       assert before['cohorts']['pilot']['enabled'] and not before['cohorts']['control']['enabled']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'enabled'
+
+packages/vcs_lite/tests/core/test_archive_p3.py:70: KeyError
+______ test_at_vcs_080_known_intents_resolve_without_reexecuting_archive _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_at_vcs_080_known_intents_0')
+
+    def test_at_vcs_080_known_intents_resolve_without_reexecuting_archive(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        old = {name: json.loads(SettingsStore(path).load().extra_json)['archive_v1']['receipts'] for name,path in cohorts.items()}
+        report = p3.switch(cohorts)
+>       assert report['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:92: AssertionError
+_________ test_req_vcs_054_empty_pending_still_discovers_new_b1_entry __________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-578/test_req_vcs_054_empty_pending0')
+
+    def test_req_vcs_054_empty_pending_still_discovers_new_b1_entry(tmp_path):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+>       assert p3.switch(cohorts)['ready']
+E       assert False
+
+packages/vcs_lite/tests/core/test_archive_p3.py:107: AssertionError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[off]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[missing_catalog]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[pending]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[missing_cohort]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[invalid_cohort]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[open_intent]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[missing_intent]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[same_file]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_056_stale_pass_rejected_after_preference_change
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_at_vcs_080_known_intents_resolve_without_reexecuting_archive
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_054_empty_pending_still_discovers_new_b1_entry
+12 failed in 0.71s

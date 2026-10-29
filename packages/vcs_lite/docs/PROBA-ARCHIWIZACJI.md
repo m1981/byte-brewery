@@ -1,8 +1,8 @@
 # Próba zmiany SDLC — rejestr i punkt wznowienia
 
-Zaktualizowano: 2026-10-29. Status: **P0–P2 wykonane technicznie; P3 rozpoczyna nowy wykonawca bez historii rozmowy. P4 i odbiór U otwarte.**
+Zaktualizowano: 2026-10-29. Status: **P0–P2 wykonane technicznie; kandydat P3 przygotowany i odzyskany po restarcie; końcowa regresja 800 passed, osobny R do wykonania. P4 i odbiór U otwarte.**
 
-**Bieżący punkt wznowienia:** „Kontrakt P3 — wykonanie przez nowego agenta” na końcu tego pliku. Zachowane B1: trial-archive-b1 / 5dafd1e; P2: trial-archive-p2 / ea81d9c, 783 testy dokładnego indeksu passed. Historyczne „następne kroki” niżej nie zastępują bieżącego zlecenia. P3 ma być wykonane i niezależnie ocenione przed P4.
+**Bieżący punkt wznowienia:** „Kandydat P3 i przekazanie do R” na końcu tego pliku. Kontrakt P3 pozostaje powyżej wyników wykonania. Zachowane B1: trial-archive-b1 / 5dafd1e; P2: trial-archive-p2 / ea81d9c, 783 testy dokładnego indeksu passed. Historyczne „następne kroki” niżej nie zastępują bieżącego zlecenia. P3 ma być wykonane i niezależnie ocenione przed P4.
 
 ## Zamiar i upoważnienie
 
@@ -261,4 +261,64 @@ Osobny R z czystym kontekstem, zorganizowany przez root, oceni finalny materiał
 
 **ARC-DA13 / decyzja techniczna przed kodem:** publiczne operacje P2 wystarczają; implementacja procedury pozostaje w katalogu dowodów, bez nowego modułu domeny i UI. Lista wpływu: SettingsStore (CAS/guard/preferencje), ArchiveService (katalog, migracja, receipts), model/MainWindow/ArchiveDialog (dostępność obu kohort), NoteStore (bajty), testy traceability i dokumenty REQ/DES/AT. Nie zmieniam tych kontraktów; kontroluję ich złożenie. Nowa kontrola gotowości musi odrzucać pusty pending z brakującym wpisem; fingerprint obejmie także preferencje i znane zamiary. Jawny krok odświeżenia odrzuconego nowego zamiaru jest decyzją scenariusza, nie automatyczną zgodą na retry.
 
-**Wyjaśnienia:** brak luk wymagających U/root przy odtworzeniu. Historyczne instrukcje UI/testów czytane w świetle aktualnego kontraktu P3. Odczyt i rozpoczęcie pracy około 20:32 UTC; punkt pomiaru przed kodem 20:35:47 UTC. Jest to czas ścienny A, nie aktywny czas U. Root dostał tylko informację o odtworzeniu zakresu; nie otrzymano podpowiedzi rozwiązania. Dalej: commit specyfikacji po kontroli indeksu, zachowaniowy RED.
+**Wyjaśnienia:** brak luk wymagających U/root przy odtworzeniu. Historyczne instrukcje UI/testów czytane w świetle aktualnego kontraktu P3. Pierwszy zapisany punkt pomiaru przed kodem: 20:35:47 UTC; wcześniejszy odczyt nie ma własnego pomiaru czasu. Raport końcowy poda zmierzony przedział A, nie będzie to pełny czas od nadania ani aktywny czas U. Root dostał tylko informację o odtworzeniu zakresu; nie otrzymano podpowiedzi rozwiązania. Dalej: commit specyfikacji po kontroli indeksu, zachowaniowy RED.
+
+**ARC-Z23 / A-wykonawca:** specyfikacja zapisana w e8f03d2 po 22 testach traceability dokładnego indeksu. Pierwszy `git add` odmówił dostępu do administracyjnego indeksu worktree; narzędziowe zezwolenie sandboxa umożliwiło zapis, bez merytorycznej interwencji root. Pierwszy przebieg traceability przed skutecznym add dotyczył starego indeksu i nie jest dowodem nowej specyfikacji; właściwa kopia została sprawdzona ponownie. RED kontroli: 9 porażek asercji na celowo pustej kontroli gotowości (nie brak importu/API). Pierwsza implementacja odwołała się do nieistniejącego Settings.schema_version: 12 failed, zachowane initial-implementation-error.log; poprawiono odczyt schematu z JSON. GREEN: 15 testów procedury plus 22 traceability. Nowe próby harmonogramów/UI nie mają osobnego historycznego RED; nie przypisujemy go za brak API.
+
+**ARC-Z24 / A-wykonawca:** procedure.py pozostaje wyłącznie pomocnikiem próby; brak zmiany źródeł produktu. Jawna lista czterech zamiarów per kohorta powstaje przed przełączeniem. Osobny atomowy dziennik rozliczeń nie jest kolejką aplikacji: crash po skutku przed rozliczeniem ponawia receipt; zapis decyzji odświeżenia poprzedza nowy skutek. Kontrola obejmuje także serializowany raport JSON i zmiany kodu. Mutant pomijający kompletność katalogu oraz mutant ufający dawnemu pass wykryte asercjami (mutants.json); kod dostawy bez mutantów.
+
+**ARC-Z25 / A-wykonawca:** run_trial.py wykonał P3 na nowych fixture: pilot on/control off i partial → przerwanie między kohortami → partial z gotowym pilotem → retry bez zmiany bajtów pilota → obie gotowe. Dodatkowy wpis zgodny z zapisem B1, spoza pierwotnego pending, został skatalogowany. Dawny raport po zmianie motywu kontroli odrzucony, nowy pass uzyskany po ocenie. Końcowe dane: artifacts/archive-trial/p3-reviewed-candidate w repo procesu. Rzeczywiste composition root/UI na kopiach obu kohort wykonały archive/restore i odmówiły starego wejścia; zachowały notatki. B1 z niezmiennego commita przeszedł zmianę trzech preferencji i odmowę forget na kopiach danych P3 po disable; B0 utracił dane i przyjął forget, więc odrzucony. To kontrola magazynu B1, nie całego GUI B1. Pierwszy przebieg p3-run-1 pozostaje lokalnym historycznym wykonaniem; finalny wiąże zamknięty komplet skryptów.
+
+### Odtworzenie P3 i granice dowodu
+
+Z worktree, po zatrzymaniu innych zapisów do wskazanych testowych plików:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=packages/vcs_lite/src /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python packages/vcs_lite/docs/evidence/archive-trial/p3/run_trial.py /tmp/vcs-p3-new
+PYTHONDONTWRITEBYTECODE=1 /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python packages/vcs_lite/docs/evidence/archive-trial/p3/run_mutants.py
+```
+
+Pierwsza komenda wymaga nieistniejącego katalogu, sesji graficznej Tk i zachowanego repo Git z tagiem B1. Tworzy wyłącznie testowe repo i osobne settings; nie używa domyślnej konfiguracji. Raporty w evidence/archive-trial/p3 zawierają start, partial, ready-final, negatywny stale-evidence, b1-b0 i ui. `final-data/` przechowuje bajty końcowych danych/notatek dla audytu; bezwzględne ścieżki w nich identyfikują oryginalny fixture, dlatego przeniesienie plików nie jest odtworzeniem gotowego środowiska. Do odtworzenia służy powyższy skrypt na nowych danych.
+
+`procedure.applicable(report, cohorts)` ponownie odczytuje obie kohorty i porównuje całość wiązania danych/kodu z raportem. Nawet późniejszy poprawny zapis preferencji, zmiana notatki, listy znanych zamiarów lub kodu odbiera zastosowalność poprzedniemu pass. Raport pozostaje historycznym wynikiem. Ocena wymaga wstrzymania pozostałych zapisów; nie ma globalnego locka dwóch JSON ani obietnicy odporności na niewspółpracujący proces/ręcznego edytora. Nie wykrywamy nieznanych zamiarów procesów ani ID utraconych po zamknięciu UI. Zajęty lock/CAS i awaria zatrzymują bieżący krok, nie powodują automatycznej zgody na nowy zamiar. Pomiary nie są odbiorem wyglądu ani użyteczności.
+
+Rollback: wyłącznie na kopii bieżących danych zakończyć nowe operacje, odczytać świeżą migawkę i wykonać disable_archive_exposure; zachować retired, katalog, receipts i notatki. Uruchomić zgodny magazyn B1 z tagu trial-archive-b1; nie używać B0 ani starego backupu jako domyślnie bezstratnego powrotu. B1 nie ma nowych komend archiwizacji. Procedura check_b1.py wykonuje kontrolowany wariant obu kohort i zachowuje oryginały.
+
+
+**ARC-Z26 / A-wykonawca:** pierwszy pełny indeks: 798 passed, 2 failed (86,76 s). Oba błędy należały do nowego testu UI: szukał literalnego „alpha”, podczas gdy fixture bez .git poprawnie pokazuje „alpha — niedostępne”. Korekta wybiera tę samą nazwę z opcjonalnym dopiskiem; nie zmienia kryterium operacji, modelu ani produktu. Osobny rzeczywisty smoke używa zainicjalizowanych repo. Po korekcie 2/2 UI passed; ponowiono run_trial na nowym p3-reviewed-candidate, aby fingerprint obejmował finalne testy. Pierwszy log zachowano; nazwa katalogu oznacza kandydata przeznaczonego do R, nie przeprowadzoną recenzję. Pełna regresja końcowego indeksu zakończyła się przed restartem: 800 passed w 88,03 s; wynik odzyskano i związano z dostawą w ARC-Z27.
+
+
+## Kandydat P3 i przekazanie do R
+
+| Kryterium | Materiał i ograniczenie |
+|---|---|
+| P3-01 | start.json → partial.json → ready-final.json, final-data oraz test_at_vcs_079; zachowanie notatek, nazw/tożsamości i beta w archiwum. Nowy wpis poza kolejką i dodatek po pustym pending są katalogowane. |
+| P3-02 | Po cztery jawne pozycje w intents.json obu kohort: legacy refused (stara i świeża rewizja), lost_ack replayed, retry_after_restore replayed_active, stale_new refused_then_refreshed. Decyzja świadomego odczytu zapisana przed wykonaniem new-ghost. Test_at_vcs_080 oraz crash przed rozliczeniem; brak twierdzenia o nieznanych procesach. |
+| P3-03 | partial.json pokazuje gotowy pilot i niegotową kontrolę, powtórzenie nie zapisuje ponownie pilota. Dodatkowo test błędu zapisu kontroli i test utraty potwierdzenia dziennika. Brak atomowości dwóch plików. |
+| P3-04 | Osiem odmian negatywnych, serializowany raport, zmiana preferencji i kodu; stale-evidence.json, mutant-ignore-catalog i mutant-trust-stale-pass. Snapshot wymaga zatrzymania innych zapisów. |
+| P3-05 | ui.json: rzeczywisty composition root i przyciski obu kohort na kopiach; dwa testy UI sprawdzają także wpis niedostępny. b1-b0.json: trzy preferencje, guard i zachowanie danych rzeczywistego magazynu B1, B0 odrzucony. Bez GUI B1 i bez odbioru U. |
+| P3-06 | Ten rejestr i manifest, specyfikacja e8f03d2, źródła produktu bez zmian. Własne kontrole A nie są niezależną recenzją; R organizuje root. |
+
+**Wynik przekazania pracy / obserwacja A:** trwały kontrakt wystarczył do wyboru minimalnego przyrostu bez pytań o upoważnienie lub rozwiązanie. Nie dostałem merytorycznej podpowiedzi root i nie korzystałem z rozmowy poprzednika. To samoopis wykonawcy; osobną ocenę skuteczności prowadzi root/R. Niespójności dawnych punktów wznowienia są oznaczone jako historyczne, więc nie zmieniły zakresu. Pozostaje koszt długiego punktu wejścia i dokumentów historycznych: przyrost nie dotyczył większości ich UI. Nie ma pomiaru aktywnego czasu U ani podstaw do deklaracji oszczędności. Brakujące informacje: brak blokującej luki dla P3; nadal brak odbioru U/progów kosztu oraz niezależnego werdyktu R.
+
+**Wykorzystane źródła:** PROMPT-STARTOWY, WSPOLPRACA, PROBA-ARCHIWIZACJI, odpowiednie fragmenty SPEC/DESIGN/ACCEPTANCE/TRACE, RETROSPEKTYWA, UI-REFERENCE/PROPOZYCJA-szukaj/MANUAL-UI jako historyczne zasady; nadrzędny docs/PROBA-ZMIANY-ARCHIWIZACJA. Implementacja: core/archive.py, core/settings.py, core/gitcli.py, ui/archive_dialog.py, ui/main.py, testy ui/test_archive_dialog.py, ui/test_main_window.py, conftest.py, test_traceability.py i traceability.py. Odtworzenie dowodów P2: make_demo.py, check_b1.py, smoke_ui.py, run_mutants.py; P1 check_release.py; oba pyproject.toml. Historia/tagi i indeks worktree sprawdzone przez Git. Nie czytałem całych historycznych makiet HTML/PNG: bez zmiany wyglądu bieżący kontrakt P3 nie wymaga nowej makiety; nie deklaruję odbioru wizualnego.
+
+| Otwarte | Właściciel | Następny krok |
+|---|---|---|
+| Niezależna ocena kandydata P3 | root / R | Ocenić finalny manifest, P3-01–06 i własne próby negatywne; wynik i ewentualną rundę korekt wpisać tutaj. |
+| Dostawa P3 | root / A | Po recenzji bez blokerów zachować osobny commit/tag trial-archive-p3; nie przesuwać B1/P2. Commit kandydata nie jest tagiem zaakceptowanej dostawy. |
+| P4 | A po osobnej ocenie P3 | Zdefiniować zakres usunięcia przejściowego kodu/flagi i zgodność po tej zmianie, następnie specyfikacja/testy/R. W P3 nie usunięto flag ani starego wejścia. |
+| Odbiór i koszt całej próby | U | Późniejsza ocena użyteczności i narzutu; techniczny pass nie zamyka N1–N3/E3 ani całej próby. |
+
+
+## Wznowienie po restarcie i kompletny kandydat do R
+
+**ARC-Z27 / A-wykonawca wznowienia, 2026-10-29:** root zlecił nowemu wykonawcy bez historii rozmowy wznowienie P3 z PROMPT-STARTOWY, sprawdzenie zakończonych działań przed ich powtarzaniem i dostarczenie kompletnego kandydata do osobnego R. To interwencja organizacyjna po restarcie środowiska, bez podpowiedzi implementacji i bez zmiany kontraktu. Nie korzystałem z innych agentów ani ich historii. Odtworzone: P3 domyka dwie izolowane kohorty i rozlicza cztery znane zamiary; retired pozostaje trwałe, B1/P2 zachowane, bez P4, push, instalacji, danych osobistych ani zmian oryginalnego checkoutu. Stan wejściowy: HEAD e8f03d2, 32 pliki staged, dodatkowa zmiana rejestru oraz nieśledzony full-index.log. Nie zastąpiono zastanych zmian. Przy dodawaniu manifestu sandbox odmówił zapisu index.lock w administracyjnym katalogu worktree poza obszarem zapisu; narzędziowe zezwolenie umożliwiło zapis wyłącznie wskazanych plików indeksu próby, bez ingerencji w oryginalny indeks i bez porady merytorycznej root.
+
+**Wynik odzyskania:** full-index.log zawiera ukończone **800 passed w 88,03 s**, bez skip. Zachowany eksport indeksu wskazany przez /tmp/p3-final-index-path zawiera te same 117 plików źródeł, testów, skryptów P3 i konfiguracji co ready-final.json, bieżący indeks oraz worktree. Własna kontrola odczytu 20:49:08 UTC potwierdziła aktualną zastosowalność ready-final, identyczność zachowanych final-data z właściwymi fixture i niezmienione tagi B1/P2; wynik w [recovery-check.json](evidence/archive-trial/p3/recovery-check.json). Nie powtarzano zakończonego przełączenia, UI, B1, mutantów ani pełnej regresji. Uzupełnienia dotyczą rejestru, manifestu i dowodów; kontrola dokumentacji dokładnego końcowego indeksu zostaje zapisana w recovery-traceability.log. To kontrola wykonawcy, nie niezależny R.
+
+**Materiał recenzji:** diff od specyfikacji e8f03d2, [manifest P3](evidence/archive-trial/p3/manifest.json), procedura i skrypty w tym samym katalogu, test_archive_p3.py i test_archive_p3_ui.py, oraz tabela P3-01–06 powyżej. Manifest wiąże kod z raportami i pełną regresją; hash własny manifestu nie jest wpisywany do niego. Finalny commit kandydata jednoznacznie zamyka materiał do R. Tag trial-archive-p3 dopiero po niezależnej recenzji bez blokerów; samo ukończenie kandydata nie spełnia jeszcze pełnego DoD P3.
+
+**Obserwacja wznowienia:** dokumenty wystarczyły do odtworzenia zakresu i rozpoznania pracy zakończonej przed restartem. Brakujący manifest oraz nieaktualne zdanie „regresja w toku” wymagały powiązania logu z zachowanym eksportem i hashami, a nie ponownej implementacji. Wykorzystano punkt wejścia/WSPOLPRACA/rejestr, SPEC/DESIGN/ACCEPTANCE/TRACE, nadrzędny dokument próby, skrypty i testy P3, conftest/test_traceability, konfiguracje pakietu/repo oraz historię/tagi/indeks i zachowane pliki fixture. Nie zgłoszono blokującej luki. Pierwszy dokładny pomiar czasu tego wznowienia: 20:48:21 UTC; wcześniejszy odczyt nie ma własnego pomiaru, więc nie deklarujemy pełnego czasu ani aktywnego czasu U. Koniec mierzonego przygotowania i przekazania zapisano w manifest. Okres poprzedniego wykonawcy zaczyna się od 20:35:47 UTC; restart rozdziela wykonawców i nie stanowi ciągłego pomiaru pracy człowieka.
+
+**Dalej / root i R:** niezależnie ocenić zamknięty kandydat i własne próby negatywne; wynik i ewentualną rundę korekt wpisać do rejestru. Po domknięciu R zachować dostawę P3 commitem/tagiem. Dopiero wtedy osobne P4; odbiór U i pomiar kosztu pozostają otwarte.

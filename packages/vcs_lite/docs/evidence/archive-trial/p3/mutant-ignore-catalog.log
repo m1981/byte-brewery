@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_at_vcs_081_readiness_rejects_incomplete_material[missing_catalog] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-583/test_at_vcs_081_readiness_reje0')
+fault = 'missing_catalog'
+
+    @pytest.mark.parametrize('fault', ['off', 'missing_catalog', 'pending', 'missing_cohort', 'invalid_cohort', 'open_intent', 'missing_intent', 'same_file'])
+    def test_at_vcs_081_readiness_rejects_incomplete_material(tmp_path, fault):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        complete(cohorts)
+        assert p3.assess(cohorts)['ready']
+        path = cohorts['control']
+        data = json.loads(path.read_text())
+        if fault == 'off': data['archive_enabled'] = False
+        elif fault == 'missing_catalog': data['archive_v1']['entries'].pop(str(tmp_path/'trial/repos/new-from-b1'))
+        elif fault == 'pending': data['archive_v1']['pending'] = [{'path': str(tmp_path/'trial/repos/alpha'), 'name': 'alpha'}]
+        elif fault == 'missing_cohort': path.unlink()
+        elif fault == 'invalid_cohort': data['schema_version'] = 3
+        elif fault in ('open_intent', 'missing_intent'):
+            intents = json.loads((path.parent/'intents.json').read_text())
+            if fault == 'open_intent': intents['legacy']['resolution'] = None
+            else: del intents['legacy']
+            p3.write_json(path.parent/'intents.json', intents)
+        elif fault == 'same_file': cohorts['control'] = cohorts['pilot']
+        if fault in ('off', 'missing_catalog', 'pending', 'invalid_cohort'): p3.write_json(path, data)
+        report = p3.assess(cohorts)
+>       assert not report['ready'], fault
+E       AssertionError: missing_catalog
+E       assert not True
+
+tests/core/test_archive_p3.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_p3.py::test_at_vcs_081_readiness_rejects_incomplete_material[missing_catalog]
+1 failed in 0.10s

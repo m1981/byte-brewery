@@ -681,20 +681,20 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     And wyłączenie ekspozycji blokuje nowe operacje także w już otwartym oknie
 
 
-  @AT_VCS_079 @planned @REQ_VCS_054 @VER_VCS_028
+  @AT_VCS_079 @confirmed @REQ_VCS_054 @VER_VCS_028
   Scenario: Pełne przełączenie i wznowienie obu kohort
     Given nowe pilot on i control off z częściową migracją oraz dodatkiem B1
     When procedura zostaje przerwana między kohortami i ponowiona
     Then obie mają pełny katalog i ekspozycję bez utraty danych lub podwójnych skutków
 
-  @AT_VCS_080 @planned @REQ_VCS_055 @VER_VCS_028
+  @AT_VCS_080 @confirmed @REQ_VCS_055 @VER_VCS_028
   Scenario: Znane zamiary mają sprawdzalne rozstrzygnięcie
     Given jawna lista starego wyboru, utraconego potwierdzenia, retry po restore i starej migawki
     When wykonawca rozlicza listę i świadomie ponawia odrzucony nowy zamiar po odczycie
     Then stare wejście odmawia a retry historycznego ID nie cofa restore
     And żadna pozycja nie pozostaje nierozstrzygnięta
 
-  @AT_VCS_081 @planned @REQ_VCS_056 @VER_VCS_028
+  @AT_VCS_081 @confirmed @REQ_VCS_056 @VER_VCS_028
   Scenario: Gotowość jest związana z konkretnym materiałem
     Given obie kohorty są kompletne i znane zamiary rozstrzygnięte
     When po uzyskaniu pass zmieni się konfiguracja

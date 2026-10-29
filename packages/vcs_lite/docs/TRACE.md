@@ -59,6 +59,9 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | REQ-VCS-051 | DES-VCS-084, DES-VCS-085, DES-VCS-086 | AT-VCS-076 | VER-VCS-027 | test_at_vcs_076_lost_ack_and_old_retry_after_restore, test_req_vcs_051_process_lock_and_same_id_retry, test_req_vcs_051_retry_does_not_undo_restore | vcs_lite/app/model.py, vcs_lite/core/archive.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
 | REQ-VCS-052 | DES-VCS-085 | AT-VCS-077 | VER-VCS-027 | test_at_vcs_077_interrupted_batch_another_process_and_resume, test_req_vcs_052_failed_replace_is_atomic, test_req_vcs_052_invalid_batch_limit | vcs_lite/core/archive.py |
 | REQ-VCS-053 | DES-VCS-086 | AT-VCS-078 | VER-VCS-027 | test_at_vcs_078_archive_restore_lists_note_and_legacy_guard, test_req_vcs_053_adopting_project_view_reads_existing_repository, test_req_vcs_053_changed_target_gets_new_id, test_req_vcs_053_control_has_no_archive_entry, test_req_vcs_053_lost_ack_retry_same_id_reads_current_state, test_req_vcs_053_reload_after_failure_and_flag_off, test_req_vcs_053_reload_synchronizes_history_height | vcs_lite/app/model.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
+| REQ-VCS-054 | DES-VCS-087 | AT-VCS-079 | VER-VCS-028 | test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes, test_req_vcs_054_empty_pending_still_discovers_new_b1_entry, test_req_vcs_054_write_error_keeps_partial_state_and_retry | — |
+| REQ-VCS-055 | DES-VCS-087 | AT-VCS-080 | VER-VCS-028 | test_at_vcs_080_known_intents_resolve_without_reexecuting_archive, test_req_vcs_055_crash_after_command_before_resolution_replays_receipt | — |
+| REQ-VCS-056 | DES-VCS-088 | AT-VCS-081 | VER-VCS-028 | test_at_vcs_081_final_cohort_ui_archive_restore_guard, test_at_vcs_081_readiness_rejects_incomplete_material, test_req_vcs_056_report_json_roundtrip_and_code_change, test_req_vcs_056_stale_pass_rejected_after_preference_change | — |
 | REQ-VCS-100 | DES-VCS-008, DES-VCS-034, DES-VCS-062, DES-VCS-076 | AT-VCS-016 | VER-VCS-006 | test_at_vcs_016_vcs_lite_stays_within_85_mib_with_an_open_compare, test_des_vcs_062_a_missing_or_broken_icon_never_stops_the_start, test_des_vcs_062_the_icon_is_set_on_the_window, test_des_vcs_062_the_window_icon_ships_with_the_package_small_and_shaped | vcs_lite/core/filekind.py, vcs_lite/core/textpage.py, vcs_lite/ui/main.py |
 | REQ-VCS-101 | DES-VCS-017, DES-VCS-035, DES-VCS-047, DES-VCS-053 | — | VER-VCS-006 | test_des_vcs_017_nothing_is_pending_while_idle_so_the_ui_stops_polling, test_des_vcs_017_pump_polls_only_while_work_is_pending, test_des_vcs_017_results_are_delivered_only_by_drain_on_the_calling_thread, test_des_vcs_017_the_key_stays_busy_until_drained_and_then_frees, test_des_vcs_035_every_call_is_counted, test_des_vcs_047_each_call_is_logged_as_a_json_line_without_paths, test_des_vcs_047_lines_from_parallel_calls_never_interleave, test_des_vcs_047_nothing_is_written_without_the_variable, test_des_vcs_053_errors_keep_the_exit_code_and_stderr, test_des_vcs_053_leaving_early_stops_git, test_des_vcs_053_missing_git_is_a_result_not_an_exception, test_des_vcs_053_stream_gives_lines_as_git_writes_them, test_des_vcs_053_stream_has_a_time_limit, test_des_vcs_053_stream_is_logged_like_any_call, test_des_vcs_053_stream_reads_without_optional_locks, test_req_vcs_101_no_git_calls_while_idle_with_an_open_compare, test_req_vcs_101_the_model_makes_no_git_calls_while_idle | vcs_lite/app/history.py, vcs_lite/app/search.py, vcs_lite/app/worker.py, vcs_lite/core/gitcli.py, vcs_lite/ui/pump.py |
 | REQ-VCS-102 | DES-VCS-034, DES-VCS-076 | — | VER-VCS-006 | test_req_vcs_102_refreshing_300_changes_takes_under_a_second | vcs_lite/ui/main.py |
@@ -156,6 +159,9 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | AT-VCS-076 | confirmed | REQ-VCS-051 |
 | AT-VCS-077 | confirmed | REQ-VCS-052 |
 | AT-VCS-078 | confirmed | REQ-VCS-053 |
+| AT-VCS-079 | confirmed | REQ-VCS-054 |
+| AT-VCS-080 | confirmed | REQ-VCS-055 |
+| AT-VCS-081 | confirmed | REQ-VCS-056 |
 
 ## Wstecz: decyzja projektowa → wymagania
 
@@ -247,6 +253,8 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | DES-VCS-084 | REQ-VCS-050, REQ-VCS-051 |
 | DES-VCS-085 | REQ-VCS-047, REQ-VCS-051, REQ-VCS-052 |
 | DES-VCS-086 | REQ-VCS-050, REQ-VCS-051, REQ-VCS-053 |
+| DES-VCS-087 | REQ-VCS-054, REQ-VCS-055 |
+| DES-VCS-088 | REQ-VCS-056 |
 
 ## Wstecz: test → ID
 
@@ -360,6 +368,10 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_at_vcs_076_lost_ack_and_old_retry_after_restore` | test_archive_commands.py | AT-VCS-076 |
 | `test_at_vcs_077_interrupted_batch_another_process_and_resume` | test_archive_commands.py | AT-VCS-077 |
 | `test_at_vcs_078_archive_restore_lists_note_and_legacy_guard` | test_archive_dialog.py | AT-VCS-078 |
+| `test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes` | test_archive_p3.py | AT-VCS-079 |
+| `test_at_vcs_080_known_intents_resolve_without_reexecuting_archive` | test_archive_p3.py | AT-VCS-080 |
+| `test_at_vcs_081_final_cohort_ui_archive_restore_guard` | test_archive_p3_ui.py | AT-VCS-081 |
+| `test_at_vcs_081_readiness_rejects_incomplete_material` | test_archive_p3.py | AT-VCS-081 |
 | `test_des_vcs_001_input_goes_to_stdin` | test_gitcli.py | DES-VCS-001 |
 | `test_des_vcs_001_output_is_bytes_and_errors_are_decoded` | test_gitcli.py | DES-VCS-001 |
 | `test_des_vcs_002_git_never_prompts_in_a_hidden_terminal` | test_gitcli.py | DES-VCS-002 |
@@ -882,6 +894,11 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_req_vcs_053_lost_ack_retry_same_id_reads_current_state` | test_archive_dialog.py | REQ-VCS-053 |
 | `test_req_vcs_053_reload_after_failure_and_flag_off` | test_archive_dialog.py | REQ-VCS-053 |
 | `test_req_vcs_053_reload_synchronizes_history_height` | test_archive_dialog.py | REQ-VCS-053 |
+| `test_req_vcs_054_empty_pending_still_discovers_new_b1_entry` | test_archive_p3.py | REQ-VCS-054 |
+| `test_req_vcs_054_write_error_keeps_partial_state_and_retry` | test_archive_p3.py | REQ-VCS-054 |
+| `test_req_vcs_055_crash_after_command_before_resolution_replays_receipt` | test_archive_p3.py | REQ-VCS-055 |
+| `test_req_vcs_056_report_json_roundtrip_and_code_change` | test_archive_p3.py | REQ-VCS-056 |
+| `test_req_vcs_056_stale_pass_rejected_after_preference_change` | test_archive_p3.py | REQ-VCS-056 |
 | `test_req_vcs_101_no_git_calls_while_idle_with_an_open_compare` | test_footprint.py | REQ-VCS-101 |
 | `test_req_vcs_101_the_model_makes_no_git_calls_while_idle` | test_model.py | REQ-VCS-101 |
 | `test_req_vcs_102_refreshing_300_changes_takes_under_a_second` | test_footprint.py | REQ-VCS-102 |
