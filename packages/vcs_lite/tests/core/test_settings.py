@@ -138,7 +138,7 @@ def test_uc_vcs_01_failed_save_keeps_the_previous_settings(tmp_path):
     folder.chmod(0o500)  # no new files, so the atomic temp file cannot be created
     try:
         with pytest.raises(SettingsError):
-            store.save(replace(current, repos=("beta",)))
+            store.save(replace(current, markdown_theme="dark"))
     finally:
         folder.chmod(0o700)
     assert store.load().repos == ("alpha",)

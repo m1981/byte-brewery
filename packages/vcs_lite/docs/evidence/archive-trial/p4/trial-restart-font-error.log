@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/docs/evidence/archive-trial/p4/run_trial.py", line 117, in <module>
+    if __name__ == '__main__': main(sys.argv[1],sys.argv[2])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/docs/evidence/archive-trial/p4/run_trial.py", line 111, in main
+    assert run.returncode == 0,run.stdout+run.stderr
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/docs/evidence/archive-trial/p4/check_ui.py", line 24, in <module>
+    root,model,pump=build(path); root.withdraw()
+                    ^^^^^^^^^^^
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/src/vcs_lite/ui/main.py", line 55, in build
+    window = MainWindow(root, model, reduce_motion=reduce_motion(), search=search, history=history,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/src/vcs_lite/ui/main_window.py", line 78, in __init__
+    self._build()
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/src/vcs_lite/ui/main_window.py", line 91, in _build
+    self._build_toolbar().pack(fill=tk.X)
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/src/vcs_lite/ui/main_window.py", line 183, in _build_toolbar
+    self.view_switch = SegmentedControl(bar, LIST_VIEWS, self.model.list_view, self.set_list_view, parent_bg=C["panel"])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/src/vcs_lite/ui/widgets.py", line 116, in __init__
+    self._widths = [font.measure(label) + 2 * pad for _, label in self._choices]
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/tkinter/font.py", line 161, in measure
+    return self._tk.getint(self._call("font", "measure", self.name, *args))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: can't invoke "font" command: application has been destroyed
+

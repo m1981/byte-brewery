@@ -1,0 +1,34 @@
+{
+  "legacy": {
+    "delayed_reason": "Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.",
+    "reason": "Zapominanie wpisów jest wycofane. Użyj archiwizacji w zgodnym wydaniu; zachowano dane.",
+    "resolution": "refused",
+    "revision": "3824669cce08fcc94402bf7efedfc12e2afa67140bcecc917fea874b1227b1f5"
+  },
+  "lost_ack": {
+    "action": "archive",
+    "current_generation": 11,
+    "id": "lost-beta",
+    "path": "/private/tmp/p4-final-evidence/fixture/repos/beta",
+    "receipt_generation": 5,
+    "resolution": "replayed"
+  },
+  "retry_after_restore": {
+    "action": "archive",
+    "current_generation": 11,
+    "id": "archive-alpha",
+    "path": "/private/tmp/p4-final-evidence/fixture/repos/alpha",
+    "receipt_generation": 6,
+    "resolution": "replayed_active"
+  },
+  "stale_new": {
+    "action": "archive",
+    "id": "new-ghost",
+    "path": "/private/tmp/p4-final-evidence/fixture/repos/ghost",
+    "reason": "Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.",
+    "receipt_generation": 12,
+    "refresh_decision": "Fixture operator explicitly re-read and confirmed archive ghost",
+    "resolution": "refused_then_refreshed",
+    "revision": "3824669cce08fcc94402bf7efedfc12e2afa67140bcecc917fea874b1227b1f5"
+  }
+}

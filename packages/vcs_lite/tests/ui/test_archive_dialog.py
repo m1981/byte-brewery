@@ -9,13 +9,11 @@ from vcs_lite.ui.main_window import MainWindow
 from vcs_lite.ui.notes import NoteStore
 
 
-def setup_trial(world, tmp_path, enabled=True):
+def setup_trial(world, tmp_path):
     world.repo('alpha')
     store = SettingsStore(tmp_path / 'config' / 'settings.json')
     store.save(replace(store.load(), rootdir=str(world.root.resolve()), repos=('alpha', 'ghost')))
     service = ArchiveService(store)
-    prepared = service.prepare(store.load())
-    if enabled: service.enable(prepared)
     model = AppModel.from_settings(store.load(), git=world.git, worker=world.worker,
                                   confirm=lambda *args: True, save_settings=store.save, archive_service=service)
     return store, service, model
@@ -84,7 +82,7 @@ def test_req_vcs_053_lost_ack_retry_same_id_reads_current_state(root, world, tmp
     dialog.close()
 
 
-def test_req_vcs_053_reload_after_failure_and_flag_off(root, world, tmp_path, monkeypatch):
+def test_req_vcs_053_reload_after_failure_and_concurrent_preferences(root, world, tmp_path, monkeypatch):
     store, service, model = setup_trial(world, tmp_path)
     window = MainWindow(root, model)
     dialog = window.open_archive()
@@ -96,7 +94,7 @@ def test_req_vcs_053_reload_after_failure_and_flag_off(root, world, tmp_path, mo
     assert model.repo_names == ['alpha', 'ghost']
     pending_id = dialog.pending[2]
     monkeypatch.setattr(store, '_write_atomically', original)
-    store.disable_archive_exposure(store.load())
+    store.save(replace(store.load(), history_height=310))
     dialog.retry_button.invoke()
     assert dialog.pending[2] == pending_id
     assert 'zmieniły się' in dialog.status.cget('text')
@@ -106,20 +104,15 @@ def test_req_vcs_053_reload_after_failure_and_flag_off(root, world, tmp_path, mo
     dialog.refresh_button.invoke()
     assert model.list_view == window.list_view.get() == 'folders'
     assert model.markdown_theme == window.markdown_theme.get() == 'dark'
-    assert str(dialog.archive_button.cget('state')) == 'disabled'
-    assert str(dialog.restore_button.cget('state')) == 'disabled'
+    assert str(dialog.archive_button.cget('state')) == 'normal'
+    assert str(dialog.restore_button.cget('state')) == 'normal'
     assert model.repo_names == ['alpha', 'ghost']
     dialog.retry_button.invoke()
-    assert 'wyłączona' in dialog.status.cget('text')
+    assert 'Zarchiwizowano' in dialog.status.cget('text')
+    assert 'alpha' not in model.repo_names
     dialog.close()
 
 
-def test_req_vcs_053_control_has_no_archive_entry(root, world, tmp_path):
-    store, service, model = setup_trial(world, tmp_path, enabled=False)
-    window = MainWindow(root, model)
-    dialog = window.open_settings()
-    assert dialog.archive_button is None
-    dialog.cancel()
 
 
 def test_req_vcs_053_changed_target_gets_new_id(root, world, tmp_path, monkeypatch):

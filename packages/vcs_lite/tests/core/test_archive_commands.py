@@ -25,36 +25,13 @@ def case(tmp_path):
 
 def ready(case):
     store, service, root = case
-    prepared = service.prepare(store.load())
-    return service.enable(prepared)
+    return store.load()
 
 
 def metadata(settings):
     return json.loads(settings.extra_json)['archive_v1']
 
 
-def test_req_vcs_050_prepare_cohorts_and_repeat(case):
-    store, service, root = case
-    before = store.load()
-    prepared = service.prepare(before)
-    assert prepared.repos == before.repos
-    assert prepared.delete_retired and not prepared.archive_enabled
-    assert len(metadata(prepared)['pending']) == 3
-    assert metadata(prepared)['entries'] == {}
-    enabled = service.enable(prepared)
-    result = service.execute(enabled, 'archive', str(root / 'alpha'), 'A')
-    raw = store.path.read_bytes()
-    assert service.prepare(result.settings) == result.settings
-    assert store.path.read_bytes() == raw
-    with pytest.raises(SettingsError):
-        service.prepare(before)
-    off = store.disable_archive_exposure(result.settings)
-    with pytest.raises(SettingsError):
-        service.execute(off, 'restore', str(root / 'alpha'), 'B')
-    # Reading an old receipt is allowed when exposure is off.
-    assert service.execute(before, 'archive', str(root / 'alpha'), 'A').replayed
-    with pytest.raises(SettingsError):
-        store.save(replace(off, repos=()))
 
 
 def test_at_vcs_075_restart_restore_missing_repo_and_note(case, tmp_path):
@@ -121,16 +98,6 @@ def test_req_vcs_050_invalid_commands_preserve_bytes(case, invalid):
     assert store.path.read_bytes() == raw
 
 
-def test_req_vcs_050_unprepared_and_missing_refuse(case, tmp_path):
-    from vcs_lite.core.archive import ArchiveService
-    store, service, root = case
-    raw = store.path.read_bytes()
-    with pytest.raises(SettingsError): service.enable(store.load())
-    with pytest.raises(SettingsError): service.execute(store.load(), 'archive', str(root/'alpha'), 'A')
-    assert store.path.read_bytes() == raw
-    missing = SettingsStore(tmp_path / 'missing.json')
-    with pytest.raises(SettingsError): ArchiveService(missing).prepare(missing.load())
-    assert not missing.path.exists()
 
 
 @pytest.mark.parametrize('damage', ['version', 'pending', 'entries', 'receipts', 'root', 'missing_key'])
@@ -147,7 +114,7 @@ def test_req_vcs_050_malformed_fails_closed(case, damage):
     if damage == 'missing_key': del meta['entries']
     store.path.write_text(json.dumps(data))
     raw = store.path.read_bytes()
-    for operation in [lambda: service.prepare(store.load()), lambda: service.migrate_batch(store.load(), 1),
+    for operation in [lambda: service.load(), lambda: store.save(store.load()),
                       lambda: service.execute(store.load(), 'archive', str(root/'alpha'), 'A')]:
         with pytest.raises(SettingsError): operation()
         assert store.path.read_bytes() == raw
@@ -160,11 +127,13 @@ def test_req_vcs_050_retarget_alias_refuses(case, tmp_path, alias_kind):
     other.mkdir()
     if alias_kind == 'entry':
         (root/'alias').symlink_to(root/'alpha', target_is_directory=True)
-        store.save(replace(store.load(), repos=('alias',)))
+        store.path.write_text(json.dumps({'rootdir':str(root),'repos':['alias']}))
+        store.start()
     else:
         alias = tmp_path.resolve() / 'root-link'
         alias.symlink_to(root, target_is_directory=True)
-        store.save(replace(store.load(), rootdir=str(alias)))
+        store.path.write_text(json.dumps({'rootdir':str(alias),'repos':['alpha','beta','ghost']}))
+        store.start()
     prepared = ready(case)
     if alias_kind == 'entry':
         (root/'alias').unlink()
@@ -173,16 +142,16 @@ def test_req_vcs_050_retarget_alias_refuses(case, tmp_path, alias_kind):
         alias.unlink()
         alias.symlink_to(other, target_is_directory=True)
     raw = store.path.read_bytes()
-    with pytest.raises(SettingsError): service.migrate_batch(prepared, 1)
+    with pytest.raises(SettingsError): service.execute(prepared, "archive", str(root/"alpha"), "A")
     assert store.path.read_bytes() == raw
 
 
 def test_req_vcs_050_duplicate_alias_identity_refuses(case):
     store, service, root = case
     (root/'alias').symlink_to(root/'alpha', target_is_directory=True)
-    store.save(replace(store.load(), repos=('alpha', 'alias')))
     raw = store.path.read_bytes()
-    with pytest.raises(SettingsError): service.prepare(store.load())
+    with pytest.raises(SettingsError):
+        store.save(replace(store.load(), repos=store.load().repos+('alias',)))
     assert store.path.read_bytes() == raw
 
 
@@ -198,48 +167,26 @@ s = SettingsStore(Path(sys.argv[1])); a = ArchiveService(s)
     return subprocess.run([sys.executable, '-c', code, str(store.path)], env=env, capture_output=True, text=True)
 
 
-def test_at_vcs_077_interrupted_batch_another_process_and_resume(case):
-    store, service, root = case
-    ready(case)
-    process = child(store, 'a.migrate_batch(s.load(), 1)\nos._exit(23)')
-    assert process.returncode == 23, process.stderr
-    stale = store.load()
-    assert len(metadata(stale)['entries']) == 1
-    process = child(store, f'a.execute(s.load(), "archive", {str(root/"beta")!r}, "A")')
-    assert process.returncode == 0, process.stderr
-    raw = store.path.read_bytes()
-    with pytest.raises(SettingsError): service.migrate_batch(stale, 1)
-    assert store.path.read_bytes() == raw
-    while metadata(store.load())['pending']:
-        service.migrate_batch(store.load(), 1)
-    current = store.load()
-    assert 'beta' not in current.repos
-    assert str(root/'beta') in current.archived_repos
-    assert len(metadata(current)['entries']) == 3
-    assert len(metadata(current)['receipts']) == 1
-    raw = store.path.read_bytes()
-    service.migrate_batch(current, 1)
-    assert store.path.read_bytes() == raw
 
 
-@pytest.mark.parametrize('operation', ['command', 'batch', 'prepare'])
+@pytest.mark.parametrize('operation', ['command', 'addition'])
 def test_req_vcs_052_failed_replace_is_atomic(case, monkeypatch, operation):
     store, service, root = case
-    expected = store.load() if operation == 'prepare' else ready(case)
+    expected = ready(case)
     raw = store.path.read_bytes()
     def fail(*args): raise OSError('injected before replace')
     with monkeypatch.context() as patch:
         patch.setattr('vcs_lite.core.settings.os.replace', fail)
         with pytest.raises(SettingsError):
             if operation == 'command': service.execute(expected, 'archive', str(root/'alpha'), 'A')
-            elif operation == 'batch': service.migrate_batch(expected, 1)
-            else: service.prepare(expected)
+            else: store.save(replace(expected, repos=expected.repos+('new',)))
     assert store.path.read_bytes() == raw
     assert not list(store.path.parent.glob('.settings-*.tmp'))
     if operation == 'command':
         assert service.execute(expected, 'archive', str(root/'alpha'), 'A').state == 'archived'
-    elif operation == 'batch': assert len(metadata(service.migrate_batch(expected, 1))['entries']) == 1
-    else: assert service.prepare(expected).delete_retired
+    else:
+        saved = store.save(replace(expected, repos=expected.repos+('new',)))
+        assert metadata(saved)['entries'][str(root/'new')] == 'new'
 
 
 def test_req_vcs_051_process_lock_and_same_id_retry(case):
@@ -255,13 +202,6 @@ def test_req_vcs_051_process_lock_and_same_id_retry(case):
     assert store.path.read_bytes() == raw
 
 
-@pytest.mark.parametrize('limit', [0, -1, True, 1.2])
-def test_req_vcs_052_invalid_batch_limit(case, limit):
-    store, service, root = case
-    ready(case)
-    raw = store.path.read_bytes()
-    with pytest.raises(SettingsError): service.migrate_batch(store.load(), limit)
-    assert store.path.read_bytes() == raw
 
 
 def test_req_vcs_051_retry_does_not_undo_restore(case):
@@ -274,3 +214,25 @@ def test_req_vcs_051_retry_does_not_undo_restore(case):
     assert 'alpha' in historical.settings.repos
     assert path not in historical.settings.archived_repos
     assert historical.state == 'archived' and historical.replayed
+
+
+def test_req_vcs_058_missing_configuration_refuses_command(tmp_path):
+    from vcs_lite.core.archive import ArchiveService
+    store = SettingsStore(tmp_path/'absent.json')
+    with pytest.raises(SettingsError): ArchiveService(store).execute(store.load(), 'archive', str(tmp_path/'repo'), 'A')
+    assert not store.path.exists()
+
+
+def test_req_vcs_057_another_process_adds_catalog_without_undoing_archive(case):
+    store, service, root = case
+    expected = ready(case)
+    service.execute(expected, 'archive', str(root/'beta'), 'A')
+    process = child(store, "from dataclasses import replace\ns.save(replace(s.load(),repos=s.load().repos+('new',)))\nos._exit(23)")
+    assert process.returncode == 23, process.stderr
+    current = store.load()
+    assert 'beta' not in current.repos and str(root/'beta') in current.archived_repos
+    assert metadata(current)['entries'][str(root/'new')] == 'new'
+    assert len(metadata(current)['receipts']) == 1
+    raw = store.path.read_bytes()
+    with pytest.raises(SettingsError): store.save(replace(expected, markdown_theme='dark'))
+    assert store.path.read_bytes() == raw

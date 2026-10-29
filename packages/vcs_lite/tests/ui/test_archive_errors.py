@@ -10,17 +10,18 @@ def fail(_):
 
 
 def test_req_vcs_049_repository_dialog_reports_failure_and_stays_open(root, world, monkeypatch):
-    world.repo('alpha')
+    world.repo('alpha'); world.repo('beta')
     model = world.start('alpha')
     model._save_settings = fail
     errors = []
     monkeypatch.setattr('tkinter.messagebox.showerror', lambda *args, **kwargs: errors.append(args))
     window = MainWindow(root, model)
     dialog = window.open_settings()
-    dict(dialog.checks)['alpha'].set(False)
+    dict(dialog.checks)['beta'].set(True)
     dialog.save()
     assert dialog.winfo_exists() and model.repo_names == ['alpha']
     assert dict(dialog.checks)['alpha'].get() is True
+    assert dict(dialog.checks)['beta'].get() is False
     assert len(errors) == 1 and 'controlled save refusal' in errors[0][1]
     dialog.cancel()
 

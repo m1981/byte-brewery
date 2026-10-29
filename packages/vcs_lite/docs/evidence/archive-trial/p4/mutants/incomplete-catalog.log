@@ -1,0 +1,26 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_at_vcs_083_incomplete_p3_is_rejected_read_only[missing_entry] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-629/test_at_vcs_083_incomplete_p3_0')
+damage = 'missing_entry'
+
+    @pytest.mark.parametrize('damage', ['off','retired','pending','missing_entry','extra_entry','missing_meta','receipt'])
+    def test_at_vcs_083_incomplete_p3_is_rejected_read_only(tmp_path, damage):
+        data = p3_data(tmp_path/'repos')
+        if damage == 'off': data['archive_enabled'] = False
+        if damage == 'retired': data['delete_retired'] = False
+        if damage == 'pending': data['archive_v1']['pending'] = [{'name':'alpha','path':str(tmp_path/'repos'/'alpha')}]
+        if damage == 'missing_entry': data['archive_v1']['entries'].pop(str(tmp_path/'repos'/'missing'))
+        if damage == 'extra_entry': data['archive_v1']['entries'][str(tmp_path/'repos'/'extra')] = 'extra'
+        if damage == 'missing_meta': del data['archive_v1']
+        if damage == 'receipt': data['archive_v1']['receipts']['A']['generation'] = 100
+        store = p3_store(tmp_path, data); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:63: Failed
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[missing_entry]
+1 failed in 0.04s

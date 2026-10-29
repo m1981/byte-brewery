@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/ui/test_archive_final_ui.py ______________
+ImportError while importing test module '/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/tests/ui/test_archive_final_ui.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/ui/test_archive_final_ui.py:6: in <module>
+    from test_archive_final import p3_data, p3_store
+E   ModuleNotFoundError: No module named 'test_archive_final'
+=========================== short test summary info ============================
+ERROR tests/ui/test_archive_final_ui.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.25s

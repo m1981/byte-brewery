@@ -1,0 +1,87 @@
+{
+  "input_release": "200e27187ff3515f1623dedf24c082a5135892ef",
+  "writers": "isolated fixtures; history subprocess exited before gate/import",
+  "gate_sha256": "8542a1ec84b849cc012bc12652c3e7610f49742280b0929a6f3a879b2c2b07eb",
+  "cohorts": {
+    "pilot": {
+      "input_sha256": "fd6a173f88c4ea9374101d966869ca4035e6f6c024cbfc0896f16ed9f1ac49c5",
+      "final_sha256": "348ac6b162df7b96c1ae078be9fa3951a540ac56647a1d36063199a8b6a065f0",
+      "generation": 15,
+      "revision": "33178835ad7777053804242074681588b99b3fb189b187714a1892804d6bd134",
+      "notes": {
+        "notes/b6841e2298fbbfe6f5cbf484d6739cc1bad94e79143247ea9e6a1ddf66565e1a.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+      },
+      "preserved": true,
+      "replay_after_restore": true,
+      "historical_code": {
+        "B1": {
+          "source_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+          "refused_unchanged": true,
+          "fresh": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/pilot/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku",
+          "stale": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/pilot/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku"
+        },
+        "P3": {
+          "source_sha256": "48d1e0c2e21d997b98dd61171e73b7969be196566f77cd2850d95f1b7a1e4f3b",
+          "refused_unchanged": true,
+          "fresh": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/pilot/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku",
+          "stale": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/pilot/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku"
+        },
+        "B0": {
+          "source_sha256": "af5ad3db3aedabe7863f7fc09487aeb64e874204bb6bf11c606d73e43aa954c1",
+          "unsafe": true,
+          "forgot_entries_and_metadata": true
+        }
+      }
+    },
+    "control": {
+      "input_sha256": "9f3fbaa89329213ad7ff6a1498dee0eba4bcec86d10ce326876cb5e85f928a26",
+      "final_sha256": "897b0db083dae11425ab61f97af84ee102fdd4869c75050c48a6c73df9ee682c",
+      "generation": 17,
+      "revision": "beeeb95c339257e911b49d0e70246f58308ac3fce565809b45647c7a70ec2e30",
+      "notes": {
+        "notes/b6841e2298fbbfe6f5cbf484d6739cc1bad94e79143247ea9e6a1ddf66565e1a.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+      },
+      "preserved": true,
+      "replay_after_restore": true,
+      "historical_code": {
+        "B1": {
+          "source_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+          "refused_unchanged": true,
+          "fresh": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/control/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku",
+          "stale": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/control/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku"
+        },
+        "P3": {
+          "source_sha256": "48d1e0c2e21d997b98dd61171e73b7969be196566f77cd2850d95f1b7a1e4f3b",
+          "refused_unchanged": true,
+          "fresh": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/control/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku",
+          "stale": "Nie można odczytać ustawień /private/tmp/p4-final-evidence/fixture/control/settings.json: nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku"
+        },
+        "B0": {
+          "source_sha256": "af5ad3db3aedabe7863f7fc09487aeb64e874204bb6bf11c606d73e43aa954c1",
+          "unsafe": true,
+          "forgot_entries_and_metadata": true
+        }
+      }
+    }
+  },
+  "ui": {
+    "pilot": {
+      "composition_root": true,
+      "archive_restore": true,
+      "restart_without_write": true,
+      "schema": 3
+    },
+    "control": {
+      "composition_root": true,
+      "archive_restore": true,
+      "restart_without_write": true,
+      "schema": 3
+    },
+    "new": {
+      "composition_root": true,
+      "archive_restore": true,
+      "restart_without_write": true,
+      "schema": 3
+    }
+  }
+}

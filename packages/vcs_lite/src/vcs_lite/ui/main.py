@@ -1,6 +1,6 @@
 """Entry point and composition root: settings, git, worker, model and the main window.
 
-Trace: DES-VCS-086, REQ-VCS-053, DES-VCS-067, DES-VCS-070, DES-VCS-069, DES-VCS-062, REQ-VCS-104, DEC-VCS-112, DES-VCS-028, DES-VCS-029, DES-VCS-034, DES-VCS-036, DES-VCS-041, DES-VCS-055, REQ-VCS-033, REQ-VCS-103
+Trace: DES-VCS-090, REQ-VCS-057, DES-VCS-086, REQ-VCS-053, DES-VCS-067, DES-VCS-070, DES-VCS-069, DES-VCS-062, REQ-VCS-104, DEC-VCS-112, DES-VCS-028, DES-VCS-029, DES-VCS-034, DES-VCS-036, DES-VCS-041, DES-VCS-055, REQ-VCS-033, REQ-VCS-103
 """
 
 from __future__ import annotations
@@ -39,13 +39,14 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
 def build(settings_path: Path) -> tuple[tk.Tk, AppModel, TkPump]:
     """The whole app without starting it; tests/measure_footprint.py measures exactly this (DES-VCS-034)."""
     store = SettingsStore(settings_path)
+    settings = store.start()
     prepare_tk()
     root = tk.Tk()
     root.title("vcs-lite")
     root.geometry("1100x820")  # room for the history panel (DEC-VCS-118)
     set_window_icon(root, WINDOW_ICON)
     pump, git = TkPump(root, Worker()), GitCli()
-    model = AppModel.from_settings(store.load(), git=git, worker=pump,
+    model = AppModel.from_settings(settings, git=git, worker=pump,
                                    confirm=lambda title, message: ask(root, title, message),
                                    save_settings=store.save, archive_service=ArchiveService(store))
     search = SearchSession(GitGrepSearcher(git), pump, later=tk_later(root), repo=lambda: model.selected_path,

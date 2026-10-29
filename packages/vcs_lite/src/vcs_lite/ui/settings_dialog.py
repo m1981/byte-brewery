@@ -1,6 +1,6 @@
 """Repository dialog E-02 after the reference (UI-REFERENCE §8, P8): modal, folder shown, native checkboxes.
 
-Trace: DES-VCS-086, REQ-VCS-053, DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-019, DES-VCS-042, REQ-VCS-001, REQ-VCS-018, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, E-02
+Trace: DES-VCS-090, REQ-VCS-058, DES-VCS-086, REQ-VCS-053, DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-019, DES-VCS-042, REQ-VCS-001, REQ-VCS-018, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, E-02
 """
 
 from __future__ import annotations
@@ -118,7 +118,7 @@ class RepoDialog(tk.Toplevel):
         self.save_button.pack(side=tk.RIGHT)
         tk.Button(foot, text="Anuluj", command=self.cancel, highlightbackground=C["panel"]).pack(side=tk.RIGHT, padx=(0, 8))
 
-        if self._model.archive_enabled and self._on_archive is not None:
+        if self._model.archive_available and self._on_archive is not None:
             self.archive_button = tk.Button(foot, text="Archiwum…", command=self.open_archive,
                                             highlightbackground=C["panel"])
             self.archive_button.pack(side=tk.RIGHT, padx=(0, 8))

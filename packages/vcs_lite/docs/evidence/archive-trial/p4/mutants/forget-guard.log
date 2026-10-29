@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_at_vcs_084_legacy_forget_is_always_refused ________________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-628/test_at_vcs_084_legacy_forget_0')
+
+    def test_at_vcs_084_legacy_forget_is_always_refused(tmp_path):
+        store = SettingsStore(tmp_path/'settings.json')
+        store.path.write_text(json.dumps({'rootdir':str(tmp_path/'repos'), 'repos':['alpha']}))
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError, match='[Aa]rchiw'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:71: Failed
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_final.py::test_at_vcs_084_legacy_forget_is_always_refused
+1 failed in 0.04s

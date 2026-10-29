@@ -46,12 +46,12 @@ def test_at_vcs_001_save_applies_the_choice_and_closes(root, world):  # noqa: F8
     window = MainWindow(root, model)
     dialog = window.open_settings()
     checks = dict(dialog.checks)
-    checks["alpha"].set(False); checks["beta"].set(True); checks["gamma"].set(True)
+    checks["beta"].set(True); checks["gamma"].set(True)
     dialog.save()
     world.worker.settle()
-    assert model.repo_names == ["beta", "gamma"]
+    assert model.repo_names == ["alpha", "beta", "gamma"]
     assert not dialog.winfo_exists()
-    assert [r.name for r in window.sidebar.rows()] == ["beta", "gamma"]
+    assert [r.name for r in window.sidebar.rows()] == ["alpha", "beta", "gamma"]
 
 
 def test_uc_vcs_01_cancel_changes_nothing(root, world):  # noqa: F811
@@ -64,16 +64,21 @@ def test_uc_vcs_01_cancel_changes_nothing(root, world):  # noqa: F811
     assert model.repo_names == ["alpha"] and not dialog.winfo_exists()
 
 
-def test_req_vcs_018_missing_repository_is_listed_greyed_and_can_be_removed(root, world):  # noqa: F811
+def test_req_vcs_018_missing_repository_is_listed_and_forget_is_refused(root, world, monkeypatch):  # noqa: F811
     rootdir_with_repos(world)
     model = world.start("alpha", "delta")
     window = MainWindow(root, model)
     dialog = window.open_settings()
     assert dialog.checks[-1][0] == "delta" and dialog.checks[-1][1].get() is True
     assert "niedostępne" in dialog.notes["delta"]
+    errors = []
+    monkeypatch.setattr("tkinter.messagebox.showerror", lambda *args, **kwargs: errors.append(args))
     dict(dialog.checks)["delta"].set(False)
     dialog.save()
-    assert model.repo_names == ["alpha"]
+    assert model.repo_names == ["alpha", "delta"]
+    assert dialog.winfo_exists() and "archiw" in errors[0][1].lower()
+    assert dict(dialog.checks)["delta"].get() is True
+    dialog.cancel()
 
 
 def test_uc_vcs_01_missing_rootdir_shows_the_error_and_blocks_saving(root, world, tmp_path):  # noqa: F811

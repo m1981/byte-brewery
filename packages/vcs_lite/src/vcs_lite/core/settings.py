@@ -1,6 +1,6 @@
 """Which repositories are watched: scanning rootdir and persisting the choice.
 
-Trace: DES-VCS-081, DES-VCS-082, REQ-VCS-047, REQ-VCS-048, REQ-VCS-049, DES-VCS-069, REQ-VCS-036, DES-VCS-019, DES-VCS-049, DEC-VCS-106, REQ-VCS-031, DEC-VCS-091, DES-VCS-020, DES-VCS-037, DES-VCS-045, REQ-VCS-001, REQ-VCS-025, REQ-VCS-017, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027
+Trace: DES-VCS-089, DES-VCS-090, REQ-VCS-057, REQ-VCS-058, DES-VCS-081, DES-VCS-082, REQ-VCS-047, REQ-VCS-048, REQ-VCS-049, DES-VCS-069, REQ-VCS-036, DES-VCS-019, DES-VCS-049, DEC-VCS-106, REQ-VCS-031, DEC-VCS-091, DES-VCS-020, DES-VCS-037, DES-VCS-045, REQ-VCS-001, REQ-VCS-025, REQ-VCS-017, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027
 """
 
 from __future__ import annotations
@@ -44,8 +44,7 @@ class Settings:
     history_height: int = 240                  # the history panel, in points (DES-VCS-069)
 
     generation: int = field(default=0, compare=False)
-    delete_retired: bool = False
-    archive_enabled: bool = False
+    source_schema: int = field(default=1, compare=False)
     archived_repos: tuple[str, ...] = ()
     extra_json: str = "{}"                     # immutable representation of extension metadata
     revision: str | None = field(default=None, compare=False, repr=False)
@@ -61,10 +60,10 @@ class Settings:
         data = json.loads(self.extra_json)
         if not isinstance(data, dict):
             raise ValueError("dodatkowe metadane muszą być obiektem JSON")
+        data["archive_v1"] = archive_metadata(self, allow_new=True)
         data.update({"rootdir": self.rootdir, "repos": list(self.repos), "list_view": self.list_view,
                      "markdown_theme": self.markdown_theme, "history_height": self.history_height,
-                     "schema_version": 2, "generation": self.generation,
-                     "delete_retired": self.delete_retired, "archive_enabled": self.archive_enabled,
+                     "schema_version": 3, "generation": self.generation,
                      "archived_repos": list(self.archived_repos)})
         if self.external_diff_tool:
             data["external_diff_tool"] = list(self.external_diff_tool)
@@ -77,24 +76,25 @@ class Settings:
         if not isinstance(data, dict):
             raise ValueError("oczekiwano obiektu JSON")
         version = data.get("schema_version", 1)
-        if type(version) is not int or version not in (1, 2):
+        if type(version) is not int or version not in (1, 2, 3):
             raise ValueError("nieobsługiwany schema_version; użyj zgodnego wydania, nie zapisuj tego pliku")
-        archive_keys = {"generation", "delete_retired", "archive_enabled", "archived_repos"}
-        if version == 2 and not (archive_keys | {"rootdir", "repos"}).issubset(data):
-            raise ValueError("niekompletny schemat 2: brak wymaganych pól")
-        if version == 1 and archive_keys.intersection(data):
-            raise ValueError("metadane archiwum wymagają schematu 2")
+        flags = {"delete_retired", "archive_enabled"}
+        archive_keys = {"generation", "archived_repos"} | flags
+        required = {"rootdir", "repos", "generation", "archived_repos", "archive_v1"}
+        if version in (2, 3) and not (required | (flags if version == 2 else set())).issubset(data):
+            raise ValueError("niekompletny schemat archiwum: brak wymaganych pól")
+        if version == 1 and (archive_keys | {"archive_v1"}).intersection(data):
+            raise ValueError("metadane archiwum wymagają wersjonowanego schematu")
+        if version == 2 and any(data[key] is not True for key in flags):
+            raise ValueError("P4 wymaga ukończonego P3; dokończ przełączenie zgodnym wydaniem")
+        if version == 3 and flags.intersection(data):
+            raise ValueError("schemat 3 nie dopuszcza wycofanych flag")
         generation = data.get("generation", 0)
         if type(generation) is not int or generation < 0:
             raise ValueError("generation musi być nieujemną liczbą całkowitą")
-        retired, enabled = data.get("delete_retired", False), data.get("archive_enabled", False)
-        if type(retired) is not bool or type(enabled) is not bool:
-            raise ValueError("delete_retired i archive_enabled muszą być bool")
         archived = _strings(data, "archived_repos", ())
         if len(set(archived)) != len(archived) or any(not Path(p).is_absolute() or str(Path(p).resolve()) != p for p in archived):
             raise ValueError("archived_repos wymaga unikalnych, znormalizowanych pełnych ścieżek")
-        if archived and not retired:
-            raise ValueError("archiwum wymaga trwałej polityki delete_retired")
         defaults = cls()
         rootdir = data.get("rootdir", defaults.rootdir)
         if not isinstance(rootdir, str):
@@ -119,16 +119,67 @@ class Settings:
         known = {"schema_version", "rootdir", "repos", "external_diff_tool", "list_view", "markdown_theme",
                  "history_height", "diff_tool", "show_folders"} | archive_keys
         extra_json = json.dumps({k: v for k, v in data.items() if k not in known}, sort_keys=True, allow_nan=False)
-        return cls(
+        settings = cls(
             rootdir=rootdir,
             repos=repos,
-            generation=generation, delete_retired=retired, archive_enabled=enabled,
+            generation=generation, source_schema=version,
             archived_repos=archived, extra_json=extra_json,
             external_diff_tool=_strings(data, "external_diff_tool", defaults.external_diff_tool),
             list_view=list_view,
             markdown_theme=markdown_theme,
             history_height=history_height,
         )
+        if version in (2, 3):
+            archive_metadata(settings)
+        return settings
+
+
+def archive_metadata(current: Settings, *, allow_new: bool = False) -> dict:
+    """Validate final identities/receipts; only a writer may catalog newly added names."""
+    extra = json.loads(current.extra_json)
+    if not isinstance(extra, dict):
+        raise ValueError("Niepoprawne dodatkowe metadane")
+    meta = extra.get("archive_v1")
+    if "archive_v1" not in extra and allow_new and current.source_schema == 1:
+        meta = {"version": 1, "root": str(current.root_path.resolve()),
+                "entries": {}, "pending": [], "receipts": {}}
+    if (not isinstance(meta, dict) or set(meta) != {"version", "root", "entries", "pending", "receipts"} or
+            type(meta["version"]) is not int or meta["version"] != 1 or
+            meta["root"] != str(current.root_path.resolve()) or meta["pending"] != [] or
+            not isinstance(meta["entries"], dict) or not isinstance(meta["receipts"], dict)):
+        raise ValueError("Niekompletne lub uszkodzone archiwum; wymagane ukończone P3")
+    known = {}
+    for name in current.repos:
+        path = str(current.repo_path(name).resolve())
+        if path in known:
+            raise ValueError("Dwa wpisy wskazują tę samą tożsamość")
+        known[path] = name
+    for path in current.archived_repos:
+        known[path] = meta["entries"].get(path, Path(path).name)
+    for path, name in {**known, **meta["entries"]}.items():
+        if (not isinstance(path, str) or not isinstance(name, str) or not name or
+                name in (".", "..") or Path(name).name != name or
+                not Path(path).is_absolute() or str(Path(path).resolve()) != path or
+                str(current.repo_path(name).resolve()) != path):
+            raise ValueError("Niezgodna tożsamość wpisu lub zmieniony alias; zachowano dane")
+    if len(set(known.values())) != len(known):
+        raise ValueError("Nazwa wskazuje różne tożsamości")
+    stored = meta["entries"]
+    if (any(path not in known or known[path] != name for path, name in stored.items()) or
+            (not allow_new and stored != known)):
+        raise ValueError("Niekompletny lub niezgodny katalog archiwum")
+    # Archived identities may never be synthesized by a preferences writer.
+    if any(path not in stored for path in current.archived_repos):
+        raise ValueError("Brak tożsamości archiwalnego wpisu")
+    for command_id, receipt in meta["receipts"].items():
+        if (not isinstance(command_id, str) or not command_id.strip() or not isinstance(receipt, dict) or
+                set(receipt) != {"action", "path", "state", "generation"} or
+                receipt["action"] not in ("archive", "restore") or
+                not isinstance(receipt["path"], str) or receipt["path"] not in stored or
+                receipt["state"] != ("archived" if receipt["action"] == "archive" else "active") or
+                type(receipt["generation"]) is not int or not 0 < receipt["generation"] <= current.generation):
+            raise ValueError("Uszkodzone potwierdzenie polecenia; zachowano dane")
+    return {**meta, "entries": known if allow_new else stored}
 
 
 def _strings(data: dict[str, Any], key: str, default: tuple[str, ...]) -> tuple[str, ...]:
@@ -155,9 +206,8 @@ def scan_rootdir(rootdir: Path) -> list[str]:
 
 def guard_legacy_choice(current: Settings, candidate: Settings) -> None:
     """Guard in both model and persistence: stale requests are checked again under the file lock."""
-    if current.delete_retired:
-        if current.root_path.resolve() != candidate.root_path.resolve() or not set(current.repos).issubset(candidate.repos):
-            raise SettingsError("Zapominanie wpisów jest wycofane. Użyj archiwizacji w zgodnym wydaniu; zachowano dane.")
+    if current.root_path.resolve() != candidate.root_path.resolve() or not set(current.repos).issubset(candidate.repos):
+        raise SettingsError("Zapominanie wpisów jest wycofane. Użyj archiwizacji w zgodnym wydaniu; zachowano dane.")
     if {str(candidate.repo_path(n).resolve()) for n in candidate.repos}.intersection(current.archived_repos):
         raise SettingsError("Wpis jest w archiwum. Użyj przywracania w zgodnym wydaniu; zachowano dane.")
 
@@ -201,35 +251,30 @@ class SettingsStore:
         """Commit preferences from a loaded snapshot; a stale revision is never silently merged."""
         return self._commit(settings)
 
-    def activate_archive_policy(self, expected: Settings) -> Settings:
-        return self._commit(replace(expected, delete_retired=True), control="activate")
+    def start(self) -> Settings:
+        """Explicit composition-root initialization; load itself never writes."""
+        current = self.load()
+        return self.save(current) if current.revision is None or current.source_schema != 3 else current
 
-    def disable_archive_exposure(self, expected: Settings) -> Settings:
-        return self._commit(replace(expected, archive_enabled=False), control="disable")
-
-    def _commit(self, settings: Settings, *, control: str | None = None) -> Settings:
+    def _commit(self, settings: Settings) -> Settings:
         try:
             with self._locked():
                 current = self.load()
                 if settings.revision != current.revision:
                     raise SettingsError("Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.")
-                candidate = replace(Settings.from_dict(settings.to_dict()), revision=settings.revision)
                 if current.revision is not None:
-                    guard_legacy_choice(current, candidate)
+                    guard_legacy_choice(current, settings)
                     protected = ["archived_repos", "extra_json", "generation"]
-                    if control != "activate":
-                        protected.append("delete_retired")
-                    if control != "disable":
-                        protected.append("archive_enabled")
-                    if any(getattr(current, key) != getattr(candidate, key) for key in protected):
-                        raise SettingsError("Zwykły zapis nie zmienia metadanych archiwum ani polityki. Użyj właściwej operacji zgodnego wydania.")
-                return self._write_snapshot(current, candidate)
+                    if any(getattr(current, key) != getattr(settings, key) for key in protected):
+                        raise SettingsError("Zwykły zapis nie zmienia metadanych archiwum. Użyj właściwej operacji.")
+                return self._write_snapshot(current, settings)
         except (OSError, ValueError, TypeError) as exc:
             raise SettingsError(f"Nie można zapisać ustawień {self.path}: {exc}") from exc
 
     def _write_snapshot(self, current: Settings, candidate: Settings) -> Settings:
         """Internal publisher; caller holds _locked and has checked the operation's contract."""
-        candidate = replace(Settings.from_dict(candidate.to_dict()), generation=current.generation + 1)
+        candidate = replace(candidate, generation=current.generation + 1)
+        candidate = Settings.from_dict(candidate.to_dict())
         payload = json.dumps(candidate.to_dict(), ensure_ascii=False, indent=2, allow_nan=False)
         result = replace(candidate, revision=self._revision(payload.encode("utf-8")))
         self._write_atomically(payload)

@@ -695,10 +695,11 @@ def test_at_vcs_001_saving_the_choice_updates_the_list_and_settings(world):
     world.save_settings = saved.append
     model = world.start("alpha")
     world.select("alpha")
-    model.set_repos(["beta", "gamma"]); world.worker.settle()
-    assert model.repo_names == ["beta", "gamma"]
-    assert model.selected is None
-    assert saved[-1].repos == ("beta", "gamma")
+    old = model.view("alpha")
+    model.set_repos(["alpha", "beta", "gamma"]); world.worker.settle()
+    assert model.repo_names == ["alpha", "beta", "gamma"]
+    assert model.selected == "alpha" and model.view("alpha") is old
+    assert saved[-1].repos == ("alpha", "beta", "gamma")
     assert model.view("beta").status is not None  # newly chosen repositories are refreshed
 
 

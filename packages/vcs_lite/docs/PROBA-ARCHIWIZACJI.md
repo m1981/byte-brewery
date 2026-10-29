@@ -1,8 +1,8 @@
 # Próba zmiany SDLC — rejestr i punkt wznowienia
 
-Zaktualizowano: 2026-10-29. Status: **P0–P3 wykonane technicznie; następne przygotowanie kontraktu P4. Odbiór całej próby i ocena kosztu U otwarte.**
+Zaktualizowano: 2026-10-29. Status: **P0–P3 wykonane technicznie; kandydat P4 sprawdzony, oczekuje niezależnego R. Odbiór całej próby i ocena kosztu U otwarte.**
 
-**Bieżący punkt wznowienia:** „Domknięcie P3 i wynik przekazania pracy” na końcu tego pliku. B1: trial-archive-b1 / 5dafd1e; P2: trial-archive-p2 / ea81d9c. P3: poprawiony kod/dowody 1193e5d, 807 testów dokładnego indeksu passed; niezależny R zamknął R1/R2. Lokalny tag trial-archive-p3 obejmuje również zapis recenzji i nadzoru. Historyczne „następne kroki” niżej nie zastępują tego punktu. P4 nie wykonano.
+**Bieżący punkt wznowienia:** końcowa sekcja P4 tego pliku. „Domknięcie P3 i wynik przekazania pracy” jest historyczną podstawą P4. B1: trial-archive-b1 / 5dafd1e; P2: trial-archive-p2 / ea81d9c. P3: poprawiony kod/dowody 1193e5d, 807 testów dokładnego indeksu passed; niezależny R zamknął R1/R2. Lokalny tag trial-archive-p3 obejmuje również zapis recenzji i nadzoru. Historyczne „następne kroki” niżej nie zastępują tego punktu. Kandydat P4: 800 testów passed, dowody w p4; niezależny R i tag dostawy otwarte.
 
 ## Zamiar i upoważnienie
 
@@ -271,6 +271,8 @@ Osobny R z czystym kontekstem, zorganizowany przez root, oceni finalny materiał
 
 ### Odtworzenie P3 i granice dowodu
 
+**Po P4 instrukcja historyczna:** poniższe komendy wykonuj na wyeksportowanym `trial-archive-p3`, nie na źródłach P4. Aktualny skrypt P4 sam eksportuje ten niezmienny kod do osobnego katalogu. Historyczny gate P3 nie potwierdza kodu P4.
+
 Z worktree, po zatrzymaniu innych zapisów do wskazanych testowych plików:
 
 ```sh
@@ -384,4 +386,34 @@ Wykonano nowy run_trial na osobnym artifacts/archive-trial/p3-corrected-candidat
 
 Zmiany funkcji testowych zostaną wymienione w końcowym diff/rejestrze; nie obniżamy wymagań CAS, receipts, ochrony tożsamości ani braku półzmian. Historyczne scenariusze przejściowe otrzymają status dormant i link do zachowanego tagu, zamiast fikcyjnego pass lub skip w bieżącej regresji. Pozostałe aktualne testy nie dostają wyjątków dla P4.
 
-**DoD:** przegląd kontraktu → commit specyfikacji → behawioralny RED (nie brak API) → implementacja/GREEN, kontrola czułości guard/receipt lub granicy migracji, regresja dokładnego indeksu z sesją Tk → manifest/kandydat → niezależny R i jedna runda korekt. Tag dopiero po R. Root prowadzi nadrzędne PLAN/STAN. Odbiór użyteczności i kosztu U pozostaje otwarty. Aktualny punkt wznowienia: kontrakt oczekuje R, kod P4 jeszcze niezmieniony.
+**DoD:** przegląd kontraktu → commit specyfikacji → behawioralny RED (nie brak API) → implementacja/GREEN, kontrola czułości guard/receipt lub granicy migracji, regresja dokładnego indeksu z sesją Tk → manifest/kandydat → niezależny R i jedna runda korekt. Tag dopiero po R. Root prowadzi nadrzędne PLAN/STAN. Odbiór użyteczności i kosztu U pozostaje otwarty. Historyczny punkt przed kodem: kontrakt oczekiwał R, kod był niezmieniony; wynik przeglądu i bieżące wykonanie w końcowej sekcji P4.
+
+
+## P4 — wykonanie i kandydat, 2026-10-29
+
+**ARC-Z32 / spec przed kodem:** pozytywny niezależny przegląd kontraktu po korekcie C1: parser nie rozlicza zewnętrznych zamiarów, procedura najpierw zatrzymuje innych writerów, następnie sprawdza gate/tożsamość P3 i importuje. Raport [contract-review.md](evidence/archive-trial/p4/contract-review.md). Spec commit e6c39ae; 22 testy traceability dokładnego indeksu passed. RED: 13 oczekiwanych porażek zachowania, 3 kontrole już passed; brak porażek braku API/importu. [red.log](evidence/archive-trial/p4/red.log).
+
+**ARC-Z33 / implementacja:** format 3, bez pól runtime obu flag i bez activate/disable/prepare/enable/migrate_batch; jedyne tekstowe odwołanie do flag w src to walidacja granicy formatu. Katalog i receipts waliduje wspólna funkcja settings/archive; nowy wpis katalogowany w tym samym zapisie. start() jawnie zapisuje nową/legacy/P3 konfigurację przed modelem, a format3 po restarcie nie zmienia bajtów. Stare set_repos nadal dodaje, lecz nigdy nie zapomina. Zachowany układ UI; dostępność wynika z adaptera, nie ustawień.
+
+**Rozliczenie testów:** funkcje przejściowe wymienione w [replaced-test-functions.json](evidence/archive-trial/p4/replaced-test-functions.json) zastąpiono według mapy przed kodem. AT-071/073/077–081 są dormant jako historyczne kontrakty (testy wspólnych zachowań pozostają). Dawne test_archive_p3.py i test_archive_p3_ui.py są w niezmiennym tagu; bieżąca regresja sprawdza test_archive_final.py i test_archive_final_ui.py. Odtworzone 44 historyczne testy procedury/traceability na eksporcie P3 passed, oddzielnie od P4. Próby callbacków wykonują rzeczywiste archive/restore. Test wyboru sprawdza dodanie i zachowanie starego widoku; osobny test odmowy zachowuje brakujący wpis. Kontrolowane błędy zapisu modelu/dialogu dodają nowy wpis, aby dotrzeć do I/O zamiast zatrzymać się wcześniej na guard.
+
+**ARC-Z34 / próby i własne błędy przygotowania:** 115 testów core/model/trace i 102 testy UI/model passed przed końcową regresją. Pierwszy selektywny przebieg UI miał zły import pomocnika; przeniesiono go do tests/archive_fixtures.py. Następny zatrzymano, ponieważ nowa próba odmowy otworzyła modalny messagebox; zastosowano istniejący wzorzec atrapy i sprawdzono treść oraz zachowanie wyboru. Root zauważył stojący log już po przerwaniu przez wykonawcę. Smoke początkowo wybrał Menu zamiast MainWindow, potem próbował uruchomić dwa Tk w jednym procesie z cache fontów. Poprawiony test restartuje rzeczywisty proces. Zachowano logi tych błędów; nie są RED produktu ani pass. Kod produktu nie wymagał korekty wskutek tych usterek pomocników.
+
+**Aktualny punkt wznowienia / A:** końcowe dowody P4 i regresja dokładnego indeksu w przygotowaniu; potem manifest i zamknięty kandydat do niezależnego R. Dwa mutanty (usunięcie guard oraz akceptacja brakującego katalogu) wykryte z właściwego powodu. Bez tagu przed R. U nadal zachowuje odbiór użyteczności i kosztu całej próby.
+
+**ARC-Z35 / końcowa weryfikacja kandydata:** pełna regresja dokładnej kopii indeksu: **800 passed w 83,56 s, bez skip**. Końcowy run_trial oraz dwa mutanty wykonano z tego samego eksportu; [execution-binding.json](evidence/archive-trial/p4/execution-binding.json) wiąże 118 plików źródeł/testów/skryptów/config. Źródła aplikacji są krótsze netto; nie dodano frameworka. [test-transition-map.json](evidence/archive-trial/p4/test-transition-map.json) rozlicza każdą usuniętą/dodaną/zmienioną funkcję testową względem P3; liczba testów nie jest metryką pokrycia. Historia P3 pozostaje osobno (44 testy), nie wlicza się do 800.
+
+**Wynik P4-01–05:** nowy start, obie kohorty P3 oraz restart GUI działają z archiwizacją bez flag. Historyczny kod P3 najpierw utworzył nowe fixture i zaliczył własny gate; proces zakończył się przed odczytem/importem P4. Import zachował wszystkie wartości poza usuniętymi flagami, numerem schematu i podniesioną generacją. Zachowane notatki i stare receipts; replay archiwizacji po restore nie zmienia danych. Rzeczywiste moduły SettingsStore B1 oraz P3 odmówiły zarówno świeżego odczytu 3, jak zapisu starej migawki odczytanej przed migracją, bez zmiany bajtów. Rzeczywisty B0 na osobnych kopiach usunął metadane i wpisy, potwierdzając jego wykluczenie. To próba magazynów historycznych wydań, nie całego ich GUI. [result.json](evidence/archive-trial/p4/result.json), [p3-gate.json](evidence/archive-trial/p4/p3-gate.json), input/final-data i logi UI zapisują przedmiot.
+
+**Start i odtworzenie:** najpierw zatrzymaj pozostałych writerów plików próby i sprawdź aktualny gate/tożsamość P3 historycznym kodem. Po spełnieniu warunku `SettingsStore(path).start()` lub zwykłe `python -m vcs_lite.ui.main --settings <izolowany/settings.json>` przechodzi do 3. Brak pliku tworzy puste archiwum; legacy1 zachowuje znane aktywne wpisy; niegotowe2 odmawia. Od tej granicy rollback B1/off jest wycofany: zatrzymaj operacje, zachowaj bieżące pliki/notatki i użyj zgodnego P4 albo naprawy naprzód. Brak bezstratnego downgrade i brak ochrony przed dowolnym ręcznie uruchomionym B0. Nigdy nie uruchamiaj próby bez jawnego `--settings`.
+
+Odtworzenie całego dowodu P4 (nowy, nieistniejący katalog, interpreter i sesja Tk jak w P0), z katalogu worktree:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=packages/vcs_lite/src /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python packages/vcs_lite/docs/evidence/archive-trial/p4/run_trial.py /tmp/vcs-p4-new "$PWD"
+PYTHONDONTWRITEBYTECODE=1 /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python packages/vcs_lite/docs/evidence/archive-trial/p4/run_mutants.py /tmp/vcs-p4-new-mutants
+```
+
+Skrypty zapisują wyłącznie nowe katalogi wyjściowe i kopie; nie nadpisują dowodów w repo. run_trial eksportuje niezmienny commit P3 z lokalnej historii i nie używa osobistych ustawień. input/final-data to zachowane bajty z pełnymi ścieżkami oryginalnych fixture, nie przenośne gotowe środowisko. Przeniesienie samych plików nie odtwarza gate; służy do tego skrypt. Manifest rozróżnia aktualne dowody końcowe od historycznych logów przygotowania.
+
+**Punkt wznowienia po kandydacie / root i R:** kod/testy/dowody P4 gotowe do niezależnej oceny zamkniętego commita, bez finalnego tagu. P4-06 oczekuje R. Po ewentualnej jednej rundzie korekt ponownie związać materiał; dopiero R bez blokerów umożliwia techniczną dostawę. Po technicznym P4 root rozlicza całe P0–P4 wraz z ograniczeniami doświadczenia i wraca do istniejącego E3–E5. U nadal decyduje o użyteczności/narzucie i odbiorze; testy nie zastępują tego podpisu. Brak nowych badań dla wymuszenia dodatniego wyniku, push/instalacji/zmian osobistych danych nie wykonano.

@@ -1,6 +1,6 @@
 """Explicit archive/restore UI; pending command IDs survive retries in this window.
 
-Trace: DES-VCS-086, REQ-VCS-053, REQ-VCS-051
+Trace: DES-VCS-090, REQ-VCS-058, DES-VCS-086, REQ-VCS-053, REQ-VCS-051
 """
 from pathlib import Path
 import tkinter as tk
@@ -81,7 +81,7 @@ class ArchiveDialog(tk.Toplevel):
             widget.delete(0, tk.END)
             for path, name in rows:
                 widget.insert(tk.END, name + (' — niedostępne' if not (Path(path)/'.git').exists() else ''))
-        state = tk.NORMAL if self.model.archive_enabled else tk.DISABLED
+        state = tk.NORMAL if self.model.archive_available else tk.DISABLED
         self.archive_button.configure(state=state)
         self.restore_button.configure(state=state)
         self.retry_button.configure(state=tk.NORMAL if self.pending else tk.DISABLED)
@@ -119,8 +119,7 @@ class ArchiveDialog(tk.Toplevel):
             self.status.configure(text=f'Nie odświeżono. {exc}')
             return
         self.render()
-        self.status.configure(text='Odczytano bieżący stan.' if self.model.archive_enabled else
-                              'Archiwizacja wyłączona. Dane archiwum zachowano.')
+        self.status.configure(text='Odczytano bieżący stan.')
 
     def close(self):
         try: self.grab_release()

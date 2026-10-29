@@ -1,0 +1,14 @@
+{
+  "forget-guard": {
+    "killed": true,
+    "returncode": 1,
+    "test": "tests/core/test_archive_final.py::test_at_vcs_084_legacy_forget_is_always_refused",
+    "reason": "missing required refusal"
+  },
+  "incomplete-catalog": {
+    "killed": true,
+    "returncode": 1,
+    "test": "tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[missing_entry]",
+    "reason": "missing required refusal"
+  }
+}

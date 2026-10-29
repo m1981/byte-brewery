@@ -622,7 +622,7 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     And błąd zapisu zachowuje tekst i nie pozwala zamknąć okna
 
 
-  @AT_VCS_071 @confirmed @REQ_VCS_047 @VER_VCS_026
+  @AT_VCS_071 @dormant @REQ_VCS_047 @VER_VCS_026
   Scenario: Wydanie zgodności zachowuje dane nowego formatu
     Given stare ustawienia oraz ustawienia schematu 2 z archiwalnym wpisem i dodatkowymi metadanymi
     When B1 odczytuje i zapisuje zmianę motywu, widoku lub wysokości historii
@@ -636,7 +636,7 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     Then druga otrzymuje odmowę z instrukcją ponownego odczytu
     And zajęta blokada i awaria przed wymianą pliku zachowują poprzednią zawartość
 
-  @AT_VCS_073 @confirmed @REQ_VCS_049 @VER_VCS_026
+  @AT_VCS_073 @dormant @REQ_VCS_049 @VER_VCS_026
   Scenario: Trwała granica wycofania starej operacji
     Given B1 aktywowała politykę wycofania zapominania wpisów
     When stare wejście próbuje usunąć wpis lub przywrócić wpis archiwalny
@@ -666,14 +666,14 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     Then wpis pozostaje aktywny, a wynik A jest historyczny
     And użycie ID A dla innego działania lub wpisu jest odrzucone
 
-  @AT_VCS_077 @confirmed @REQ_VCS_052 @VER_VCS_027
+  @AT_VCS_077 @dormant @REQ_VCS_052 @VER_VCS_027
   Scenario: Wznowienie migracji nie nadpisuje nowszej archiwizacji
     Given migracja katalogu została przerwana po pierwszej partii
     When inna instancja archiwizuje wpis i migracja jest wznowiona
     Then postęp i dane pozostają spójne, a wpis pozostaje archiwalny
     And kod B1 zachowuje dane rzeczywiście zapisane przez P2
 
-  @AT_VCS_078 @confirmed @REQ_VCS_053 @VER_VCS_027
+  @AT_VCS_078 @dormant @REQ_VCS_053 @VER_VCS_027
   Scenario: Kontrolowana ekspozycja i jawne ponowienie w oknie
     Given pilot ma ekspozycję włączoną, a kontrolny plik wyłączoną
     When użytkownik otwiera archiwum, wykonuje operację i ponawia niepotwierdzoną
@@ -681,20 +681,20 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     And wyłączenie ekspozycji blokuje nowe operacje także w już otwartym oknie
 
 
-  @AT_VCS_079 @confirmed @REQ_VCS_054 @VER_VCS_028
+  @AT_VCS_079 @dormant @REQ_VCS_054 @VER_VCS_028
   Scenario: Pełne przełączenie i wznowienie obu kohort
     Given nowe pilot on i control off z częściową migracją oraz dodatkiem B1
     When procedura zostaje przerwana między kohortami i ponowiona
     Then obie mają pełny katalog i ekspozycję bez utraty danych lub podwójnych skutków
 
-  @AT_VCS_080 @confirmed @REQ_VCS_055 @VER_VCS_028
+  @AT_VCS_080 @dormant @REQ_VCS_055 @VER_VCS_028
   Scenario: Znane zamiary mają sprawdzalne rozstrzygnięcie
     Given jawna lista starego wyboru, utraconego potwierdzenia, retry po restore i starej migawki
     When wykonawca rozlicza listę i świadomie ponawia odrzucony nowy zamiar po odczycie
     Then stare wejście odmawia a retry historycznego ID nie cofa restore
     And żadna pozycja nie pozostaje nierozstrzygnięta
 
-  @AT_VCS_081 @confirmed @REQ_VCS_056 @VER_VCS_028
+  @AT_VCS_081 @dormant @REQ_VCS_056 @VER_VCS_028
   Scenario: Gotowość jest związana z konkretnym materiałem
     Given obie kohorty są kompletne i znane zamiary rozstrzygnięte
     When po uzyskaniu pass zmieni się konfiguracja
@@ -702,29 +702,32 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     And błędna kohorta, off, niepełny katalog lub otwarty zamiar blokują pass
     And końcowe dane obsługuje UI oraz zachowany magazyn B1 po wyłączeniu ekspozycji na kopii
 
-  @AT_VCS_082 @proposal @REQ_VCS_057 @VER_VCS_029
+  @AT_VCS_082 @confirmed @REQ_VCS_057 @VER_VCS_029
   Scenario: Nowa konfiguracja ma trwałą archiwizację bez flag
     Given brak pliku albo zachowany legacy wybór repo
     When aplikacja uruchamia konfigurację i użytkownik archiwizuje oraz przywraca wpis
     Then schemat 3 i kompletny katalog przetrwają restart a notatka pozostaje
     And dodany wpis jest skatalogowany w tym samym zapisie
 
-  @AT_VCS_083 @proposal @REQ_VCS_057 @VER_VCS_029
+  @AT_VCS_083 @confirmed @REQ_VCS_057 @VER_VCS_029
   Scenario: P4 przyjmuje wyłącznie ukończone P3
     Given obie kohorty ukończonego P3 z wpisami i receipts
     When start przenosi je do schematu 3
     Then wszystkie dane poza usuniętymi flagami oraz notatki są zachowane
     And off, pending, brak katalogu lub awaria zapisu daje odmowę bez półzmian
 
-  @AT_VCS_084 @proposal @REQ_VCS_058 @REQ_VCS_059 @VER_VCS_029
+  @AT_VCS_084 @confirmed @REQ_VCS_058 @REQ_VCS_059 @VER_VCS_029
   Scenario: Stare wejścia nie przywracają zapominania
     Given legacy dane albo schemat 3 oraz zachowane rzeczywiste B1 i P3
     When stary wybór próbuje zapomnieć wpis albo stary magazyn zapisać nowe dane
     Then odmowa zachowuje bajty a rollback B1 jest jawnie niedopuszczalny
 
-  @AT_VCS_085 @proposal @REQ_VCS_058 @VER_VCS_029
+  @AT_VCS_085 @confirmed @REQ_VCS_058 @VER_VCS_029
   Scenario: Końcowe archive i restore zachowują bezpieczeństwo
     Given aktualny model i UI schematu 3
     When wystąpi stale, awaria, utracone potwierdzenie albo callback dawnego widoku
     Then brak półzmian a retry po restore nie cofa przywrócenia
     And UI pozwala świadomie odświeżyć stan oraz zachowuje notatki i preferencje
+
+  # P4: AT-071/073/077–081 są historyczne, wykonywalne na trial-archive-p3.
+  # Aktualne zachowania wspólne nadal testowane, nowy kontrakt: AT-082–085.

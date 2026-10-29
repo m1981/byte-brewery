@@ -23,7 +23,7 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | REQ-VCS-015 | DES-VCS-018 | — | VER-VCS-012 | test_des_vcs_018_focus_events_of_the_window_are_bound, test_des_vcs_018_moving_the_focus_inside_the_window_does_not_refresh, test_req_vcs_015_coming_back_from_another_app_refreshes_once_after_300_ms, test_req_vcs_015_refresh_all_updates_every_watched_repository, test_uc_vcs_02_detached_head_allows_commit_but_not_push_or_pull, test_uc_vcs_02_detached_head_has_no_branch, test_uc_vcs_02_detached_head_shows_the_commit_and_explains_why | vcs_lite/app/model.py, vcs_lite/ui/main_window.py |
 | REQ-VCS-016 | DES-VCS-016, DES-VCS-043 | — | VER-VCS-012 | test_des_vcs_016_a_failing_job_delivers_its_error, test_des_vcs_016_another_repo_can_run_meanwhile, test_des_vcs_016_on_done_may_schedule_a_follow_up_on_the_same_key, test_des_vcs_016_second_operation_on_a_busy_repo_is_rejected, test_des_vcs_043_badges_count_changes_skip_clean_and_name_conflicts, test_des_vcs_043_banner_shows_the_failed_operation_and_closes, test_des_vcs_043_both_buttons_open_the_dialog, test_des_vcs_043_branch_summary_names_the_upstream, test_des_vcs_043_busy_bar_runs_only_during_an_operation, test_des_vcs_043_busy_label_names_the_running_operation, test_des_vcs_043_conflict_chip_counts_the_files_in_conflict, test_des_vcs_043_count_follows_the_checkboxes, test_des_vcs_043_empty_state_description_wraps_at_46_characters, test_des_vcs_043_empty_state_for_a_clean_repository, test_des_vcs_043_empty_state_is_drawn_in_the_file_area, test_des_vcs_043_empty_state_without_a_selection, test_des_vcs_043_empty_state_without_chosen_repositories, test_des_vcs_043_error_can_be_dismissed, test_des_vcs_043_failed_commit_names_the_operation, test_des_vcs_043_no_empty_state_when_there_are_changes, test_des_vcs_043_reduced_motion_shows_a_still_bar_and_stops_cleanly, test_des_vcs_043_status_bar_shows_when_the_selected_repo_was_refreshed, test_des_vcs_043_unresolved_conflict_names_the_operation, test_req_vcs_016_busy_repo_says_so_in_the_sidebar, test_req_vcs_016_no_second_operation_while_one_is_running | vcs_lite/app/model.py, vcs_lite/app/worker.py, vcs_lite/ui/file_list.py, vcs_lite/ui/main_window.py, vcs_lite/ui/pump.py, vcs_lite/ui/sidebar.py |
 | REQ-VCS-017 | DES-VCS-002, DES-VCS-019, DES-VCS-038, DES-VCS-048 | AT-VCS-017, AT-VCS-027 | VER-VCS-007 | test_at_vcs_017_browsing_does_not_change_the_repository, test_at_vcs_027_temp_files_disappear_and_the_repo_is_refreshed_after_closing, test_des_vcs_002_git_never_prompts_in_a_hidden_terminal, test_des_vcs_002_reads_do_not_take_optional_locks, test_des_vcs_019_corrupt_file_is_reported_not_silently_reset, test_des_vcs_019_defaults_when_no_settings_file_exists, test_des_vcs_019_missing_keys_fall_back_to_defaults, test_des_vcs_019_rootdir_keeps_tilde_and_expands_on_use, test_des_vcs_019_the_old_beyond_compare_key_is_not_read, test_des_vcs_019_values_of_the_wrong_type_are_reported, test_des_vcs_038_empty_side_is_an_empty_file, test_des_vcs_038_git_sides_are_read_only_temp_files_with_the_file_name, test_des_vcs_038_temp_files_are_removed_after_the_tool_exits, test_des_vcs_038_temp_files_are_removed_when_the_tool_cannot_start, test_req_vcs_017_saving_settings_writes_nothing_into_repositories | vcs_lite/app/model.py, vcs_lite/core/difftool.py, vcs_lite/core/gitcli.py, vcs_lite/core/repo.py, vcs_lite/core/settings.py, vcs_lite/ui/settings_dialog.py |
-| REQ-VCS-018 | DES-VCS-023 | AT-VCS-002 | VER-VCS-005 | test_at_vcs_002_removed_repository_is_unavailable_and_others_keep_working, test_des_vcs_023_clicking_a_row_selects_that_repository, test_des_vcs_023_empty_sidebar_says_none, test_des_vcs_023_long_names_are_shortened_to_fit, test_des_vcs_023_repo_list_follows_model_changes, test_des_vcs_023_short_lists_do_not_scroll, test_des_vcs_023_sidebar_draws_state_line_badge_and_selection, test_des_vcs_023_sidebar_scrolls_when_repositories_do_not_fit, test_req_vcs_018_chosen_repository_missing_from_disk_stays_listed, test_req_vcs_018_empty_state_for_an_unavailable_repository, test_req_vcs_018_missing_repository_is_listed_greyed_and_can_be_removed, test_req_vcs_018_unavailable_repo_has_its_own_line_and_no_badge, test_uc_vcs_02_detached_head_allows_commit_but_not_push_or_pull, test_uc_vcs_02_detached_head_has_no_branch, test_uc_vcs_02_detached_head_shows_the_commit_and_explains_why | vcs_lite/app/model.py, vcs_lite/ui/settings_dialog.py, vcs_lite/ui/sidebar.py |
+| REQ-VCS-018 | DES-VCS-023 | AT-VCS-002 | VER-VCS-005 | test_at_vcs_002_removed_repository_is_unavailable_and_others_keep_working, test_des_vcs_023_clicking_a_row_selects_that_repository, test_des_vcs_023_empty_sidebar_says_none, test_des_vcs_023_long_names_are_shortened_to_fit, test_des_vcs_023_repo_list_follows_model_changes, test_des_vcs_023_short_lists_do_not_scroll, test_des_vcs_023_sidebar_draws_state_line_badge_and_selection, test_des_vcs_023_sidebar_scrolls_when_repositories_do_not_fit, test_req_vcs_018_chosen_repository_missing_from_disk_stays_listed, test_req_vcs_018_empty_state_for_an_unavailable_repository, test_req_vcs_018_missing_repository_is_listed_and_forget_is_refused, test_req_vcs_018_unavailable_repo_has_its_own_line_and_no_badge, test_uc_vcs_02_detached_head_allows_commit_but_not_push_or_pull, test_uc_vcs_02_detached_head_has_no_branch, test_uc_vcs_02_detached_head_shows_the_commit_and_explains_why | vcs_lite/app/model.py, vcs_lite/ui/settings_dialog.py, vcs_lite/ui/sidebar.py |
 | REQ-VCS-019 | DES-VCS-006, DES-VCS-026 | — | VER-VCS-001 | test_req_vcs_019_conflicts_block_the_commit_with_a_reason, test_t_vcs_01_added_is_staged_empty_vs_index, test_t_vcs_01_conflict_is_listed_without_diff_sides, test_t_vcs_01_deleted_in_index_is_staged_head_vs_empty, test_t_vcs_01_mm_is_in_staged_and_changes, test_t_vcs_01_modified_in_index_is_staged_head_vs_index, test_t_vcs_01_paths_with_spaces_and_polish_letters, test_t_vcs_01_rename_is_staged_with_original_path, test_t_vcs_01_repo_without_commits_stages_against_empty, test_t_vcs_01_untracked_files_are_listed_one_by_one, test_t_vcs_01_worktree_deleted_is_changes_index_vs_empty, test_t_vcs_01_worktree_modified_is_changes_index_vs_worktree, test_uc_vcs_02_detached_head_allows_commit_but_not_push_or_pull, test_uc_vcs_02_detached_head_has_no_branch, test_uc_vcs_02_detached_head_shows_the_commit_and_explains_why | vcs_lite/app/model.py, vcs_lite/core/status.py, vcs_lite/ui/main_window.py |
 | REQ-VCS-020 | DES-VCS-015 | AT-VCS-020, AT-VCS-021 | VER-VCS-009 | test_at_vcs_020_pull_fast_forwards_to_the_upstream, test_at_vcs_021_pull_with_diverged_branches_changes_nothing, test_req_vcs_020_pull_fast_forwards_the_selected_repository, test_req_vcs_020_without_upstream_pull_is_off_with_a_reason | vcs_lite/app/model.py, vcs_lite/core/repo.py |
 | REQ-VCS-021 | DES-VCS-016, DES-VCS-026 | AT-VCS-019 | VER-VCS-008, VER-VCS-012 | test_at_vcs_019_commit_goes_only_to_the_selected_repository, test_des_vcs_016_a_failing_job_delivers_its_error, test_des_vcs_016_another_repo_can_run_meanwhile, test_des_vcs_016_on_done_may_schedule_a_follow_up_on_the_same_key, test_des_vcs_016_second_operation_on_a_busy_repo_is_rejected, test_req_vcs_021_operation_targets_the_repository_selected_at_click_time, test_req_vcs_021_window_title_names_the_selected_repository | vcs_lite/app/model.py, vcs_lite/app/worker.py, vcs_lite/ui/main_window.py |
@@ -52,19 +52,19 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | REQ-VCS-044 | DES-VCS-077 | AT-VCS-068 | VER-VCS-023 | test_at_vcs_068_clicked_file_survives_hover_diff_and_redraw, test_req_vcs_044_refresh_never_collapses_details_or_scroll, test_req_vcs_044_selection_survives_refresh_but_new_context_resets | vcs_lite/app/history.py, vcs_lite/ui/history_panel.py |
 | REQ-VCS-045 | DES-VCS-078 | AT-VCS-069 | VER-VCS-024 | test_at_vcs_069_req_vcs_045_scrollbar_repaints_virtual_rows_and_keeps_header, test_des_vcs_078_two_way_native_scroll_and_stable_gutter, test_req_vcs_045_all_panels_share_native_scroll_contract | vcs_lite/ui/file_list.py, vcs_lite/ui/history_panel.py, vcs_lite/ui/main_window.py, vcs_lite/ui/scrolling.py, vcs_lite/ui/search_dialog.py, vcs_lite/ui/settings_dialog.py, vcs_lite/ui/sidebar.py |
 | REQ-VCS-046 | DES-VCS-080 | AT-VCS-070 | VER-VCS-025 | test_at_vcs_070_notes_save_switch_and_reopen, test_req_vcs_046_atomic_save_and_repo_identity, test_req_vcs_046_bad_encoding_does_not_overwrite_note, test_req_vcs_046_notes_keep_text_on_save_failure | vcs_lite/ui/notes.py |
-| REQ-VCS-047 | DES-VCS-081, DES-VCS-085 | AT-VCS-071 | VER-VCS-026 | test_at_vcs_071_legacy_read_is_read_only_and_first_write_upgrades, test_at_vcs_071_preferences_preserve_archive_and_future_metadata, test_req_vcs_047_active_and_archived_are_disjoint, test_req_vcs_047_invalid_state_is_rejected_without_rewriting, test_req_vcs_047_schema_two_requires_complete_contract | vcs_lite/core/archive.py, vcs_lite/core/settings.py |
+| REQ-VCS-047 | DES-VCS-081, DES-VCS-085 | AT-VCS-071 | VER-VCS-026 | test_at_vcs_071_legacy_read_is_read_only_and_first_write_upgrades, test_at_vcs_071_preferences_preserve_archive_and_future_metadata, test_req_vcs_047_active_and_archived_are_disjoint, test_req_vcs_047_invalid_state_is_rejected_without_rewriting, test_req_vcs_047_schema_two_requires_complete_contract | vcs_lite/core/settings.py |
 | REQ-VCS-048 | DES-VCS-082 | AT-VCS-072 | VER-VCS-026 | test_at_vcs_072_stale_snapshot_cannot_overwrite_newer_preferences, test_req_vcs_048_busy_lock_from_other_process_fails_without_write, test_req_vcs_048_deleted_file_does_not_allow_stale_snapshot_to_recreate_it, test_req_vcs_048_model_uses_updated_token_after_every_successful_write, test_req_vcs_048_other_process_cannot_commit_stale_read, test_req_vcs_048_replace_failure_keeps_bytes_and_allows_retry, test_req_vcs_048_revision_detects_changed_bytes_even_without_generation_change, test_req_vcs_048_two_creators_of_missing_file_cannot_overwrite_each_other | vcs_lite/core/settings.py |
-| REQ-VCS-049 | DES-VCS-082, DES-VCS-083 | AT-VCS-073, AT-VCS-074 | VER-VCS-026 | test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off, test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged, test_req_vcs_049_activation_serializes_with_requests_from_before_cutoff, test_req_vcs_049_archived_item_cannot_be_added_by_legacy_choice, test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view, test_req_vcs_049_diff_callback_only_refreshes_its_original_view, test_req_vcs_049_disabling_exposure_preserves_retirement_and_archive, test_req_vcs_049_failed_preference_save_restores_controls, test_req_vcs_049_model_guards_legacy_entry_without_persistent_adapter, test_req_vcs_049_preferences_cannot_change_protected_metadata, test_req_vcs_049_repository_dialog_reports_failure_and_stays_open | vcs_lite/app/model.py, vcs_lite/core/settings.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
-| REQ-VCS-050 | DES-VCS-084, DES-VCS-086 | AT-VCS-075 | VER-VCS-027 | test_at_vcs_075_restart_restore_missing_repo_and_note, test_req_vcs_050_duplicate_alias_identity_refuses, test_req_vcs_050_invalid_commands_preserve_bytes, test_req_vcs_050_malformed_fails_closed, test_req_vcs_050_prepare_cohorts_and_repeat, test_req_vcs_050_retarget_alias_refuses, test_req_vcs_050_unprepared_and_missing_refuse | vcs_lite/app/model.py, vcs_lite/core/archive.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
+| REQ-VCS-049 | DES-VCS-082, DES-VCS-083 | AT-VCS-073, AT-VCS-074 | VER-VCS-026 | test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off, test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged, test_req_vcs_049_archived_item_cannot_be_added_by_legacy_choice, test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view, test_req_vcs_049_diff_callback_only_refreshes_its_original_view, test_req_vcs_049_failed_preference_save_restores_controls, test_req_vcs_049_model_guards_legacy_entry_without_persistent_adapter, test_req_vcs_049_preferences_cannot_change_protected_metadata, test_req_vcs_049_repository_dialog_reports_failure_and_stays_open | vcs_lite/app/model.py, vcs_lite/core/settings.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
+| REQ-VCS-050 | DES-VCS-084, DES-VCS-086 | AT-VCS-075 | VER-VCS-027 | test_at_vcs_075_restart_restore_missing_repo_and_note, test_req_vcs_050_duplicate_alias_identity_refuses, test_req_vcs_050_invalid_commands_preserve_bytes, test_req_vcs_050_malformed_fails_closed, test_req_vcs_050_retarget_alias_refuses | vcs_lite/app/model.py, vcs_lite/core/archive.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
 | REQ-VCS-051 | DES-VCS-084, DES-VCS-085, DES-VCS-086 | AT-VCS-076 | VER-VCS-027 | test_at_vcs_076_lost_ack_and_old_retry_after_restore, test_req_vcs_051_process_lock_and_same_id_retry, test_req_vcs_051_retry_does_not_undo_restore | vcs_lite/app/model.py, vcs_lite/core/archive.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
-| REQ-VCS-052 | DES-VCS-085 | AT-VCS-077 | VER-VCS-027 | test_at_vcs_077_interrupted_batch_another_process_and_resume, test_req_vcs_052_failed_replace_is_atomic, test_req_vcs_052_invalid_batch_limit | vcs_lite/core/archive.py |
-| REQ-VCS-053 | DES-VCS-086 | AT-VCS-078 | VER-VCS-027 | test_at_vcs_078_archive_restore_lists_note_and_legacy_guard, test_req_vcs_053_adopting_project_view_reads_existing_repository, test_req_vcs_053_changed_target_gets_new_id, test_req_vcs_053_control_has_no_archive_entry, test_req_vcs_053_lost_ack_retry_same_id_reads_current_state, test_req_vcs_053_reload_after_failure_and_flag_off, test_req_vcs_053_reload_synchronizes_history_height | vcs_lite/app/model.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
-| REQ-VCS-054 | DES-VCS-087 | AT-VCS-079 | VER-VCS-028 | test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes, test_req_vcs_054_empty_pending_still_discovers_new_b1_entry, test_req_vcs_054_malformed_intent_returns_partial_and_resumes, test_req_vcs_054_write_error_keeps_partial_state_and_retry | — |
-| REQ-VCS-055 | DES-VCS-087 | AT-VCS-080 | VER-VCS-028 | test_at_vcs_080_known_intents_resolve_without_reexecuting_archive, test_req_vcs_055_crash_after_command_before_resolution_replays_receipt, test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision | — |
-| REQ-VCS-056 | DES-VCS-088 | AT-VCS-081 | VER-VCS-028 | test_at_vcs_081_final_cohort_ui_archive_restore_guard, test_at_vcs_081_readiness_rejects_incomplete_material, test_req_vcs_056_report_json_roundtrip_and_code_change, test_req_vcs_056_stale_pass_rejected_after_preference_change | — |
-| REQ-VCS-057 | DES-VCS-089 | AT-VCS-082, AT-VCS-083 | VER-VCS-029 | — | — |
-| REQ-VCS-058 | DES-VCS-090 | AT-VCS-084, AT-VCS-085 | VER-VCS-029 | — | — |
-| REQ-VCS-059 | DES-VCS-089 | AT-VCS-084 | VER-VCS-029 | — | — |
+| REQ-VCS-052 | DES-VCS-085 | AT-VCS-077 | VER-VCS-027 | test_req_vcs_052_failed_replace_is_atomic | — |
+| REQ-VCS-053 | DES-VCS-086 | AT-VCS-078 | VER-VCS-027 | test_at_vcs_078_archive_restore_lists_note_and_legacy_guard, test_req_vcs_053_adopting_project_view_reads_existing_repository, test_req_vcs_053_changed_target_gets_new_id, test_req_vcs_053_lost_ack_retry_same_id_reads_current_state, test_req_vcs_053_reload_after_failure_and_concurrent_preferences, test_req_vcs_053_reload_synchronizes_history_height | vcs_lite/app/model.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/main_window.py, vcs_lite/ui/settings_dialog.py |
+| REQ-VCS-054 | DES-VCS-087 | AT-VCS-079 | VER-VCS-028 | — | — |
+| REQ-VCS-055 | DES-VCS-087 | AT-VCS-080 | VER-VCS-028 | — | — |
+| REQ-VCS-056 | DES-VCS-088 | AT-VCS-081 | VER-VCS-028 | — | — |
+| REQ-VCS-057 | DES-VCS-089 | AT-VCS-082, AT-VCS-083 | VER-VCS-029 | test_at_vcs_082_first_save_creates_final_catalog_and_restart, test_at_vcs_082_new_config_exposes_archive_without_setup, test_at_vcs_083_completed_p3_preserves_data_receipts_and_notes, test_at_vcs_083_imported_p3_ui_keeps_notes_and_receipts, test_at_vcs_083_incomplete_p3_is_rejected_read_only, test_req_vcs_057_addition_updates_catalog_in_same_commit, test_req_vcs_057_another_process_adds_catalog_without_undoing_archive, test_req_vcs_057_start_is_explicit_and_idempotent | vcs_lite/core/settings.py, vcs_lite/ui/main.py |
+| REQ-VCS-058 | DES-VCS-090 | AT-VCS-084, AT-VCS-085 | VER-VCS-029 | test_at_vcs_084_legacy_forget_is_always_refused, test_at_vcs_084_start_serializes_with_requests_from_before_upgrade, test_at_vcs_085_p3_import_failure_and_stale_preserve_bytes, test_req_vcs_058_final_format_rejects_reintroduced_flags, test_req_vcs_058_final_metadata_damage_refuses_without_repair, test_req_vcs_058_final_preferences_preserve_archive_receipts, test_req_vcs_058_missing_configuration_refuses_command | vcs_lite/app/model.py, vcs_lite/core/archive.py, vcs_lite/core/settings.py, vcs_lite/ui/archive_dialog.py, vcs_lite/ui/main.py, vcs_lite/ui/settings_dialog.py |
+| REQ-VCS-059 | DES-VCS-089 | AT-VCS-084 | VER-VCS-029 | test_at_vcs_084_legacy_forget_is_always_refused, test_at_vcs_084_start_serializes_with_requests_from_before_upgrade | vcs_lite/core/settings.py |
 | REQ-VCS-100 | DES-VCS-008, DES-VCS-034, DES-VCS-062, DES-VCS-076 | AT-VCS-016 | VER-VCS-006 | test_at_vcs_016_vcs_lite_stays_within_85_mib_with_an_open_compare, test_des_vcs_062_a_missing_or_broken_icon_never_stops_the_start, test_des_vcs_062_the_icon_is_set_on_the_window, test_des_vcs_062_the_window_icon_ships_with_the_package_small_and_shaped | vcs_lite/core/filekind.py, vcs_lite/core/textpage.py, vcs_lite/ui/main.py |
 | REQ-VCS-101 | DES-VCS-017, DES-VCS-035, DES-VCS-047, DES-VCS-053 | — | VER-VCS-006 | test_des_vcs_017_nothing_is_pending_while_idle_so_the_ui_stops_polling, test_des_vcs_017_pump_polls_only_while_work_is_pending, test_des_vcs_017_results_are_delivered_only_by_drain_on_the_calling_thread, test_des_vcs_017_the_key_stays_busy_until_drained_and_then_frees, test_des_vcs_035_every_call_is_counted, test_des_vcs_047_each_call_is_logged_as_a_json_line_without_paths, test_des_vcs_047_lines_from_parallel_calls_never_interleave, test_des_vcs_047_nothing_is_written_without_the_variable, test_des_vcs_053_errors_keep_the_exit_code_and_stderr, test_des_vcs_053_leaving_early_stops_git, test_des_vcs_053_missing_git_is_a_result_not_an_exception, test_des_vcs_053_stream_gives_lines_as_git_writes_them, test_des_vcs_053_stream_has_a_time_limit, test_des_vcs_053_stream_is_logged_like_any_call, test_des_vcs_053_stream_reads_without_optional_locks, test_req_vcs_101_no_git_calls_while_idle_with_an_open_compare, test_req_vcs_101_the_model_makes_no_git_calls_while_idle | vcs_lite/app/history.py, vcs_lite/app/search.py, vcs_lite/app/worker.py, vcs_lite/core/gitcli.py, vcs_lite/ui/pump.py |
 | REQ-VCS-102 | DES-VCS-034, DES-VCS-076 | — | VER-VCS-006 | test_req_vcs_102_refreshing_300_changes_takes_under_a_second | vcs_lite/ui/main.py |
@@ -154,21 +154,21 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | AT-VCS-068 | confirmed | REQ-VCS-044 |
 | AT-VCS-069 | confirmed | REQ-VCS-045 |
 | AT-VCS-070 | confirmed | REQ-VCS-046 |
-| AT-VCS-071 | confirmed | REQ-VCS-047 |
+| AT-VCS-071 | dormant | REQ-VCS-047 |
 | AT-VCS-072 | confirmed | REQ-VCS-048 |
-| AT-VCS-073 | confirmed | REQ-VCS-049 |
+| AT-VCS-073 | dormant | REQ-VCS-049 |
 | AT-VCS-074 | confirmed | REQ-VCS-049 |
 | AT-VCS-075 | confirmed | REQ-VCS-050 |
 | AT-VCS-076 | confirmed | REQ-VCS-051 |
-| AT-VCS-077 | confirmed | REQ-VCS-052 |
-| AT-VCS-078 | confirmed | REQ-VCS-053 |
-| AT-VCS-079 | confirmed | REQ-VCS-054 |
-| AT-VCS-080 | confirmed | REQ-VCS-055 |
-| AT-VCS-081 | confirmed | REQ-VCS-056 |
-| AT-VCS-082 | proposal | REQ-VCS-057 |
-| AT-VCS-083 | proposal | REQ-VCS-057 |
-| AT-VCS-084 | proposal | REQ-VCS-058, REQ-VCS-059 |
-| AT-VCS-085 | proposal | REQ-VCS-058 |
+| AT-VCS-077 | dormant | REQ-VCS-052 |
+| AT-VCS-078 | dormant | REQ-VCS-053 |
+| AT-VCS-079 | dormant | REQ-VCS-054 |
+| AT-VCS-080 | dormant | REQ-VCS-055 |
+| AT-VCS-081 | dormant | REQ-VCS-056 |
+| AT-VCS-082 | confirmed | REQ-VCS-057 |
+| AT-VCS-083 | confirmed | REQ-VCS-057 |
+| AT-VCS-084 | confirmed | REQ-VCS-058, REQ-VCS-059 |
+| AT-VCS-085 | confirmed | REQ-VCS-058 |
 
 ## Wstecz: decyzja projektowa → wymagania
 
@@ -375,12 +375,15 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged` | test_archive_model.py | AT-VCS-074 |
 | `test_at_vcs_075_restart_restore_missing_repo_and_note` | test_archive_commands.py | AT-VCS-075 |
 | `test_at_vcs_076_lost_ack_and_old_retry_after_restore` | test_archive_commands.py | AT-VCS-076 |
-| `test_at_vcs_077_interrupted_batch_another_process_and_resume` | test_archive_commands.py | AT-VCS-077 |
 | `test_at_vcs_078_archive_restore_lists_note_and_legacy_guard` | test_archive_dialog.py | AT-VCS-078 |
-| `test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes` | test_archive_p3.py | AT-VCS-079 |
-| `test_at_vcs_080_known_intents_resolve_without_reexecuting_archive` | test_archive_p3.py | AT-VCS-080 |
-| `test_at_vcs_081_final_cohort_ui_archive_restore_guard` | test_archive_p3_ui.py | AT-VCS-081 |
-| `test_at_vcs_081_readiness_rejects_incomplete_material` | test_archive_p3.py | AT-VCS-081 |
+| `test_at_vcs_082_first_save_creates_final_catalog_and_restart` | test_archive_final.py | AT-VCS-082 |
+| `test_at_vcs_082_new_config_exposes_archive_without_setup` | test_archive_final_ui.py | AT-VCS-082 |
+| `test_at_vcs_083_completed_p3_preserves_data_receipts_and_notes` | test_archive_final.py | AT-VCS-083 |
+| `test_at_vcs_083_imported_p3_ui_keeps_notes_and_receipts` | test_archive_final_ui.py | AT-VCS-083 |
+| `test_at_vcs_083_incomplete_p3_is_rejected_read_only` | test_archive_final.py | AT-VCS-083 |
+| `test_at_vcs_084_legacy_forget_is_always_refused` | test_archive_final.py | AT-VCS-084 |
+| `test_at_vcs_084_start_serializes_with_requests_from_before_upgrade` | test_archive_compatibility.py | AT-VCS-084 |
+| `test_at_vcs_085_p3_import_failure_and_stale_preserve_bytes` | test_archive_final.py | AT-VCS-085 |
 | `test_des_vcs_001_input_goes_to_stdin` | test_gitcli.py | DES-VCS-001 |
 | `test_des_vcs_001_output_is_bytes_and_errors_are_decoded` | test_gitcli.py | DES-VCS-001 |
 | `test_des_vcs_002_git_never_prompts_in_a_hidden_terminal` | test_gitcli.py | DES-VCS-002 |
@@ -725,7 +728,7 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_req_vcs_017_saving_settings_writes_nothing_into_repositories` | test_settings.py | REQ-VCS-017 |
 | `test_req_vcs_018_chosen_repository_missing_from_disk_stays_listed` | test_model.py | REQ-VCS-018 |
 | `test_req_vcs_018_empty_state_for_an_unavailable_repository` | test_model.py | REQ-VCS-018 |
-| `test_req_vcs_018_missing_repository_is_listed_greyed_and_can_be_removed` | test_settings_dialog.py | REQ-VCS-018 |
+| `test_req_vcs_018_missing_repository_is_listed_and_forget_is_refused` | test_settings_dialog.py | REQ-VCS-018 |
 | `test_req_vcs_018_unavailable_repo_has_its_own_line_and_no_badge` | test_model.py | REQ-VCS-018 |
 | `test_req_vcs_019_conflicts_block_the_commit_with_a_reason` | test_model.py | REQ-VCS-019 |
 | `test_req_vcs_020_pull_fast_forwards_the_selected_repository` | test_model.py | REQ-VCS-020 |
@@ -878,11 +881,9 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_req_vcs_048_replace_failure_keeps_bytes_and_allows_retry` | test_archive_compatibility.py | REQ-VCS-048 |
 | `test_req_vcs_048_revision_detects_changed_bytes_even_without_generation_change` | test_archive_compatibility.py | REQ-VCS-048 |
 | `test_req_vcs_048_two_creators_of_missing_file_cannot_overwrite_each_other` | test_archive_compatibility.py | REQ-VCS-048 |
-| `test_req_vcs_049_activation_serializes_with_requests_from_before_cutoff` | test_archive_compatibility.py | REQ-VCS-049 |
 | `test_req_vcs_049_archived_item_cannot_be_added_by_legacy_choice` | test_archive_compatibility.py | REQ-VCS-049 |
 | `test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view` | test_archive_model.py | REQ-VCS-049 |
 | `test_req_vcs_049_diff_callback_only_refreshes_its_original_view` | test_archive_model.py | REQ-VCS-049 |
-| `test_req_vcs_049_disabling_exposure_preserves_retirement_and_archive` | test_archive_compatibility.py | REQ-VCS-049 |
 | `test_req_vcs_049_failed_preference_save_restores_controls` | test_archive_errors.py | REQ-VCS-049 |
 | `test_req_vcs_049_model_guards_legacy_entry_without_persistent_adapter` | test_archive_model.py | REQ-VCS-049 |
 | `test_req_vcs_049_preferences_cannot_change_protected_metadata` | test_archive_compatibility.py | REQ-VCS-049 |
@@ -890,26 +891,22 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_req_vcs_050_duplicate_alias_identity_refuses` | test_archive_commands.py | REQ-VCS-050 |
 | `test_req_vcs_050_invalid_commands_preserve_bytes` | test_archive_commands.py | REQ-VCS-050 |
 | `test_req_vcs_050_malformed_fails_closed` | test_archive_commands.py | REQ-VCS-050 |
-| `test_req_vcs_050_prepare_cohorts_and_repeat` | test_archive_commands.py | REQ-VCS-050 |
 | `test_req_vcs_050_retarget_alias_refuses` | test_archive_commands.py | REQ-VCS-050 |
-| `test_req_vcs_050_unprepared_and_missing_refuse` | test_archive_commands.py | REQ-VCS-050 |
 | `test_req_vcs_051_process_lock_and_same_id_retry` | test_archive_commands.py | REQ-VCS-051 |
 | `test_req_vcs_051_retry_does_not_undo_restore` | test_archive_commands.py | REQ-VCS-051 |
 | `test_req_vcs_052_failed_replace_is_atomic` | test_archive_commands.py | REQ-VCS-052 |
-| `test_req_vcs_052_invalid_batch_limit` | test_archive_commands.py | REQ-VCS-052 |
 | `test_req_vcs_053_adopting_project_view_reads_existing_repository` | test_archive_dialog.py | REQ-VCS-053 |
 | `test_req_vcs_053_changed_target_gets_new_id` | test_archive_dialog.py | REQ-VCS-053 |
-| `test_req_vcs_053_control_has_no_archive_entry` | test_archive_dialog.py | REQ-VCS-053 |
 | `test_req_vcs_053_lost_ack_retry_same_id_reads_current_state` | test_archive_dialog.py | REQ-VCS-053 |
-| `test_req_vcs_053_reload_after_failure_and_flag_off` | test_archive_dialog.py | REQ-VCS-053 |
+| `test_req_vcs_053_reload_after_failure_and_concurrent_preferences` | test_archive_dialog.py | REQ-VCS-053 |
 | `test_req_vcs_053_reload_synchronizes_history_height` | test_archive_dialog.py | REQ-VCS-053 |
-| `test_req_vcs_054_empty_pending_still_discovers_new_b1_entry` | test_archive_p3.py | REQ-VCS-054 |
-| `test_req_vcs_054_malformed_intent_returns_partial_and_resumes` | test_archive_p3.py | REQ-VCS-054 |
-| `test_req_vcs_054_write_error_keeps_partial_state_and_retry` | test_archive_p3.py | REQ-VCS-054 |
-| `test_req_vcs_055_crash_after_command_before_resolution_replays_receipt` | test_archive_p3.py | REQ-VCS-055 |
-| `test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision` | test_archive_p3.py | REQ-VCS-055 |
-| `test_req_vcs_056_report_json_roundtrip_and_code_change` | test_archive_p3.py | REQ-VCS-056 |
-| `test_req_vcs_056_stale_pass_rejected_after_preference_change` | test_archive_p3.py | REQ-VCS-056 |
+| `test_req_vcs_057_addition_updates_catalog_in_same_commit` | test_archive_final.py | REQ-VCS-057 |
+| `test_req_vcs_057_another_process_adds_catalog_without_undoing_archive` | test_archive_commands.py | REQ-VCS-057 |
+| `test_req_vcs_057_start_is_explicit_and_idempotent` | test_archive_final.py | REQ-VCS-057 |
+| `test_req_vcs_058_final_format_rejects_reintroduced_flags` | test_archive_final.py | REQ-VCS-058 |
+| `test_req_vcs_058_final_metadata_damage_refuses_without_repair` | test_archive_final.py | REQ-VCS-058 |
+| `test_req_vcs_058_final_preferences_preserve_archive_receipts` | test_archive_final.py | REQ-VCS-058 |
+| `test_req_vcs_058_missing_configuration_refuses_command` | test_archive_commands.py | REQ-VCS-058 |
 | `test_req_vcs_101_no_git_calls_while_idle_with_an_open_compare` | test_footprint.py | REQ-VCS-101 |
 | `test_req_vcs_101_the_model_makes_no_git_calls_while_idle` | test_model.py | REQ-VCS-101 |
 | `test_req_vcs_102_refreshing_300_changes_takes_under_a_second` | test_footprint.py | REQ-VCS-102 |
@@ -963,12 +960,12 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `vcs_lite/__init__.py` | DEC-VCS-038, DES-VCS-030 |
 | `vcs_lite/app/__init__.py` | DEC-VCS-030, DES-VCS-032 |
 | `vcs_lite/app/history.py` | DEC-VCS-116, DEC-VCS-120, DEC-VCS-123, DES-VCS-067, DES-VCS-071, DES-VCS-077, REQ-VCS-037, REQ-VCS-039, REQ-VCS-041, REQ-VCS-044, REQ-VCS-101 |
-| `vcs_lite/app/model.py` | DEC-VCS-095, DEC-VCS-098, DEC-VCS-100, DEC-VCS-106, DES-VCS-016, DES-VCS-018, DES-VCS-021, DES-VCS-026, DES-VCS-036, DES-VCS-038, DES-VCS-043, DES-VCS-045, DES-VCS-046, DES-VCS-048, DES-VCS-049, DES-VCS-050, DES-VCS-055, DES-VCS-056, DES-VCS-060, DES-VCS-063, DES-VCS-067, DES-VCS-068, DES-VCS-069, DES-VCS-073, DES-VCS-083, DES-VCS-086, REQ-VCS-001, REQ-VCS-002, REQ-VCS-009, REQ-VCS-010, REQ-VCS-011, REQ-VCS-012, REQ-VCS-013, REQ-VCS-015, REQ-VCS-016, REQ-VCS-018, REQ-VCS-019, REQ-VCS-020, REQ-VCS-021, REQ-VCS-022, REQ-VCS-023, REQ-VCS-024, REQ-VCS-025, REQ-VCS-026, REQ-VCS-027, REQ-VCS-029, REQ-VCS-030, REQ-VCS-031, REQ-VCS-032, REQ-VCS-033, REQ-VCS-034, REQ-VCS-035, REQ-VCS-036, REQ-VCS-042, REQ-VCS-043, REQ-VCS-049, REQ-VCS-053, S-VCS-01 |
+| `vcs_lite/app/model.py` | DEC-VCS-095, DEC-VCS-098, DEC-VCS-100, DEC-VCS-106, DES-VCS-016, DES-VCS-018, DES-VCS-021, DES-VCS-026, DES-VCS-036, DES-VCS-038, DES-VCS-043, DES-VCS-045, DES-VCS-046, DES-VCS-048, DES-VCS-049, DES-VCS-050, DES-VCS-055, DES-VCS-056, DES-VCS-060, DES-VCS-063, DES-VCS-067, DES-VCS-068, DES-VCS-069, DES-VCS-073, DES-VCS-083, DES-VCS-086, DES-VCS-090, REQ-VCS-001, REQ-VCS-002, REQ-VCS-009, REQ-VCS-010, REQ-VCS-011, REQ-VCS-012, REQ-VCS-013, REQ-VCS-015, REQ-VCS-016, REQ-VCS-018, REQ-VCS-019, REQ-VCS-020, REQ-VCS-021, REQ-VCS-022, REQ-VCS-023, REQ-VCS-024, REQ-VCS-025, REQ-VCS-026, REQ-VCS-027, REQ-VCS-029, REQ-VCS-030, REQ-VCS-031, REQ-VCS-032, REQ-VCS-033, REQ-VCS-034, REQ-VCS-035, REQ-VCS-036, REQ-VCS-042, REQ-VCS-043, REQ-VCS-049, REQ-VCS-053, REQ-VCS-058, S-VCS-01 |
 | `vcs_lite/app/opening.py` | DEC-VCS-098, DEC-VCS-100, DEC-VCS-104, DEC-VCS-106, DES-VCS-036, DES-VCS-060, DES-VCS-068, REQ-VCS-023, REQ-VCS-031, REQ-VCS-034, REQ-VCS-040 |
 | `vcs_lite/app/search.py` | DEC-VCS-094, DEC-VCS-095, DEC-VCS-097, DES-VCS-055, REQ-VCS-033, REQ-VCS-101 |
 | `vcs_lite/app/worker.py` | DES-VCS-016, DES-VCS-017, REQ-VCS-016, REQ-VCS-101 |
 | `vcs_lite/core/__init__.py` | DEC-VCS-030, DES-VCS-030 |
-| `vcs_lite/core/archive.py` | DES-VCS-084, DES-VCS-085, REQ-VCS-050, REQ-VCS-051, REQ-VCS-052 |
+| `vcs_lite/core/archive.py` | DES-VCS-084, DES-VCS-090, REQ-VCS-050, REQ-VCS-051, REQ-VCS-058 |
 | `vcs_lite/core/browser.py` | DEC-VCS-100, DEC-VCS-101, DES-VCS-060, DES-VCS-070, REQ-VCS-034, REQ-VCS-040 |
 | `vcs_lite/core/changes.py` | DES-VCS-072, REQ-VCS-042, REQ-VCS-043 |
 | `vcs_lite/core/difftool.py` | DEC-VCS-106, DES-VCS-036, DES-VCS-037, DES-VCS-038, DES-VCS-039, DES-VCS-049, DES-VCS-059, REQ-VCS-023 |
@@ -985,21 +982,21 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `vcs_lite/core/pageview.py` | DEC-VCS-080, DEC-VCS-081, DEC-VCS-102, DES-VCS-036, DES-VCS-049, DES-VCS-050, DES-VCS-056, DES-VCS-059, REQ-VCS-023, REQ-VCS-031, REQ-VCS-032, REQ-VCS-033, REQ-VCS-034 |
 | `vcs_lite/core/repo.py` | DEC-VCS-115, DES-VCS-007, DES-VCS-011, DES-VCS-012, DES-VCS-013, DES-VCS-014, DES-VCS-015, DES-VCS-044, DES-VCS-045, DES-VCS-046, DES-VCS-048, DES-VCS-050, DES-VCS-063, DES-VCS-068, REQ-VCS-005, REQ-VCS-009, REQ-VCS-011, REQ-VCS-012, REQ-VCS-013, REQ-VCS-017, REQ-VCS-020, REQ-VCS-024, REQ-VCS-026, REQ-VCS-027, REQ-VCS-030, REQ-VCS-032, REQ-VCS-035 |
 | `vcs_lite/core/search.py` | DEC-VCS-093, DES-VCS-052, REQ-VCS-033 |
-| `vcs_lite/core/settings.py` | DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-091, DEC-VCS-106, DES-VCS-019, DES-VCS-020, DES-VCS-037, DES-VCS-045, DES-VCS-049, DES-VCS-069, DES-VCS-081, DES-VCS-082, REQ-VCS-001, REQ-VCS-017, REQ-VCS-025, REQ-VCS-031, REQ-VCS-036, REQ-VCS-047, REQ-VCS-048, REQ-VCS-049 |
+| `vcs_lite/core/settings.py` | DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-091, DEC-VCS-106, DES-VCS-019, DES-VCS-020, DES-VCS-037, DES-VCS-045, DES-VCS-049, DES-VCS-069, DES-VCS-081, DES-VCS-082, DES-VCS-089, DES-VCS-090, REQ-VCS-001, REQ-VCS-017, REQ-VCS-025, REQ-VCS-031, REQ-VCS-036, REQ-VCS-047, REQ-VCS-048, REQ-VCS-049, REQ-VCS-057, REQ-VCS-058 |
 | `vcs_lite/core/status.py` | DES-VCS-005, DES-VCS-006, DES-VCS-046, REQ-VCS-002, REQ-VCS-003, REQ-VCS-004, REQ-VCS-019, T-VCS-01 |
 | `vcs_lite/core/textpage.py` | DEC-VCS-103, DEC-VCS-105, DEC-VCS-107, DEC-VCS-108, DES-VCS-008, DES-VCS-058, DES-VCS-059, REQ-VCS-007, REQ-VCS-008, REQ-VCS-023, REQ-VCS-034 |
 | `vcs_lite/ui/__init__.py` | DEC-VCS-030, DES-VCS-022 |
-| `vcs_lite/ui/archive_dialog.py` | DES-VCS-086, REQ-VCS-051, REQ-VCS-053 |
+| `vcs_lite/ui/archive_dialog.py` | DES-VCS-086, DES-VCS-090, REQ-VCS-051, REQ-VCS-053, REQ-VCS-058 |
 | `vcs_lite/ui/file_list.py` | DEC-VCS-040, DEC-VCS-049, DEC-VCS-050, DEC-VCS-051, DEC-VCS-057, DEC-VCS-071, DEC-VCS-072, DEC-VCS-073, DEC-VCS-076, DEC-VCS-089, DEC-VCS-090, DEC-VCS-100, DEC-VCS-104, DEC-VCS-106, DES-VCS-024, DES-VCS-042, DES-VCS-043, DES-VCS-045, DES-VCS-060, DES-VCS-071, DES-VCS-074, DES-VCS-075, DES-VCS-078, REQ-VCS-003, REQ-VCS-005, REQ-VCS-023, REQ-VCS-024, REQ-VCS-025, REQ-VCS-026, REQ-VCS-028, REQ-VCS-029, REQ-VCS-030, REQ-VCS-031, REQ-VCS-032, REQ-VCS-034, REQ-VCS-041, REQ-VCS-042, REQ-VCS-043, REQ-VCS-045, REQ-VCS-105, T-VCS-01 |
 | `vcs_lite/ui/history_panel.py` | DEC-VCS-118, DEC-VCS-121, DEC-VCS-123, DEC-VCS-124, DES-VCS-069, DES-VCS-070, DES-VCS-071, DES-VCS-075, DES-VCS-077, DES-VCS-078, DES-VCS-079, REQ-VCS-036, REQ-VCS-037, REQ-VCS-038, REQ-VCS-039, REQ-VCS-040, REQ-VCS-041, REQ-VCS-044, REQ-VCS-045, REQ-VCS-105 |
 | `vcs_lite/ui/keys.py` | DEC-VCS-097, DES-VCS-057, REQ-VCS-033 |
-| `vcs_lite/ui/main.py` | DEC-VCS-112, DES-VCS-028, DES-VCS-029, DES-VCS-034, DES-VCS-036, DES-VCS-041, DES-VCS-055, DES-VCS-062, DES-VCS-067, DES-VCS-069, DES-VCS-070, DES-VCS-086, REQ-VCS-033, REQ-VCS-053, REQ-VCS-103, REQ-VCS-104 |
+| `vcs_lite/ui/main.py` | DEC-VCS-112, DES-VCS-028, DES-VCS-029, DES-VCS-034, DES-VCS-036, DES-VCS-041, DES-VCS-055, DES-VCS-062, DES-VCS-067, DES-VCS-069, DES-VCS-070, DES-VCS-086, DES-VCS-090, REQ-VCS-033, REQ-VCS-053, REQ-VCS-057, REQ-VCS-103, REQ-VCS-104 |
 | `vcs_lite/ui/main_window.py` | DEC-VCS-059, DEC-VCS-064, DEC-VCS-068, DEC-VCS-083, DEC-VCS-091, DEC-VCS-092, DEC-VCS-097, DEC-VCS-102, DEC-VCS-106, DEC-VCS-107, DEC-VCS-118, DES-VCS-018, DES-VCS-022, DES-VCS-024, DES-VCS-026, DES-VCS-042, DES-VCS-043, DES-VCS-045, DES-VCS-051, DES-VCS-057, DES-VCS-063, DES-VCS-069, DES-VCS-071, DES-VCS-078, DES-VCS-083, DES-VCS-086, REQ-VCS-002, REQ-VCS-015, REQ-VCS-021, REQ-VCS-022, REQ-VCS-025, REQ-VCS-027, REQ-VCS-031, REQ-VCS-032, REQ-VCS-033, REQ-VCS-035, REQ-VCS-036, REQ-VCS-041, REQ-VCS-045, REQ-VCS-049, REQ-VCS-053 |
 | `vcs_lite/ui/notes.py` | DES-VCS-080, REQ-VCS-046 |
 | `vcs_lite/ui/pump.py` | DES-VCS-017, DES-VCS-055, REQ-VCS-016, REQ-VCS-033, REQ-VCS-101 |
 | `vcs_lite/ui/scrolling.py` | DES-VCS-078, REQ-VCS-045 |
 | `vcs_lite/ui/search_dialog.py` | DEC-VCS-097, DEC-VCS-109, DES-VCS-042, DES-VCS-057, DES-VCS-078, REQ-VCS-033, REQ-VCS-045 |
-| `vcs_lite/ui/settings_dialog.py` | DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, DES-VCS-019, DES-VCS-042, DES-VCS-078, DES-VCS-083, DES-VCS-086, REQ-VCS-001, REQ-VCS-018, REQ-VCS-045, REQ-VCS-049, REQ-VCS-053 |
+| `vcs_lite/ui/settings_dialog.py` | DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, DES-VCS-019, DES-VCS-042, DES-VCS-078, DES-VCS-083, DES-VCS-086, DES-VCS-090, REQ-VCS-001, REQ-VCS-018, REQ-VCS-045, REQ-VCS-049, REQ-VCS-053, REQ-VCS-058 |
 | `vcs_lite/ui/sidebar.py` | DEC-VCS-047, DEC-VCS-049, DEC-VCS-068, DEC-VCS-069, DES-VCS-023, DES-VCS-042, DES-VCS-046, DES-VCS-063, DES-VCS-078, REQ-VCS-002, REQ-VCS-016, REQ-VCS-018, REQ-VCS-027, REQ-VCS-035, REQ-VCS-045 |
 | `vcs_lite/ui/theme.py` | DEC-VCS-045, DEC-VCS-047, DEC-VCS-049, DEC-VCS-052, DEC-VCS-053, DEC-VCS-068, DEC-VCS-089, DEC-VCS-092, DEC-VCS-097, DES-VCS-042, DES-VCS-045, DES-VCS-057, DES-VCS-074, REQ-VCS-042, REQ-VCS-043 |
 | `vcs_lite/ui/tkenv.py` | DES-VCS-041, OBS-VCS-009, REQ-VCS-103 |

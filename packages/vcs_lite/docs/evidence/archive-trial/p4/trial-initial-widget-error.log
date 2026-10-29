@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/docs/evidence/archive-trial/p4/run_trial.py", line 117, in <module>
+    if __name__ == '__main__': main(sys.argv[1],sys.argv[2])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/docs/evidence/archive-trial/p4/run_trial.py", line 111, in main
+    assert run.returncode == 0,run.stdout+run.stderr
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/Users/michal/PycharmProjects/iso-model-state/artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/docs/evidence/archive-trial/p4/check_ui.py", line 13, in <module>
+    chooser=window.open_settings(); assert chooser.archive_button is not None
+            ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Menu' object has no attribute 'open_settings'
+

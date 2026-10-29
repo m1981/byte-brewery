@@ -1,0 +1,24 @@
+{
+  "historical_functions_replaced": [
+    "test_req_vcs_049_activation_serializes_with_requests_from_before_cutoff",
+    "test_req_vcs_049_disabling_exposure_preserves_retirement_and_archive",
+    "test_req_vcs_050_prepare_cohorts_and_repeat",
+    "test_req_vcs_050_unprepared_and_missing_refuse",
+    "test_at_vcs_077_interrupted_batch_another_process_and_resume",
+    "test_req_vcs_052_invalid_batch_limit",
+    "test_req_vcs_053_control_has_no_archive_entry",
+    "test_at_vcs_081_readiness_rejects_incomplete_material",
+    "test_req_vcs_056_stale_pass_rejected_after_preference_change",
+    "test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes",
+    "test_at_vcs_080_known_intents_resolve_without_reexecuting_archive",
+    "test_req_vcs_054_empty_pending_still_discovers_new_b1_entry",
+    "test_req_vcs_054_write_error_keeps_partial_state_and_retry",
+    "test_req_vcs_055_crash_after_command_before_resolution_replays_receipt",
+    "test_req_vcs_056_report_json_roundtrip_and_code_change",
+    "test_req_vcs_054_malformed_intent_returns_partial_and_resumes",
+    "test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision",
+    "test_at_vcs_081_final_cohort_ui_archive_restore_guard"
+  ],
+  "historical_release": "trial-archive-p3",
+  "replacement_contract": "P4-01–06 / AT-VCS-082–085"
+}

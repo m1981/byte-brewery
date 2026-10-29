@@ -13,10 +13,14 @@ from vcs_lite.core.settings import Settings, SettingsError, SettingsStore
 
 
 def version_two(tmp_path, **changes):
-    data = {"schema_version": 2, "generation": 7, "rootdir": str(tmp_path / "repos"),
-            "repos": ["alpha"], "archived_repos": [str(tmp_path / "repos" / "ghost")],
-            "delete_retired": True, "archive_enabled": False,
-            "migration": {"completed": ["alpha"]}, "receipts": {"A": {"result": "archived"}}}
+    root = tmp_path / "repos"
+    data = {"schema_version": 2, "generation": 7, "rootdir": str(root),
+            "repos": ["alpha"], "archived_repos": [str(root/"ghost")],
+            "delete_retired": True, "archive_enabled": True,
+            "migration": {"completed": ["alpha"]}, "receipts": {"A": {"result": "archived"}},
+            "archive_v1": {"version":1, "root":str(root),
+                           "entries":{str(root/n):n for n in ("alpha","ghost")},
+                           "pending":[], "receipts":{}}}
     return data | changes
 
 
@@ -35,7 +39,7 @@ def test_at_vcs_071_legacy_read_is_read_only_and_first_write_upgrades(tmp_path):
     assert path.read_bytes() == before
     saved = store.save(replace(snapshot, markdown_theme="dark"))
     data = json.loads(path.read_text())
-    assert data.get("schema_version") == 2
+    assert data.get("schema_version") == 3
     assert data["generation"] == 1 and data["repos"] == ["alpha"]
     assert saved == store.load() and saved.revision == store.load().revision
 
@@ -46,13 +50,13 @@ def test_at_vcs_071_preferences_preserve_archive_and_future_metadata(tmp_path, c
     before = json.loads(store.path.read_text())
     store.save(replace(store.load(), **change))
     after = json.loads(store.path.read_text())
-    for key in ("archived_repos", "delete_retired", "archive_enabled", "migration", "receipts"):
+    for key in ("archived_repos", "archive_v1", "migration", "receipts"):
         assert after.get(key) == before[key], key
     assert after["generation"] == 8 and after["repos"] == ["alpha"]
 
 
 @pytest.mark.parametrize("change", [
-    {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+    {"schema_version": 4}, {"schema_version": True}, {"generation": True}, {"generation": -1},
     {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
     {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
     {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
@@ -185,7 +189,7 @@ def test_req_vcs_049_archived_item_cannot_be_added_by_legacy_choice(tmp_path):
 
 
 @pytest.mark.parametrize('change', [
-    {'delete_retired': False}, {'archived_repos': ()}, {'archive_enabled': True},
+    {'archived_repos': ()},
     {'rootdir': '/different'}, {'extra_json': '{}'},
 ])
 def test_req_vcs_049_preferences_cannot_change_protected_metadata(tmp_path, change):
@@ -196,29 +200,8 @@ def test_req_vcs_049_preferences_cannot_change_protected_metadata(tmp_path, chan
     assert store.path.read_bytes() == before
 
 
-def test_req_vcs_049_activation_serializes_with_requests_from_before_cutoff(tmp_path):
-    store = SettingsStore(tmp_path / 'settings.json')
-    store.save(Settings(repos=('ghost',)))
-    before = store.load()
-    store.save(replace(before, repos=()))  # legacy forget remains valid before cutoff
-    restored = store.save(replace(store.load(), repos=('ghost',)))
-    active = store.activate_archive_policy(restored)
-    assert active.delete_retired and not active.archive_enabled
-    with pytest.raises(SettingsError):
-        store.save(replace(restored, repos=()))
-    with pytest.raises(SettingsError):
-        store.save(replace(store.load(), repos=()))
-    assert store.load().repos == ('ghost',)
 
 
-def test_req_vcs_049_disabling_exposure_preserves_retirement_and_archive(tmp_path):
-    store = fixture_store(tmp_path, archive_enabled=True)
-    before = store.load()
-    after = store.disable_archive_exposure(before)
-    assert not after.archive_enabled and after.delete_retired
-    assert after.archived_repos == before.archived_repos and after.extra_json == before.extra_json
-    with pytest.raises(SettingsError):
-        store.save(replace(after, repos=()))
 
 
 def test_req_vcs_048_two_creators_of_missing_file_cannot_overwrite_each_other(tmp_path):
@@ -250,3 +233,15 @@ def test_req_vcs_048_revision_detects_changed_bytes_even_without_generation_chan
     with pytest.raises(SettingsError):
         store.save(replace(snapshot, markdown_theme='dark'))
     assert store.path.read_bytes() == before
+
+
+def test_at_vcs_084_start_serializes_with_requests_from_before_upgrade(tmp_path):
+    store = fixture_store(tmp_path)
+    before = store.load()
+    active = store.start()
+    raw = store.path.read_bytes()
+    assert active.source_schema == 3
+    assert store.start().revision == active.revision and store.path.read_bytes() == raw
+    for snapshot in (before, active):
+        with pytest.raises(SettingsError): store.save(replace(snapshot, repos=()))
+    assert store.path.read_bytes() == raw

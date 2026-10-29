@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-29T21:39:54.567156+00:00",
+  "same_material_in_regression_export_index_worktree": true,
+  "bound_file_count": 118,
+  "p3_gate_matches_input_bytes": true,
+  "final_data_match_result": true,
+  "notes_match": true,
+  "full_regression": "800 passed in 83.56s",
+  "documentation_check": "22 passed in 0.58s"
+}

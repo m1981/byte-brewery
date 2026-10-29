@@ -1,0 +1,55 @@
+{
+  "archive_v1": {
+    "entries": {
+      "/private/tmp/p4-final-evidence/fixture/repos/alpha": "alpha",
+      "/private/tmp/p4-final-evidence/fixture/repos/beta": "beta",
+      "/private/tmp/p4-final-evidence/fixture/repos/ghost": "ghost",
+      "/private/tmp/p4-final-evidence/fixture/repos/new-from-b1": "new-from-b1"
+    },
+    "pending": [],
+    "receipts": {
+      "archive-alpha": {
+        "action": "archive",
+        "generation": 6,
+        "path": "/private/tmp/p4-final-evidence/fixture/repos/alpha",
+        "state": "archived"
+      },
+      "lost-beta": {
+        "action": "archive",
+        "generation": 5,
+        "path": "/private/tmp/p4-final-evidence/fixture/repos/beta",
+        "state": "archived"
+      },
+      "new-ghost": {
+        "action": "archive",
+        "generation": 12,
+        "path": "/private/tmp/p4-final-evidence/fixture/repos/ghost",
+        "state": "archived"
+      },
+      "restore-alpha": {
+        "action": "restore",
+        "generation": 7,
+        "path": "/private/tmp/p4-final-evidence/fixture/repos/alpha",
+        "state": "active"
+      }
+    },
+    "root": "/private/tmp/p4-final-evidence/fixture/repos",
+    "version": 1
+  },
+  "rootdir": "/private/tmp/p4-final-evidence/fixture/repos",
+  "repos": [
+    "alpha",
+    "new-from-b1"
+  ],
+  "list_view": "changes",
+  "markdown_theme": "system",
+  "history_height": 240,
+  "schema_version": 2,
+  "generation": 12,
+  "delete_retired": true,
+  "archive_enabled": true,
+  "archived_repos": [
+    "/private/tmp/p4-final-evidence/fixture/repos/beta",
+    "/private/tmp/p4-final-evidence/fixture/repos/ghost"
+  ]
+}

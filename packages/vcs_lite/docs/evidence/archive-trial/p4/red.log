@@ -1,0 +1,248 @@
+FFF.FFFFFFF.F.FF                                                         [100%]
+=================================== FAILURES ===================================
+_________ test_at_vcs_082_first_save_creates_final_catalog_and_restart _________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_082_first_save_cre0')
+
+    def test_at_vcs_082_first_save_creates_final_catalog_and_restart(tmp_path):
+        store = SettingsStore(tmp_path/'settings.json')
+        initial = store.load()
+        assert not store.path.exists()
+        store.save(replace(initial, rootdir=str(tmp_path/'repos'), repos=('alpha','missing')))
+        data = json.loads(store.path.read_text())
+>       assert data['schema_version'] == 3
+E       assert 2 == 3
+
+tests/core/test_archive_final.py:38: AssertionError
+________ test_at_vcs_083_completed_p3_preserves_data_receipts_and_notes ________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_083_completed_p3_p0')
+
+    def test_at_vcs_083_completed_p3_preserves_data_receipts_and_notes(tmp_path):
+        store = p3_store(tmp_path)
+        note = tmp_path/'note.md'; note.write_bytes(b'notes unchanged\n')
+        before = json.loads(store.path.read_text()); raw = store.path.read_bytes()
+        read = store.load()
+        assert store.path.read_bytes() == raw
+        saved = store.save(read)
+        after = json.loads(store.path.read_text())
+>       assert after['schema_version'] == 3
+E       assert 2 == 3
+
+tests/core/test_archive_final.py:57: AssertionError
+___________ test_at_vcs_083_incomplete_p3_is_rejected_read_only[off] ___________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_083_incomplete_p3_0')
+damage = 'off'
+
+    @pytest.mark.parametrize('damage', ['off','retired','pending','missing_entry','extra_entry','missing_meta','receipt'])
+    def test_at_vcs_083_incomplete_p3_is_rejected_read_only(tmp_path, damage):
+        data = p3_data(tmp_path/'repos')
+        if damage == 'off': data['archive_enabled'] = False
+        if damage == 'retired': data['delete_retired'] = False
+        if damage == 'pending': data['archive_v1']['pending'] = [{'name':'alpha','path':str(tmp_path/'repos'/'alpha')}]
+        if damage == 'missing_entry': data['archive_v1']['entries'].pop(str(tmp_path/'repos'/'missing'))
+        if damage == 'extra_entry': data['archive_v1']['entries'][str(tmp_path/'repos'/'extra')] = 'extra'
+        if damage == 'missing_meta': del data['archive_v1']
+        if damage == 'receipt': data['archive_v1']['receipts']['A']['generation'] = 100
+        store = p3_store(tmp_path, data); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:80: Failed
+_________ test_at_vcs_083_incomplete_p3_is_rejected_read_only[pending] _________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_083_incomplete_p3_2')
+damage = 'pending'
+
+    @pytest.mark.parametrize('damage', ['off','retired','pending','missing_entry','extra_entry','missing_meta','receipt'])
+    def test_at_vcs_083_incomplete_p3_is_rejected_read_only(tmp_path, damage):
+        data = p3_data(tmp_path/'repos')
+        if damage == 'off': data['archive_enabled'] = False
+        if damage == 'retired': data['delete_retired'] = False
+        if damage == 'pending': data['archive_v1']['pending'] = [{'name':'alpha','path':str(tmp_path/'repos'/'alpha')}]
+        if damage == 'missing_entry': data['archive_v1']['entries'].pop(str(tmp_path/'repos'/'missing'))
+        if damage == 'extra_entry': data['archive_v1']['entries'][str(tmp_path/'repos'/'extra')] = 'extra'
+        if damage == 'missing_meta': del data['archive_v1']
+        if damage == 'receipt': data['archive_v1']['receipts']['A']['generation'] = 100
+        store = p3_store(tmp_path, data); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:80: Failed
+______ test_at_vcs_083_incomplete_p3_is_rejected_read_only[missing_entry] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_083_incomplete_p3_3')
+damage = 'missing_entry'
+
+    @pytest.mark.parametrize('damage', ['off','retired','pending','missing_entry','extra_entry','missing_meta','receipt'])
+    def test_at_vcs_083_incomplete_p3_is_rejected_read_only(tmp_path, damage):
+        data = p3_data(tmp_path/'repos')
+        if damage == 'off': data['archive_enabled'] = False
+        if damage == 'retired': data['delete_retired'] = False
+        if damage == 'pending': data['archive_v1']['pending'] = [{'name':'alpha','path':str(tmp_path/'repos'/'alpha')}]
+        if damage == 'missing_entry': data['archive_v1']['entries'].pop(str(tmp_path/'repos'/'missing'))
+        if damage == 'extra_entry': data['archive_v1']['entries'][str(tmp_path/'repos'/'extra')] = 'extra'
+        if damage == 'missing_meta': del data['archive_v1']
+        if damage == 'receipt': data['archive_v1']['receipts']['A']['generation'] = 100
+        store = p3_store(tmp_path, data); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:80: Failed
+_______ test_at_vcs_083_incomplete_p3_is_rejected_read_only[extra_entry] _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_083_incomplete_p3_4')
+damage = 'extra_entry'
+
+    @pytest.mark.parametrize('damage', ['off','retired','pending','missing_entry','extra_entry','missing_meta','receipt'])
+    def test_at_vcs_083_incomplete_p3_is_rejected_read_only(tmp_path, damage):
+        data = p3_data(tmp_path/'repos')
+        if damage == 'off': data['archive_enabled'] = False
+        if damage == 'retired': data['delete_retired'] = False
+        if damage == 'pending': data['archive_v1']['pending'] = [{'name':'alpha','path':str(tmp_path/'repos'/'alpha')}]
+        if damage == 'missing_entry': data['archive_v1']['entries'].pop(str(tmp_path/'repos'/'missing'))
+        if damage == 'extra_entry': data['archive_v1']['entries'][str(tmp_path/'repos'/'extra')] = 'extra'
+        if damage == 'missing_meta': del data['archive_v1']
+        if damage == 'receipt': data['archive_v1']['receipts']['A']['generation'] = 100
+        store = p3_store(tmp_path, data); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:80: Failed
+______ test_at_vcs_083_incomplete_p3_is_rejected_read_only[missing_meta] _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_083_incomplete_p3_5')
+damage = 'missing_meta'
+
+    @pytest.mark.parametrize('damage', ['off','retired','pending','missing_entry','extra_entry','missing_meta','receipt'])
+    def test_at_vcs_083_incomplete_p3_is_rejected_read_only(tmp_path, damage):
+        data = p3_data(tmp_path/'repos')
+        if damage == 'off': data['archive_enabled'] = False
+        if damage == 'retired': data['delete_retired'] = False
+        if damage == 'pending': data['archive_v1']['pending'] = [{'name':'alpha','path':str(tmp_path/'repos'/'alpha')}]
+        if damage == 'missing_entry': data['archive_v1']['entries'].pop(str(tmp_path/'repos'/'missing'))
+        if damage == 'extra_entry': data['archive_v1']['entries'][str(tmp_path/'repos'/'extra')] = 'extra'
+        if damage == 'missing_meta': del data['archive_v1']
+        if damage == 'receipt': data['archive_v1']['receipts']['A']['generation'] = 100
+        store = p3_store(tmp_path, data); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:80: Failed
+_________ test_at_vcs_083_incomplete_p3_is_rejected_read_only[receipt] _________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_083_incomplete_p3_6')
+damage = 'receipt'
+
+    @pytest.mark.parametrize('damage', ['off','retired','pending','missing_entry','extra_entry','missing_meta','receipt'])
+    def test_at_vcs_083_incomplete_p3_is_rejected_read_only(tmp_path, damage):
+        data = p3_data(tmp_path/'repos')
+        if damage == 'off': data['archive_enabled'] = False
+        if damage == 'retired': data['delete_retired'] = False
+        if damage == 'pending': data['archive_v1']['pending'] = [{'name':'alpha','path':str(tmp_path/'repos'/'alpha')}]
+        if damage == 'missing_entry': data['archive_v1']['entries'].pop(str(tmp_path/'repos'/'missing'))
+        if damage == 'extra_entry': data['archive_v1']['entries'][str(tmp_path/'repos'/'extra')] = 'extra'
+        if damage == 'missing_meta': del data['archive_v1']
+        if damage == 'receipt': data['archive_v1']['receipts']['A']['generation'] = 100
+        store = p3_store(tmp_path, data); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:80: Failed
+_______________ test_at_vcs_084_legacy_forget_is_always_refused ________________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_at_vcs_084_legacy_forget_0')
+
+    def test_at_vcs_084_legacy_forget_is_always_refused(tmp_path):
+        store = SettingsStore(tmp_path/'settings.json')
+        store.path.write_text(json.dumps({'rootdir':str(tmp_path/'repos'), 'repos':['alpha']}))
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError, match='[Aa]rchiw'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:88: Failed
+___________ test_req_vcs_057_addition_updates_catalog_in_same_commit ___________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_req_vcs_057_addition_upda0')
+
+    def test_req_vcs_057_addition_updates_catalog_in_same_commit(tmp_path):
+        store = p3_store(tmp_path)
+        current = store.save(store.load())
+        store.save(replace(current, repos=current.repos + ('new',)))
+        data = json.loads(store.path.read_text())
+>       assert data['archive_v1']['entries'][str(tmp_path/'repos'/'new')] == 'new'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: '/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_req_vcs_057_addition_upda0/repos/new'
+
+tests/core/test_archive_final.py:98: KeyError
+_ test_req_vcs_058_final_format_rejects_reintroduced_flags[False-archive_enabled] _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_req_vcs_058_final_format_0')
+flag = 'archive_enabled', value = False
+
+    @pytest.mark.parametrize('flag', ['archive_enabled','delete_retired'])
+    @pytest.mark.parametrize('value', [False, True])
+    def test_req_vcs_058_final_format_rejects_reintroduced_flags(tmp_path, flag, value):
+        store = p3_store(tmp_path); store.save(store.load())
+        data = json.loads(store.path.read_text()); data[flag] = value
+        store.path.write_text(json.dumps(data)); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:122: Failed
+_ test_req_vcs_058_final_format_rejects_reintroduced_flags[True-archive_enabled] _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_req_vcs_058_final_format_2')
+flag = 'archive_enabled', value = True
+
+    @pytest.mark.parametrize('flag', ['archive_enabled','delete_retired'])
+    @pytest.mark.parametrize('value', [False, True])
+    def test_req_vcs_058_final_format_rejects_reintroduced_flags(tmp_path, flag, value):
+        store = p3_store(tmp_path); store.save(store.load())
+        data = json.loads(store.path.read_text()); data[flag] = value
+        store.path.write_text(json.dumps(data)); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:122: Failed
+_ test_req_vcs_058_final_format_rejects_reintroduced_flags[True-delete_retired] _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-617/test_req_vcs_058_final_format_3')
+flag = 'delete_retired', value = True
+
+    @pytest.mark.parametrize('flag', ['archive_enabled','delete_retired'])
+    @pytest.mark.parametrize('value', [False, True])
+    def test_req_vcs_058_final_format_rejects_reintroduced_flags(tmp_path, flag, value):
+        store = p3_store(tmp_path); store.save(store.load())
+        data = json.loads(store.path.read_text()); data[flag] = value
+        store.path.write_text(json.dumps(data)); raw = store.path.read_bytes()
+>       with pytest.raises(SettingsError): store.load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_final.py:122: Failed
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_final.py::test_at_vcs_082_first_save_creates_final_catalog_and_restart
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_completed_p3_preserves_data_receipts_and_notes
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[off]
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[pending]
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[missing_entry]
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[extra_entry]
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[missing_meta]
+FAILED tests/core/test_archive_final.py::test_at_vcs_083_incomplete_p3_is_rejected_read_only[receipt]
+FAILED tests/core/test_archive_final.py::test_at_vcs_084_legacy_forget_is_always_refused
+FAILED tests/core/test_archive_final.py::test_req_vcs_057_addition_updates_catalog_in_same_commit
+FAILED tests/core/test_archive_final.py::test_req_vcs_058_final_format_rejects_reintroduced_flags[False-archive_enabled]
+FAILED tests/core/test_archive_final.py::test_req_vcs_058_final_format_rejects_reintroduced_flags[True-archive_enabled]
+FAILED tests/core/test_archive_final.py::test_req_vcs_058_final_format_rejects_reintroduced_flags[True-delete_retired]
+13 failed, 3 passed in 0.13s
