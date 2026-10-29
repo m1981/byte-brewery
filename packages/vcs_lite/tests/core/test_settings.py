@@ -7,6 +7,7 @@ Settings.repos, so the Settings scenarios are checked here at that boundary.
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -94,7 +95,7 @@ def test_des_vcs_037_external_tool_is_stored_only_when_set(tmp_path):
     path = tmp_path / "settings.json"
     SettingsStore(path).save(Settings())
     assert {"external_diff_tool", "diff_tool"}.isdisjoint(json.loads(path.read_text()))
-    SettingsStore(path).save(Settings(external_diff_tool=("/usr/local/bin/inny-diff", "{left}", "{right}")))
+    SettingsStore(path).save(replace(SettingsStore(path).load(), external_diff_tool=("/usr/local/bin/inny-diff", "{left}", "{right}")))
     assert json.loads(path.read_text())["external_diff_tool"] == ["/usr/local/bin/inny-diff", "{left}", "{right}"]
     assert SettingsStore(path).load().external_diff_tool == ("/usr/local/bin/inny-diff", "{left}", "{right}")
 
@@ -133,10 +134,11 @@ def test_uc_vcs_01_failed_save_keeps_the_previous_settings(tmp_path):
     path = folder / "settings.json"
     store = SettingsStore(path)
     store.save(Settings(repos=("alpha",)))
+    current = store.load()
     folder.chmod(0o500)  # no new files, so the atomic temp file cannot be created
     try:
         with pytest.raises(SettingsError):
-            store.save(Settings(repos=("beta",)))
+            store.save(replace(current, repos=("beta",)))
     finally:
         folder.chmod(0o700)
     assert store.load().repos == ("alpha",)

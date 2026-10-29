@@ -1,6 +1,6 @@
 # Próba zmiany SDLC — rejestr i punkt wznowienia
 
-Data: 2026-10-28. Status: **P0 ukończone; P1 w toku — kontrakt zapisany przed kodem**.
+Zaktualizowano: 2026-10-29. Status: **P0 i P1 wykonane technicznie; B1 zachowana jako punkt zgodności. Pełna próba i odbiór U pozostają otwarte.**
 
 ## Zamiar i upoważnienie
 
@@ -86,7 +86,7 @@ Nie używać `uv run vcs-lite` do próby: instalacja edytowalna wskazuje orygina
 
 **Granica ochrony:** współpracujące instancje B1 na lokalnym systemie plików macOS. Przed pierwszym zapisem schematu 2 (także zwykłej preferencji, jeszcze bez aktywacji polityki) zakończyć wszystkie B0 i nie uruchamiać ich na nowym pliku; flock nie zatrzyma B0 ani ręcznego edytora ignorującego blokadę. Nie obiecujemy odporności na utratę zasilania, współdzielony sieciowy system plików ani naprawy historycznie zapomnianych wpisów.
 
-## Punkt wznowienia
+## Punkt wznowienia po P0 — historyczny
 
 **Wykonano:** P0, niezależne dopasowanie i charakterystykę bazowej operacji; 693/693 testy. **Nie wykonano:** P1–P4, migracji, flag, archiwizacji w UI, kontroli czułości, pomiaru użytkowego ani odbioru.
 
@@ -98,3 +98,38 @@ Nie używać `uv run vcs-lite` do próby: instalacja edytowalna wskazuje orygina
 2026-10-29 / ARC-Z09: zapisano kontrakt i wyrocznie P1 przed kodem; źródło zgody powyżej. Następny krok A: niezależny R, commit specyfikacji, testy RED.
 
 2026-10-29 / ARC-Z10: niezależny R `p1_contract_review` wskazał zbyt późną granicę B0 i niejednoznaczności formatu/awarii. Poprawiono przed implementacją: zakaz B0 od pierwszego zapisu schematu 2, pola wymagane i normalizacja w DES-VCS-081, wyłączenie ekspozycji osobną metodą, atomowy punkt zatwierdzenia i skończone harmonogramy. RED początkowy: 36 failed, 1 passed; brak schematu, utrata danych, przyjęcie starych zapisów i zmiana pamięci są porażkami zachowania. Część testów nowego API upadła z powodu brakujących pól/metod — nie liczymy ich jako dowodu czułości. Log red.log zachowany.
+
+
+2026-10-29 / ARC-Z11: implementacja B1 po specyfikacji 80bcd1e. SettingsStore: schemat 2, CAS i flock, zachowanie metadanych, osobna aktywacja i wyłączenie ekspozycji; model po skutecznym zapisie, tożsamość callbacków, komunikaty UI. Pierwsze GREEN: 61 passed i 1 niezgodny stary test zapisujący bez odczytu; poprawiono przygotowanie tego testu do nowego kontraktu, zachowując jego sprawdzenia. Drugi istniejący test odmowy I/O otrzymał świeżą migawkę, aby nie przechodził z powodu CAS. 98 testów celowanych passed. R wskazał checkbox po odmowie: osobny RED 1 failed/3 passed, poprawiono reset wyboru. Dodano drugi proces także dla nieistniejącego pliku i retry. Cztery mutanty rzeczywistych naruszeń wykryte asercjami w kopiach; kod dostawy bez mutantów.
+
+2026-10-29 / ARC-Z12: niezależny producent fixture schematu 2 i check_release.py. B0 odrzucony z powodu utraty pól i przyjęcia usunięcia; B1 kompatybilny. Pierwsza próba B1 ujawniła źle przygotowane ścieżki fixture (/var zamiast znormalizowanego /private/var); odmowa była poprawna, zachowano b1-invalid-fixture.json, następnie poprawiono producenta i powtórzono. To nie wynik migracji P2. Pełna regresja oraz domknięcie R jeszcze do wykonania.
+
+## Uruchomienie B1 i granica rollbacku
+
+1. Używać wyłącznie testowej kopii ustawień. Zakończyć wszystkie B0 **przed pierwszym zapisem B1**, także zmianą motywu. Zachować kopię starych ustawień do porównania; jej przywrócenie później mogłoby utracić nowe dane, więc nie jest automatyczną procedurą rollbacku.
+2. B1 identyfikuje lokalny tag `trial-archive-b1`, tworzony po commicie zweryfikowanej dostawy. W P2 kandydatem rollbacku jest kod z tego tagu i bieżące dane, nie kod B0 ani stary backup. Sprawdzić tag/commit i hashe według manifestu P1, a następnie uruchomić kontrolę na kopii danych. Jeśli P2 zmieni schemat/znaczenie pól, zgodność B1 trzeba sprawdzić ponownie.
+3. Z katalogu monorepo kontrola wydania: `PYTHONPATH=packages/vcs_lite/src /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python packages/vcs_lite/docs/evidence/archive-trial/p1/check_release.py`. Kod 0 oznacza przejście dokładnie tej próby zgodności, 1 — kandydata odrzuconego, 2 — błąd wykonania. Brak poprawnego wyniku zatrzymuje procedurę. Wynik B0=1 zapisano w b0-rejected.json; B1=0 w b1-compatibility.json. Skrypt zawsze pracuje w TemporaryDirectory i nie dotyka pliku użytkownika.
+4. Testowe uruchomienie UI: `PYTHONPATH=packages/vcs_lite/src /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python -m vcs_lite.ui.main --settings <testowy-plik.json>`. Nie używać domyślnego pliku ustawień. P1 nie dodaje przycisków archiwizacji; po polityce stary dialog może tylko odmówić zapominania/przywracania.
+5. Wyłączenie ekspozycji wykonuje `store.disable_archive_exposure(store.load())` na testowym pliku. Zachowuje dane i delete_retired; przed powrotem do B1 wykonać je kontrolowanym krokiem z dowodem. B1 samo nie usuwa nowych danych ani nie przywraca starej polityki. Nowe polecenia archiwizacji nie są dostępne w B1.
+6. Po konflikcie zapisu aplikacja zachowuje swój stan i pokazuje instrukcję ponownego odczytu przez restart. Zakończyć pracę z notatkami przez zwykłe zamknięcie (istniejąca ochrona błędów zapisu notatek), ponownie otworzyć testowe ustawienia i świadomie powtórzyć zamiar. Nie nadpisywać pliku starym obiektem Settings.
+
+**Punkt wznowienia na czas wykonania P1:** A kończy pełną regresję na kopii indeksu, niezależny R rozlicza poprawki; potem manifest, commit i tag B1. Dopiero po tej dostawie następnym przyrostem będzie P2. N1–N3/E3 i odbiór całej próby nadal otwarte.
+
+
+## Wynik P1 i aktualny punkt wznowienia — 2026-10-29
+
+**ARC-Z13 / A:** pełna regresja dokładnej kopii indeksu: **746 passed w 82,77 s**, bez skip i bez błędów. To 693 wcześniejsze przypadki i 53 nowe; nie każdy nowy przypadek ma odrębny zachowaniowy RED (szczegóły w R). Źródła, testy i pyproject.toml dostawy porównano bajtowo przez SHA-256 z kopią indeksu. Osiem hashy kodu/testów wskazanych przez R zgodne. [Manifest](evidence/archive-trial/p1/manifest.json), [pełny log](evidence/archive-trial/p1/full-index.log), [przegląd R z aneksem instrukcji](evidence/archive-trial/p1/implementation-review.md). Surowe logi pytest zachowują oryginalne końcowe spacje; kontrola diff dla kodu i dokumentów (poza surowymi .log) przechodzi.
+
+| Kryterium P1 | Wykonany dowód |
+|---|---|
+| P1-01–03: legacy, ochrona danych, walidacja | AT-VCS-071 i parametryzowane testy REQ-VCS-047; pełna regresja. |
+| P1-04: procesy, aktualność, brak pliku, retry | REQ-VCS-048: subprocess existing=True/False, zajęty flock <1 s, ponowny odczyt, zmiana samych bajtów. |
+| P1-05: awaria przed zatwierdzeniem | Wstrzyknięty błąd replace z zachowaniem bajtów i sprzątaniem; dodatkowe próby R fsync oraz cleanup po commit. |
+| P1-06–07: polityka i metadane | AT-VCS-073; rzeczywista aktywacja i wyłączenie ekspozycji; odmowy starych żądań i zmian chronionych danych. |
+| P1-08–09: model, UI, callbacki | AT-VCS-074 i testy UI; RED R-01, odtworzenie kontrolek, tożsamość RepoView, brak dalszego on_success i odświeżenia nowego widoku. |
+| P1-10: wersja zgodności | Niezależny fixture, B0 rejected / B1 compatible, manifest materiału i lokalny tag trial-archive-b1; instrukcja powyżej. |
+| Czułość / niezależność | Cztery mutanty ubite asercją albo DID NOT RAISE; R-01 i R-02 zamknięte, niezależne 49 testów core/app, bez otwartych blokerów. |
+
+**Wynik:** DoD technicznego przyrostu P1 spełniony w zadeklarowanych granicach; nie jest to odbiór całej próby. Nie wykonano archive/restore, backfillu, pomiaru użyteczności, oceny kosztu U ani ręcznej oceny wyglądu przez użytkownika. P1-10 sprawdza niezależny fixture, nie dane z przyszłego P2. Nie zmieniano modelu procesu v0.7 ani osobistych ustawień.
+
+**Następny krok / A: P2.** Wprowadzić jawne operacje archiwizacji/przywracania i makietę ich UI, przed kodem określić idempotencję oraz postęp migracji, następnie wykonać ograniczoną ekspozycję, przerwanie/wznowienie i ponowienia przez TDD. Zachować B1; każdą zgodność P2→B1 sprawdzić na danych rzeczywiście zapisanych przez P2. **R:** ocenić nowy kontrakt P2 i jego wynik. **U:** przed pomiarem całej próby ustalić proponowane progi kosztu, na końcu ocenić użyteczność i odebrać konkretny wynik. Nie żądać ponownie zgody na już autoryzowaną lokalną próbę.

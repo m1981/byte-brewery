@@ -1,13 +1,14 @@
 """Main window E-01 after the reference: toolbar, repositories, files, commit panel, status bar.
 
-Trace: DES-VCS-078, REQ-VCS-045, DES-VCS-071, REQ-VCS-041, DES-VCS-069, REQ-VCS-036, DEC-VCS-118, DES-VCS-063, REQ-VCS-035, DES-VCS-018, DES-VCS-057, REQ-VCS-033, DEC-VCS-097, REQ-VCS-015, DEC-VCS-059, DES-VCS-022, DES-VCS-024, DES-VCS-026, DES-VCS-045, DES-VCS-042, DES-VCS-043, REQ-VCS-002, REQ-VCS-021, REQ-VCS-022, REQ-VCS-025, REQ-VCS-027, REQ-VCS-031, REQ-VCS-032, DES-VCS-051, DEC-VCS-064, DEC-VCS-083, DEC-VCS-102, DEC-VCS-106, DEC-VCS-107, DEC-VCS-091, DEC-VCS-092, DEC-VCS-068, E-01, E-02
+Trace: DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-071, REQ-VCS-041, DES-VCS-069, REQ-VCS-036, DEC-VCS-118, DES-VCS-063, REQ-VCS-035, DES-VCS-018, DES-VCS-057, REQ-VCS-033, DEC-VCS-097, REQ-VCS-015, DEC-VCS-059, DES-VCS-022, DES-VCS-024, DES-VCS-026, DES-VCS-045, DES-VCS-042, DES-VCS-043, REQ-VCS-002, REQ-VCS-021, REQ-VCS-022, REQ-VCS-025, REQ-VCS-027, REQ-VCS-031, REQ-VCS-032, DES-VCS-051, DEC-VCS-064, DEC-VCS-083, DEC-VCS-102, DEC-VCS-106, DEC-VCS-107, DEC-VCS-091, DEC-VCS-092, DEC-VCS-068, E-01, E-02
 """
 
 from __future__ import annotations
 
 import tkinter as tk
 from collections.abc import Callable
-from tkinter import ttk
+from tkinter import ttk, messagebox
+from vcs_lite.core.settings import SettingsError
 
 from vcs_lite.app.model import AppModel
 from vcs_lite.app.history import HistorySession
@@ -155,7 +156,9 @@ class MainWindow(tk.Frame):
         """The border was let go: keep the history's height for the next start."""
         height = clamp_history(height, total=total or self.split.winfo_height())
         if height != self.model.history_height:
-            self.model.history_height = height
+            if not self._save_preference("history_height", height) and self.split.winfo_ismapped():
+                total = total or self.split.winfo_height()
+                self.split.sash_place(0, 0, total - self.model.history_height - SASH)
 
     def _build_toolbar(self) -> tk.Frame:
         px, py = S["toolbar_pad"]
@@ -386,8 +389,17 @@ class MainWindow(tk.Frame):
         self.menubar.add_cascade(label="Widok", menu=self.view_menu)
         top.configure(menu=self.menubar)
 
+    def _save_preference(self, name: str, value) -> bool:
+        try:
+            setattr(self.model, name, value)
+        except SettingsError as exc:
+            messagebox.showerror("Nie zapisano ustawień", str(exc), parent=self)
+            return False
+        return True
+
     def _markdown_theme_chosen(self) -> None:
-        self.model.markdown_theme = self.markdown_theme.get()
+        self._save_preference("markdown_theme", self.markdown_theme.get())
+        self.markdown_theme.set(self.model.markdown_theme)
 
     # ---------- refresh on return (DES-VCS-018, DEC-VCS-059) ----------
 
@@ -423,9 +435,9 @@ class MainWindow(tk.Frame):
 
     def set_list_view(self, value: str) -> None:
         """The View switch and the View menu: changes, folders or project (REQ-VCS-025, DEC-VCS-091)."""
-        self.model.list_view = value
-        self.view_switch.set(value)
-        self.list_view.set(value)
+        self._save_preference("list_view", value)
+        self.view_switch.set(self.model.list_view)
+        self.list_view.set(self.model.list_view)
 
     def view_tip(self) -> str | None:
         return VIEW_TIPS.get(self.view_switch.hovered)

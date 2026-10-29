@@ -1,6 +1,6 @@
 """State and rules of the main window, without Tk: repository list, files, drafts, buttons, operations.
 
-Trace: DES-VCS-073, REQ-VCS-042, REQ-VCS-043, DES-VCS-067, DES-VCS-069, REQ-VCS-036, DES-VCS-068, DES-VCS-063, REQ-VCS-035, DES-VCS-016, DES-VCS-046, DES-VCS-055, DES-VCS-056, DES-VCS-060, REQ-VCS-033, REQ-VCS-034, DEC-VCS-095, DEC-VCS-098, DEC-VCS-100, DEC-VCS-106, REQ-VCS-027, REQ-VCS-029, REQ-VCS-030, DES-VCS-048, REQ-VCS-031, DES-VCS-049, REQ-VCS-032, DES-VCS-050, DES-VCS-018, DES-VCS-021, DES-VCS-043, DES-VCS-045, DES-VCS-026, DES-VCS-036, DES-VCS-038, REQ-VCS-002, REQ-VCS-009, REQ-VCS-010, REQ-VCS-011, REQ-VCS-012, REQ-VCS-013, REQ-VCS-015, REQ-VCS-016, REQ-VCS-018, REQ-VCS-019, REQ-VCS-020, REQ-VCS-021, REQ-VCS-022, REQ-VCS-023, REQ-VCS-024, REQ-VCS-025, REQ-VCS-026, REQ-VCS-001, S-VCS-01, E-02
+Trace: DES-VCS-083, REQ-VCS-049, DES-VCS-073, REQ-VCS-042, REQ-VCS-043, DES-VCS-067, DES-VCS-069, REQ-VCS-036, DES-VCS-068, DES-VCS-063, REQ-VCS-035, DES-VCS-016, DES-VCS-046, DES-VCS-055, DES-VCS-056, DES-VCS-060, REQ-VCS-033, REQ-VCS-034, DEC-VCS-095, DEC-VCS-098, DEC-VCS-100, DEC-VCS-106, REQ-VCS-027, REQ-VCS-029, REQ-VCS-030, DES-VCS-048, REQ-VCS-031, DES-VCS-049, REQ-VCS-032, DES-VCS-050, DES-VCS-018, DES-VCS-021, DES-VCS-043, DES-VCS-045, DES-VCS-026, DES-VCS-036, DES-VCS-038, REQ-VCS-002, REQ-VCS-009, REQ-VCS-010, REQ-VCS-011, REQ-VCS-012, REQ-VCS-013, REQ-VCS-015, REQ-VCS-016, REQ-VCS-018, REQ-VCS-019, REQ-VCS-020, REQ-VCS-021, REQ-VCS-022, REQ-VCS-023, REQ-VCS-024, REQ-VCS-025, REQ-VCS-026, REQ-VCS-001, S-VCS-01, E-02
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from vcs_lite.core.gitcli import GitCli, GitResult
 from vcs_lite.core.log import Commit, CommitFile
 from vcs_lite.core.pageview import DocumentReader, MarkdownDiffTool, TextDiffTool, open_with_macos
 from vcs_lite.core.repo import GitError, GitRepo
-from vcs_lite.core.settings import Settings, SettingsError, scan_rootdir
+from vcs_lite.core.settings import guard_legacy_choice, Settings, SettingsError, scan_rootdir
 from vcs_lite.core.status import FileChange, Group, RepoStatus
 
 
@@ -132,7 +132,7 @@ REFRESH_FAILED = "Odświeżanie nie powiodło się"
 class AppModel:
     def __init__(self, settings: Settings, *, git: GitCli, worker: Executor, confirm: Callable[[str, str], bool],
                  clock: Callable[[], datetime] = datetime.now,
-                 save_settings: Callable[[Settings], None] = lambda settings: None,
+                 save_settings: Callable[[Settings], Settings | None] = lambda settings: None,
                  diff_tool: ExternalDiffTool | None = None, markdown_tool: ExternalDiffTool | None = None,
                  markdown_reader: DocumentReader | None = None, text_reader: DocumentReader | None = None,
                  external_tool: ExternalDiffTool | None = None, browser: Callable[[Path], None] = show,
@@ -151,7 +151,7 @@ class AppModel:
                                  markdown_reader=markdown_reader or MarkdownDiffTool(read=True, theme=self._page_theme),
                                  text_reader=text_reader or TextDiffTool(read=True, theme=self._page_theme),
                                  external_tool=external_tool, browser=browser, keep_copy=keep_copy, opener=opener,
-                                 on_error=self._report, on_compared=lambda place: self.refresh(place.name))
+                                 on_error=self._report, on_compared=self._refresh_if_current)
         self._confirm = confirm
         self._rootdir = settings.rootdir
         self._repos = {name: RepoView(name, settings.repo_path(name)) for name in settings.repos}
@@ -160,7 +160,7 @@ class AppModel:
 
     @classmethod
     def from_settings(cls, settings: Settings, *, git: GitCli, worker: Executor, confirm: Callable[[str, str], bool],
-                      save_settings: Callable[[Settings], None] = lambda settings: None) -> AppModel:
+                      save_settings: Callable[[Settings], Settings | None] = lambda settings: None) -> AppModel:
         external = CommandTemplateDiffTool(settings.external_diff_tool) if settings.external_diff_tool else None
         return cls(settings, git=git, worker=worker, confirm=confirm, save_settings=save_settings,
                    external_tool=external)
@@ -173,6 +173,14 @@ class AppModel:
     def has_external_tool(self) -> bool:
         """The command-line diff tool plugin is set in the settings (DEC-VCS-106)."""
         return self._pages.external_tool is not None
+
+    def _persist_settings(self, candidate: Settings) -> None:
+        saved = self._save_settings(candidate)
+        self._settings = saved if saved is not None else candidate
+
+    def _refresh_if_current(self, view) -> None:
+        if self._repos.get(view.name) is view:
+            self.refresh(view.name)
 
     # ---------- choosing repositories (E-02, REQ-VCS-001) ----------
 
@@ -193,8 +201,9 @@ class AppModel:
 
     def set_repos(self, names: list[str]) -> None:
         """Save the chosen repositories; keep the state of the ones that stay, refresh the new ones."""
-        self._settings = replace(self._settings, repos=tuple(names))
-        self._save_settings(self._settings)
+        candidate = replace(self._settings, repos=tuple(names))
+        guard_legacy_choice(self._settings, candidate)
+        self._persist_settings(candidate)
         old = self._repos
         self._repos = {name: old.get(name) or RepoView(name, self._settings.repo_path(name)) for name in names}
         if self.selected not in self._repos:
@@ -213,8 +222,7 @@ class AppModel:
 
     @list_view.setter
     def list_view(self, value: str) -> None:
-        self._settings = replace(self._settings, list_view=value)
-        self._save_settings(self._settings)
+        self._persist_settings(replace(self._settings, list_view=value))
         if value == "project" and self.selected:
             self.refresh(self.selected)  # the tracked files are read only for this view
         self._changed()
@@ -226,8 +234,7 @@ class AppModel:
 
     @history_height.setter
     def history_height(self, value: int) -> None:
-        self._settings = replace(self._settings, history_height=value)
-        self._save_settings(self._settings)
+        self._persist_settings(replace(self._settings, history_height=value))
 
     @property
     def markdown_theme(self) -> str:
@@ -236,8 +243,7 @@ class AppModel:
 
     @markdown_theme.setter
     def markdown_theme(self, value: str) -> None:
-        self._settings = replace(self._settings, markdown_theme=value)
-        self._save_settings(self._settings)
+        self._persist_settings(replace(self._settings, markdown_theme=value))
         self._changed()
 
     # ---------- observing ----------
@@ -498,6 +504,8 @@ class AppModel:
         return status, tracked, GitChangeReader(self._git).read(view.path, status)
 
     def _status_read(self, view: RepoView, outcome: Outcome) -> None:
+        if self._repos.get(view.name) is not view:
+            return
         if isinstance(outcome.error, GitError):
             view.error, view.error_title = str(outcome.error), REFRESH_FAILED  # keep the previous list, UC-VCS-02 2d
         elif outcome.error is not None:
@@ -590,6 +598,8 @@ class AppModel:
         self._pages.reveal(self._current(), path)
 
     def _report(self, view: RepoView, message: str, title: str) -> None:
+        if self._repos.get(view.name) is not view:
+            return
         view.error, view.error_title = message, title
         self._changed()
 
@@ -639,6 +649,8 @@ class AppModel:
         """Run a repository operation; report git's message on failure, then refresh (DES-VCS-016, DES-VCS-043)."""
 
         def done(outcome: Outcome) -> None:
+            if self._repos.get(view.name) is not view:
+                return
             view.busy_label = None  # cleared first, so a chained operation can set its own
             result = outcome.value
             if outcome.error is not None:

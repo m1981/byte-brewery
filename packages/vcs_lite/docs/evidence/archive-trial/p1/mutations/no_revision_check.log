@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_req_vcs_048_revision_detects_changed_bytes_even_without_generation_change _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-531/test_req_vcs_048_revision_dete0')
+
+    def test_req_vcs_048_revision_detects_changed_bytes_even_without_generation_change(tmp_path):
+        store = fixture_store(tmp_path)
+        snapshot = store.load()
+        store.path.write_bytes(store.path.read_bytes() + b'\n')
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_compatibility.py:250: Failed
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_compatibility.py::test_req_vcs_048_revision_detects_changed_bytes_even_without_generation_change
+1 failed in 0.04s

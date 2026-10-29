@@ -1,0 +1,16 @@
+{
+  "compatible": false,
+  "source": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/index-p0/packages/vcs_lite/src/vcs_lite/core/settings.py",
+  "lost_or_changed_keys": [
+    "schema_version",
+    "delete_retired",
+    "archive_enabled",
+    "archived_repos",
+    "migration",
+    "receipts"
+  ],
+  "legacy_forget_rejected": false,
+  "refusal_preserves_bytes": false,
+  "generation_advanced": false,
+  "scope": "independent schema-2 fixture, not actual P2 or production deployment"
+}

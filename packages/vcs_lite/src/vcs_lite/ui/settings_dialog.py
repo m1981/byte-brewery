@@ -1,11 +1,13 @@
 """Repository dialog E-02 after the reference (UI-REFERENCE §8, P8): modal, folder shown, native checkboxes.
 
-Trace: DES-VCS-078, REQ-VCS-045, DES-VCS-019, DES-VCS-042, REQ-VCS-001, REQ-VCS-018, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, E-02
+Trace: DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-019, DES-VCS-042, REQ-VCS-001, REQ-VCS-018, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, E-02
 """
 
 from __future__ import annotations
 
 import tkinter as tk
+from tkinter import messagebox
+from vcs_lite.core.settings import SettingsError
 from collections.abc import Callable
 
 from vcs_lite.app.model import AppModel
@@ -134,7 +136,15 @@ class RepoDialog(tk.Toplevel):
     def save(self) -> None:
         if str(self.save_button.cget("state")) == tk.DISABLED:
             return
-        self._model.set_repos([name for name, var in self.checks if var.get()])
+        try:
+            self._model.set_repos([name for name, var in self.checks if var.get()])
+        except SettingsError as exc:
+            chosen = set(self._model.repo_names)
+            for name, var in self.checks:
+                var.set(name in chosen)
+            self.update_count()
+            messagebox.showerror("Nie zapisano ustawień", str(exc), parent=self)
+            return
         self._close()
 
     def cancel(self) -> None:

@@ -1,0 +1,34 @@
+[
+  {
+    "mutant": "no_revision_check",
+    "test": "tests/core/test_archive_compatibility.py::test_req_vcs_048_revision_detects_changed_bytes_even_without_generation_change",
+    "exit_code": 1,
+    "killed_by_behavior": true,
+    "original_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+    "mutant_sha256": "de3361b22fa576b7f2c9bcff98189dd47511f3873541af70d892a72d0251cdee"
+  },
+  {
+    "mutant": "no_retirement_guard",
+    "test": "tests/core/test_archive_compatibility.py::test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off",
+    "exit_code": 1,
+    "killed_by_behavior": true,
+    "original_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+    "mutant_sha256": "436fcd15d124a76ed2ab478389ea82f71dcb63dd3a2bce9448357d336733be23"
+  },
+  {
+    "mutant": "archive_lost_on_write",
+    "test": "tests/core/test_archive_compatibility.py::test_at_vcs_071_preferences_preserve_archive_and_future_metadata",
+    "exit_code": 1,
+    "killed_by_behavior": true,
+    "original_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+    "mutant_sha256": "03ff355e713d18f5e4b72721eed725cfec766e83a1a6d2437ccb897e9a89eb20"
+  },
+  {
+    "mutant": "memory_before_save",
+    "test": "tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged",
+    "exit_code": 1,
+    "killed_by_behavior": true,
+    "original_sha256": "a96f0551c6bc19cffade26865c890f60985c5dc97540e3cea31917f34541563e",
+    "mutant_sha256": "4bade1a1b82570d72af92f2b98b93bb64a07143009c59040431a9d7be7f5b827"
+  }
+]

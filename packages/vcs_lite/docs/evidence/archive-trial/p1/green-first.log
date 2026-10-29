@@ -1,0 +1,34 @@
+.............................................F................           [100%]
+=================================== FAILURES ===================================
+____________ test_des_vcs_037_external_tool_is_stored_only_when_set ____________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-525/test_des_vcs_037_external_tool0')
+
+    def test_des_vcs_037_external_tool_is_stored_only_when_set(tmp_path):
+        path = tmp_path / "settings.json"
+        SettingsStore(path).save(Settings())
+        assert {"external_diff_tool", "diff_tool"}.isdisjoint(json.loads(path.read_text()))
+>       SettingsStore(path).save(Settings(external_diff_tool=("/usr/local/bin/inny-diff", "{left}", "{right}")))
+
+packages/vcs_lite/tests/core/test_settings.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/core/settings.py:202: in save
+    return self._commit(settings)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <vcs_lite.core.settings.SettingsStore object at 0x10ae92360>
+settings = Settings(rootdir='~/PycharmProjects', repos=(), external_diff_tool=('/usr/local/bin/inny-diff', '{left}', '{right}'), ...em', history_height=240, generation=0, delete_retired=False, archive_enabled=False, archived_repos=(), extra_json='{}')
+
+    def _commit(self, settings: Settings, *, control: str | None = None) -> Settings:
+        try:
+            with self._locked():
+                current = self.load()
+                if settings.revision != current.revision:
+>                   raise SettingsError("Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.")
+E                   vcs_lite.core.settings.SettingsError: Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.
+
+packages/vcs_lite/src/vcs_lite/core/settings.py:215: SettingsError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/core/test_settings.py::test_des_vcs_037_external_tool_is_stored_only_when_set
+1 failed, 61 passed in 0.22s

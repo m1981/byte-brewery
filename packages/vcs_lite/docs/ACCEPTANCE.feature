@@ -622,21 +622,21 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     And błąd zapisu zachowuje tekst i nie pozwala zamknąć okna
 
 
-  @AT_VCS_071 @proposal @REQ_VCS_047 @VER_VCS_026
+  @AT_VCS_071 @confirmed @REQ_VCS_047 @VER_VCS_026
   Scenario: Wydanie zgodności zachowuje dane nowego formatu
     Given stare ustawienia oraz ustawienia schematu 2 z archiwalnym wpisem i dodatkowymi metadanymi
     When B1 odczytuje i zapisuje zmianę motywu, widoku lub wysokości historii
     Then dane archiwum i metadane pozostają zachowane, a archiwum nie staje się aktywne
     And nieznany schemat i niepoprawny stan powodują odmowę bez zapisu
 
-  @AT_VCS_072 @proposal @REQ_VCS_048 @VER_VCS_026
+  @AT_VCS_072 @confirmed @REQ_VCS_048 @VER_VCS_026
   Scenario: Stary lub równoległy zapis nie nadpisuje nowego stanu
     Given dwie instancje odczytały te same ustawienia
     When pierwsza zapisuje zmianę, a druga próbuje zapisać swoją starą migawkę
     Then druga otrzymuje odmowę z instrukcją ponownego odczytu
     And zajęta blokada i awaria przed wymianą pliku zachowują poprzednią zawartość
 
-  @AT_VCS_073 @proposal @REQ_VCS_049 @VER_VCS_026
+  @AT_VCS_073 @confirmed @REQ_VCS_049 @VER_VCS_026
   Scenario: Trwała granica wycofania starej operacji
     Given B1 aktywowała politykę wycofania zapominania wpisów
     When stare wejście próbuje usunąć wpis lub przywrócić wpis archiwalny
@@ -644,7 +644,7 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     And brak ekspozycji nowej funkcji nie cofa polityki
     And dialog pozostaje otwarty i pokazuje przyczynę odmowy
 
-  @AT_VCS_074 @proposal @REQ_VCS_049 @VER_VCS_026
+  @AT_VCS_074 @confirmed @REQ_VCS_049 @VER_VCS_026
   Scenario: Błąd zapisu i opóźniony callback nie psują modelu
     Given zapis ustawień zawodzi albo operacja Git kończy się po wyłączeniu obserwowania repo
     When aplikacja obsługuje wynik

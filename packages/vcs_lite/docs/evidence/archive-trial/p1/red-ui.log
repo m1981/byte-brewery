@@ -1,0 +1,171 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+______ test_req_vcs_049_repository_dialog_reports_failure_and_stays_open _______
+
+root = <tkinter.Frame object .!frame>
+world = <world.World object at 0x108fc27b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108f362a0>
+
+    def test_req_vcs_049_repository_dialog_reports_failure_and_stays_open(root, world, monkeypatch):
+        world.repo('alpha')
+        model = world.start('alpha')
+        model._save_settings = fail
+        errors = []
+        monkeypatch.setattr('tkinter.messagebox.showerror', lambda *args, **kwargs: errors.append(args))
+        window = MainWindow(root, model)
+        dialog = window.open_settings()
+        dict(dialog.checks)['alpha'].set(False)
+>       dialog.save()
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/ui/settings_dialog.py:137: in save
+    self._model.set_repos([name for name, var in self.checks if var.get()])
+packages/vcs_lite/src/vcs_lite/app/model.py:206: in set_repos
+    self._persist_settings(candidate)
+packages/vcs_lite/src/vcs_lite/app/model.py:178: in _persist_settings
+    saved = self._save_settings(candidate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_ = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-526/test_req_vcs_04...em', history_height=240, generation=0, delete_retired=False, archive_enabled=False, archived_repos=(), extra_json='{}')
+
+    def fail(_):
+>       raise SettingsError('controlled save refusal')
+E       vcs_lite.core.settings.SettingsError: controlled save refusal
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:9: SettingsError
+_______ test_req_vcs_049_failed_preference_save_restores_controls[view] ________
+
+root = <tkinter.Frame object .!frame2>
+world = <world.World object at 0x109019970>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x109019820>
+control = 'view'
+
+    @pytest.mark.parametrize('control', ['view', 'theme', 'height'])
+    def test_req_vcs_049_failed_preference_save_restores_controls(root, world, monkeypatch, control):
+        model = world.start()
+        model._save_settings = fail
+        errors = []
+        monkeypatch.setattr('tkinter.messagebox.showerror', lambda *args, **kwargs: errors.append(args))
+        window = MainWindow(root, model)
+        if control == 'view':
+            window.list_view.set('project')
+            window.view_switch.set('project')
+>           window.set_list_view('project')
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/ui/main_window.py:426: in set_list_view
+    self.model.list_view = value
+    ^^^^^^^^^^^^^^^^^^^^
+packages/vcs_lite/src/vcs_lite/app/model.py:225: in list_view
+    self._persist_settings(replace(self._settings, list_view=value))
+packages/vcs_lite/src/vcs_lite/app/model.py:178: in _persist_settings
+    saved = self._save_settings(candidate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_ = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-526/test_req_vcs_04...em', history_height=240, generation=0, delete_retired=False, archive_enabled=False, archived_repos=(), extra_json='{}')
+
+    def fail(_):
+>       raise SettingsError('controlled save refusal')
+E       vcs_lite.core.settings.SettingsError: controlled save refusal
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:9: SettingsError
+_______ test_req_vcs_049_failed_preference_save_restores_controls[theme] _______
+
+root = <tkinter.Frame object .!frame3>
+world = <world.World object at 0x108e832c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108eb4b00>
+control = 'theme'
+
+    @pytest.mark.parametrize('control', ['view', 'theme', 'height'])
+    def test_req_vcs_049_failed_preference_save_restores_controls(root, world, monkeypatch, control):
+        model = world.start()
+        model._save_settings = fail
+        errors = []
+        monkeypatch.setattr('tkinter.messagebox.showerror', lambda *args, **kwargs: errors.append(args))
+        window = MainWindow(root, model)
+        if control == 'view':
+            window.list_view.set('project')
+            window.view_switch.set('project')
+            window.set_list_view('project')
+            assert window.list_view.get() == window.view_switch.value == model.list_view == 'changes'
+        elif control == 'theme':
+            window.markdown_theme.set('dark')
+>           window._markdown_theme_chosen()
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/ui/main_window.py:390: in _markdown_theme_chosen
+    self.model.markdown_theme = self.markdown_theme.get()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/vcs_lite/src/vcs_lite/app/model.py:246: in markdown_theme
+    self._persist_settings(replace(self._settings, markdown_theme=value))
+packages/vcs_lite/src/vcs_lite/app/model.py:178: in _persist_settings
+    saved = self._save_settings(candidate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_ = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-526/test_req_vcs_04...rk', history_height=240, generation=0, delete_retired=False, archive_enabled=False, archived_repos=(), extra_json='{}')
+
+    def fail(_):
+>       raise SettingsError('controlled save refusal')
+E       vcs_lite.core.settings.SettingsError: controlled save refusal
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:9: SettingsError
+______ test_req_vcs_049_failed_preference_save_restores_controls[height] _______
+
+root = <tkinter.Frame object .!frame4>
+world = <world.World object at 0x108fefdd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108fefd70>
+control = 'height'
+
+    @pytest.mark.parametrize('control', ['view', 'theme', 'height'])
+    def test_req_vcs_049_failed_preference_save_restores_controls(root, world, monkeypatch, control):
+        model = world.start()
+        model._save_settings = fail
+        errors = []
+        monkeypatch.setattr('tkinter.messagebox.showerror', lambda *args, **kwargs: errors.append(args))
+        window = MainWindow(root, model)
+        if control == 'view':
+            window.list_view.set('project')
+            window.view_switch.set('project')
+            window.set_list_view('project')
+            assert window.list_view.get() == window.view_switch.value == model.list_view == 'changes'
+        elif control == 'theme':
+            window.markdown_theme.set('dark')
+            window._markdown_theme_chosen()
+            assert window.markdown_theme.get() == model.markdown_theme == 'system'
+        else:
+            placed = []
+            monkeypatch.setattr(window.split, 'sash_place', lambda *args: placed.append(args))
+            monkeypatch.setattr(window.split, 'winfo_ismapped', lambda: True)
+>           window.history_dragged(300, total=800)
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/ui/main_window.py:158: in history_dragged
+    self.model.history_height = height
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/vcs_lite/src/vcs_lite/app/model.py:237: in history_height
+    self._persist_settings(replace(self._settings, history_height=value))
+packages/vcs_lite/src/vcs_lite/app/model.py:178: in _persist_settings
+    saved = self._save_settings(candidate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_ = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-526/test_req_vcs_04...em', history_height=300, generation=0, delete_retired=False, archive_enabled=False, archived_repos=(), extra_json='{}')
+
+    def fail(_):
+>       raise SettingsError('controlled save refusal')
+E       vcs_lite.core.settings.SettingsError: controlled save refusal
+
+packages/vcs_lite/tests/ui/test_archive_errors.py:9: SettingsError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/ui/test_archive_errors.py::test_req_vcs_049_repository_dialog_reports_failure_and_stays_open
+FAILED packages/vcs_lite/tests/ui/test_archive_errors.py::test_req_vcs_049_failed_preference_save_restores_controls[view]
+FAILED packages/vcs_lite/tests/ui/test_archive_errors.py::test_req_vcs_049_failed_preference_save_restores_controls[theme]
+FAILED packages/vcs_lite/tests/ui/test_archive_errors.py::test_req_vcs_049_failed_preference_save_restores_controls[height]
+4 failed in 1.06s

@@ -1,0 +1,67 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+__ test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change0] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-533/test_at_vcs_071_preferences_pr0')
+change = {'markdown_theme': 'dark'}
+
+    @pytest.mark.parametrize("change", [{"markdown_theme": "dark"}, {"list_view": "project"}, {"history_height": 310}])
+    def test_at_vcs_071_preferences_preserve_archive_and_future_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = json.loads(store.path.read_text())
+        store.save(replace(store.load(), **change))
+        after = json.loads(store.path.read_text())
+        for key in ("archived_repos", "delete_retired", "archive_enabled", "migration", "receipts"):
+>           assert after.get(key) == before[key], key
+E           AssertionError: archived_repos
+E           assert [] == ['/private/va.../repos/ghost']
+E             
+E             Right contains one more item: '/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-533/test_at_vcs_071_preferences_pr0/repos/ghost'
+E             Use -v to get more diff
+
+tests/core/test_archive_compatibility.py:50: AssertionError
+__ test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change1] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-533/test_at_vcs_071_preferences_pr1')
+change = {'list_view': 'project'}
+
+    @pytest.mark.parametrize("change", [{"markdown_theme": "dark"}, {"list_view": "project"}, {"history_height": 310}])
+    def test_at_vcs_071_preferences_preserve_archive_and_future_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = json.loads(store.path.read_text())
+        store.save(replace(store.load(), **change))
+        after = json.loads(store.path.read_text())
+        for key in ("archived_repos", "delete_retired", "archive_enabled", "migration", "receipts"):
+>           assert after.get(key) == before[key], key
+E           AssertionError: archived_repos
+E           assert [] == ['/private/va.../repos/ghost']
+E             
+E             Right contains one more item: '/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-533/test_at_vcs_071_preferences_pr1/repos/ghost'
+E             Use -v to get more diff
+
+tests/core/test_archive_compatibility.py:50: AssertionError
+__ test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change2] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-533/test_at_vcs_071_preferences_pr2')
+change = {'history_height': 310}
+
+    @pytest.mark.parametrize("change", [{"markdown_theme": "dark"}, {"list_view": "project"}, {"history_height": 310}])
+    def test_at_vcs_071_preferences_preserve_archive_and_future_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = json.loads(store.path.read_text())
+        store.save(replace(store.load(), **change))
+        after = json.loads(store.path.read_text())
+        for key in ("archived_repos", "delete_retired", "archive_enabled", "migration", "receipts"):
+>           assert after.get(key) == before[key], key
+E           AssertionError: archived_repos
+E           assert [] == ['/private/va.../repos/ghost']
+E             
+E             Right contains one more item: '/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-533/test_at_vcs_071_preferences_pr2/repos/ghost'
+E             Use -v to get more diff
+
+tests/core/test_archive_compatibility.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_compatibility.py::test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change0]
+FAILED tests/core/test_archive_compatibility.py::test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change1]
+FAILED tests/core/test_archive_compatibility.py::test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change2]
+3 failed in 0.04s

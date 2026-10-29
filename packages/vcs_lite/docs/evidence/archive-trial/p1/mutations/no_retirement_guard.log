@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-532/test_at_vcs_073_removal_after_0')
+
+    def test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off(tmp_path):
+        store = fixture_store(tmp_path)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError, match="[Aa]rchiw"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+tests/core/test_archive_compatibility.py:176: Failed
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_compatibility.py::test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off
+1 failed in 0.04s

@@ -1,0 +1,130 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[repos] ____
+
+operation = 'repos'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...tra_json='{}') == Settings(root...tra_json='{}')
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing attributes:
+E         ['repos']
+E         
+E         Drill down into differing attribute repos:
+E           repos: () != ('ghost',)
+E           Right contains one more item: 'ghost'
+E           Use -v to get more diff
+
+tests/app/test_archive_model.py:28: AssertionError
+_ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[list_view] __
+
+operation = 'list_view'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...tra_json='{}') == Settings(root...tra_json='{}')
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing attributes:
+E         ['list_view']
+E         
+E         Drill down into differing attribute list_view:
+E           list_view: 'project' != 'changes'
+E           - changes
+E           + project
+
+tests/app/test_archive_model.py:28: AssertionError
+_ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[markdown_theme] _
+
+operation = 'markdown_theme'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...tra_json='{}') == Settings(root...tra_json='{}')
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing attributes:
+E         ['markdown_theme']
+E         
+E         Drill down into differing attribute markdown_theme:
+E           markdown_theme: 'dark' != 'system'
+E           - system
+E           + dark
+
+tests/app/test_archive_model.py:28: AssertionError
+_ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[history_height] _
+
+operation = 'history_height'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...tra_json='{}') == Settings(root...tra_json='{}')
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing attributes:
+E         ['history_height']
+E         
+E         Drill down into differing attribute history_height:
+E           history_height: 300 != 240
+
+tests/app/test_archive_model.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[repos]
+FAILED tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[list_view]
+FAILED tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[markdown_theme]
+FAILED tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[history_height]
+4 failed in 0.05s

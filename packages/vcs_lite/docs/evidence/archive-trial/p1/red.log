@@ -1,0 +1,966 @@
+FFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFF                                    [100%]
+=================================== FAILURES ===================================
+______ test_at_vcs_071_legacy_read_is_read_only_and_first_write_upgrades _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_071_legacy_read_is0')
+
+    def test_at_vcs_071_legacy_read_is_read_only_and_first_write_upgrades(tmp_path):
+        path = tmp_path / "settings.json"
+        path.write_text('{"repos": ["alpha"], "rootdir": "/projects"}')
+        before = path.read_bytes()
+        store = SettingsStore(path)
+        snapshot = store.load()
+        assert path.read_bytes() == before
+        saved = store.save(replace(snapshot, markdown_theme="dark"))
+        data = json.loads(path.read_text())
+>       assert data.get("schema_version") == 2
+E       AssertionError: assert None == 2
+E        +  where None = <built-in method get of dict object at 0x10b961c40>('schema_version')
+E        +    where <built-in method get of dict object at 0x10b961c40> = {'history_height': 240, 'list_view': 'changes', 'markdown_theme': 'dark', 'repos': ['alpha'], ...}.get
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:37: AssertionError
+__ test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change0] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_071_preferences_pr0')
+change = {'markdown_theme': 'dark'}
+
+    @pytest.mark.parametrize("change", [{"markdown_theme": "dark"}, {"list_view": "project"}, {"history_height": 310}])
+    def test_at_vcs_071_preferences_preserve_archive_and_future_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = json.loads(store.path.read_text())
+        store.save(replace(store.load(), **change))
+        after = json.loads(store.path.read_text())
+        for key in ("archived_repos", "delete_retired", "archive_enabled", "migration", "receipts"):
+>           assert after.get(key) == before[key], key
+E           AssertionError: archived_repos
+E           assert None == ['/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_071_preferences_pr0/repos/ghost']
+E            +  where None = <built-in method get of dict object at 0x10b948c40>('archived_repos')
+E            +    where <built-in method get of dict object at 0x10b948c40> = {'history_height': 240, 'list_view': 'changes', 'markdown_theme': 'dark', 'repos': ['alpha'], ...}.get
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:49: AssertionError
+__ test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change1] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_071_preferences_pr1')
+change = {'list_view': 'project'}
+
+    @pytest.mark.parametrize("change", [{"markdown_theme": "dark"}, {"list_view": "project"}, {"history_height": 310}])
+    def test_at_vcs_071_preferences_preserve_archive_and_future_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = json.loads(store.path.read_text())
+        store.save(replace(store.load(), **change))
+        after = json.loads(store.path.read_text())
+        for key in ("archived_repos", "delete_retired", "archive_enabled", "migration", "receipts"):
+>           assert after.get(key) == before[key], key
+E           AssertionError: archived_repos
+E           assert None == ['/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_071_preferences_pr1/repos/ghost']
+E            +  where None = <built-in method get of dict object at 0x10b86b5c0>('archived_repos')
+E            +    where <built-in method get of dict object at 0x10b86b5c0> = {'history_height': 240, 'list_view': 'project', 'markdown_theme': 'system', 'repos': ['alpha'], ...}.get
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:49: AssertionError
+__ test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change2] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_071_preferences_pr2')
+change = {'history_height': 310}
+
+    @pytest.mark.parametrize("change", [{"markdown_theme": "dark"}, {"list_view": "project"}, {"history_height": 310}])
+    def test_at_vcs_071_preferences_preserve_archive_and_future_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = json.loads(store.path.read_text())
+        store.save(replace(store.load(), **change))
+        after = json.loads(store.path.read_text())
+        for key in ("archived_repos", "delete_retired", "archive_enabled", "migration", "receipts"):
+>           assert after.get(key) == before[key], key
+E           AssertionError: archived_repos
+E           assert None == ['/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_071_preferences_pr2/repos/ghost']
+E            +  where None = <built-in method get of dict object at 0x10b869c40>('archived_repos')
+E            +    where <built-in method get of dict object at 0x10b869c40> = {'history_height': 310, 'list_view': 'changes', 'markdown_theme': 'system', 'repos': ['alpha'], ...}.get
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:49: AssertionError
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change0] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state0')
+change = {'schema_version': 3}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change1] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state1')
+change = {'schema_version': True}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change2] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state2')
+change = {'generation': True}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change3] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state3')
+change = {'generation': -1}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change4] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state4')
+change = {'delete_retired': 'true'}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change5] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state5')
+change = {'archive_enabled': 1}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change6] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state6')
+change = {'archived_repos': ['relative']}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change7] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state7')
+change = {'archived_repos': ['/ghost', '/ghost']}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change8] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state8')
+change = {'delete_retired': False}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change9] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state9')
+change = {'repos': ['../escape']}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+____ test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change10] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_invalid_state10')
+change = {'repos': ['alpha', 'alpha']}
+
+    @pytest.mark.parametrize("change", [
+        {"schema_version": 3}, {"schema_version": True}, {"generation": True}, {"generation": -1},
+        {"delete_retired": "true"}, {"archive_enabled": 1}, {"archived_repos": ["relative"]},
+        {"archived_repos": ["/ghost", "/ghost"]}, {"delete_retired": False},
+        {"repos": ["../escape"]}, {"repos": ["alpha", "alpha"]},
+    ])
+    def test_req_vcs_047_invalid_state_is_rejected_without_rewriting(tmp_path, change):
+        store = fixture_store(tmp_path, **change)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:62: Failed
+______________ test_req_vcs_047_active_and_archived_are_disjoint _______________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_047_active_and_ar0')
+
+    def test_req_vcs_047_active_and_archived_are_disjoint(tmp_path):
+        store = fixture_store(tmp_path, archived_repos=[str(tmp_path / "repos" / "alpha")])
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:69: Failed
+______ test_at_vcs_072_stale_snapshot_cannot_overwrite_newer_preferences _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_072_stale_snapshot0')
+
+    def test_at_vcs_072_stale_snapshot_cannot_overwrite_newer_preferences(tmp_path):
+        store = fixture_store(tmp_path)
+        a, b = store.load(), SettingsStore(store.path).load()
+        store.save(replace(a, markdown_theme="dark"))
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError, match="[Oo]dczyt|[Oo]twórz"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:78: Failed
+__ test_req_vcs_048_deleted_file_does_not_allow_stale_snapshot_to_recreate_it __
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_048_deleted_file_0')
+
+    def test_req_vcs_048_deleted_file_does_not_allow_stale_snapshot_to_recreate_it(tmp_path):
+        store = fixture_store(tmp_path)
+        old = store.load()
+        store.path.unlink()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:87: Failed
+___________ test_req_vcs_048_other_process_cannot_commit_stale_read ____________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_048_other_process0')
+
+    def test_req_vcs_048_other_process_cannot_commit_stale_read(tmp_path):
+        store = fixture_store(tmp_path)
+        proc = child(store, 'stale')
+        try:
+            assert proc.stdout.readline().strip() == 'ready'
+            store.save(replace(store.load(), markdown_theme='dark'))
+            out, err = proc.communicate('\n', timeout=10)
+            assert proc.returncode == 0, err
+>           assert out.strip() == 'rejected'
+E           AssertionError: assert 'saved' == 'rejected'
+E             
+E             - rejected
+E             + saved
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:147: AssertionError
+______ test_req_vcs_048_busy_lock_from_other_process_fails_without_write _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_048_busy_lock_fro0')
+
+    def test_req_vcs_048_busy_lock_from_other_process_fails_without_write(tmp_path):
+        store = fixture_store(tmp_path)
+        proc = child(store, 'lock')
+        try:
+            assert proc.stdout.readline().strip() == 'ready'
+            before = store.path.read_bytes()
+>           with pytest.raises(SettingsError, match="[Zz]ajęt"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:160: Failed
+______ test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_at_vcs_073_removal_after_0')
+
+    def test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off(tmp_path):
+        store = fixture_store(tmp_path)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError, match="[Aa]rchiw"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:170: Failed
+_______ test_req_vcs_049_archived_item_cannot_be_added_by_legacy_choice ________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_archived_item0')
+
+    def test_req_vcs_049_archived_item_cannot_be_added_by_legacy_choice(tmp_path):
+        store = fixture_store(tmp_path)
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:177: Failed
+____ test_req_vcs_049_preferences_cannot_change_protected_metadata[change0] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_preferences_c0')
+change = {'delete_retired': False}
+
+    @pytest.mark.parametrize('change', [
+        {'delete_retired': False}, {'archived_repos': ()}, {'archive_enabled': True},
+        {'rootdir': '/different'}, {'extra_json': '{}'},
+    ])
+    def test_req_vcs_049_preferences_cannot_change_protected_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = store.path.read_bytes()
+        with pytest.raises(SettingsError):
+>           store.save(replace(store.load(), **change))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_04...s_c0/repos', repos=('alpha',), external_diff_tool=(), list_view='changes', markdown_theme='system', history_height=240)
+changes = {'delete_retired': False, 'external_diff_tool': (), 'history_height': 240, 'list_view': 'changes', ...}
+f = Field(name='history_height',type='int',default=240,default_factory=<dataclasses._MISSING_TYPE object at 0x105a83530>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD)
+
+    def replace(obj, /, **changes):
+        """Return a new object replacing specified fields with new values.
+    
+        This is especially useful for frozen classes.  Example usage::
+    
+          @dataclass(frozen=True)
+          class C:
+              x: int
+              y: int
+    
+          c = C(1, 2)
+          c1 = replace(c, x=3)
+          assert c1.x == 3 and c1.y == 2
+        """
+    
+        # We're going to mutate 'changes', but that's okay because it's a
+        # new dict, even if called with 'replace(obj, **my_changes)'.
+    
+        if not _is_dataclass_instance(obj):
+            raise TypeError("replace() should be called on dataclass instances")
+    
+        # It's an error to have init=False fields in 'changes'.
+        # If a field is not in 'changes', read its value from the provided obj.
+    
+        for f in getattr(obj, _FIELDS).values():
+            # Only consider normal fields or InitVars.
+            if f._field_type is _FIELD_CLASSVAR:
+                continue
+    
+            if not f.init:
+                # Error if this field is specified in changes.
+                if f.name in changes:
+                    raise ValueError(f'field {f.name} is declared with '
+                                     'init=False, it cannot be specified with '
+                                     'replace()')
+                continue
+    
+            if f.name not in changes:
+                if f._field_type is _FIELD_INITVAR and f.default is MISSING:
+                    raise ValueError(f"InitVar {f.name!r} "
+                                     'must be specified with replace()')
+                changes[f.name] = getattr(obj, f.name)
+    
+        # Create the new object, which calls __init__() and
+        # __post_init__() (if defined), using all of the init fields we've
+        # added and/or left in 'changes'.  If there are values supplied in
+        # changes that aren't fields, this will correctly raise a
+        # TypeError.
+>       return obj.__class__(**changes)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Settings.__init__() got an unexpected keyword argument 'delete_retired'
+
+/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/dataclasses.py:1588: TypeError
+____ test_req_vcs_049_preferences_cannot_change_protected_metadata[change1] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_preferences_c1')
+change = {'archived_repos': ()}
+
+    @pytest.mark.parametrize('change', [
+        {'delete_retired': False}, {'archived_repos': ()}, {'archive_enabled': True},
+        {'rootdir': '/different'}, {'extra_json': '{}'},
+    ])
+    def test_req_vcs_049_preferences_cannot_change_protected_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = store.path.read_bytes()
+        with pytest.raises(SettingsError):
+>           store.save(replace(store.load(), **change))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_04...s_c1/repos', repos=('alpha',), external_diff_tool=(), list_view='changes', markdown_theme='system', history_height=240)
+changes = {'archived_repos': (), 'external_diff_tool': (), 'history_height': 240, 'list_view': 'changes', ...}
+f = Field(name='history_height',type='int',default=240,default_factory=<dataclasses._MISSING_TYPE object at 0x105a83530>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD)
+
+    def replace(obj, /, **changes):
+        """Return a new object replacing specified fields with new values.
+    
+        This is especially useful for frozen classes.  Example usage::
+    
+          @dataclass(frozen=True)
+          class C:
+              x: int
+              y: int
+    
+          c = C(1, 2)
+          c1 = replace(c, x=3)
+          assert c1.x == 3 and c1.y == 2
+        """
+    
+        # We're going to mutate 'changes', but that's okay because it's a
+        # new dict, even if called with 'replace(obj, **my_changes)'.
+    
+        if not _is_dataclass_instance(obj):
+            raise TypeError("replace() should be called on dataclass instances")
+    
+        # It's an error to have init=False fields in 'changes'.
+        # If a field is not in 'changes', read its value from the provided obj.
+    
+        for f in getattr(obj, _FIELDS).values():
+            # Only consider normal fields or InitVars.
+            if f._field_type is _FIELD_CLASSVAR:
+                continue
+    
+            if not f.init:
+                # Error if this field is specified in changes.
+                if f.name in changes:
+                    raise ValueError(f'field {f.name} is declared with '
+                                     'init=False, it cannot be specified with '
+                                     'replace()')
+                continue
+    
+            if f.name not in changes:
+                if f._field_type is _FIELD_INITVAR and f.default is MISSING:
+                    raise ValueError(f"InitVar {f.name!r} "
+                                     'must be specified with replace()')
+                changes[f.name] = getattr(obj, f.name)
+    
+        # Create the new object, which calls __init__() and
+        # __post_init__() (if defined), using all of the init fields we've
+        # added and/or left in 'changes'.  If there are values supplied in
+        # changes that aren't fields, this will correctly raise a
+        # TypeError.
+>       return obj.__class__(**changes)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Settings.__init__() got an unexpected keyword argument 'archived_repos'
+
+/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/dataclasses.py:1588: TypeError
+____ test_req_vcs_049_preferences_cannot_change_protected_metadata[change2] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_preferences_c2')
+change = {'archive_enabled': True}
+
+    @pytest.mark.parametrize('change', [
+        {'delete_retired': False}, {'archived_repos': ()}, {'archive_enabled': True},
+        {'rootdir': '/different'}, {'extra_json': '{}'},
+    ])
+    def test_req_vcs_049_preferences_cannot_change_protected_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = store.path.read_bytes()
+        with pytest.raises(SettingsError):
+>           store.save(replace(store.load(), **change))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_04...s_c2/repos', repos=('alpha',), external_diff_tool=(), list_view='changes', markdown_theme='system', history_height=240)
+changes = {'archive_enabled': True, 'external_diff_tool': (), 'history_height': 240, 'list_view': 'changes', ...}
+f = Field(name='history_height',type='int',default=240,default_factory=<dataclasses._MISSING_TYPE object at 0x105a83530>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD)
+
+    def replace(obj, /, **changes):
+        """Return a new object replacing specified fields with new values.
+    
+        This is especially useful for frozen classes.  Example usage::
+    
+          @dataclass(frozen=True)
+          class C:
+              x: int
+              y: int
+    
+          c = C(1, 2)
+          c1 = replace(c, x=3)
+          assert c1.x == 3 and c1.y == 2
+        """
+    
+        # We're going to mutate 'changes', but that's okay because it's a
+        # new dict, even if called with 'replace(obj, **my_changes)'.
+    
+        if not _is_dataclass_instance(obj):
+            raise TypeError("replace() should be called on dataclass instances")
+    
+        # It's an error to have init=False fields in 'changes'.
+        # If a field is not in 'changes', read its value from the provided obj.
+    
+        for f in getattr(obj, _FIELDS).values():
+            # Only consider normal fields or InitVars.
+            if f._field_type is _FIELD_CLASSVAR:
+                continue
+    
+            if not f.init:
+                # Error if this field is specified in changes.
+                if f.name in changes:
+                    raise ValueError(f'field {f.name} is declared with '
+                                     'init=False, it cannot be specified with '
+                                     'replace()')
+                continue
+    
+            if f.name not in changes:
+                if f._field_type is _FIELD_INITVAR and f.default is MISSING:
+                    raise ValueError(f"InitVar {f.name!r} "
+                                     'must be specified with replace()')
+                changes[f.name] = getattr(obj, f.name)
+    
+        # Create the new object, which calls __init__() and
+        # __post_init__() (if defined), using all of the init fields we've
+        # added and/or left in 'changes'.  If there are values supplied in
+        # changes that aren't fields, this will correctly raise a
+        # TypeError.
+>       return obj.__class__(**changes)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Settings.__init__() got an unexpected keyword argument 'archive_enabled'
+
+/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/dataclasses.py:1588: TypeError
+____ test_req_vcs_049_preferences_cannot_change_protected_metadata[change3] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_preferences_c3')
+change = {'rootdir': '/different'}
+
+    @pytest.mark.parametrize('change', [
+        {'delete_retired': False}, {'archived_repos': ()}, {'archive_enabled': True},
+        {'rootdir': '/different'}, {'extra_json': '{}'},
+    ])
+    def test_req_vcs_049_preferences_cannot_change_protected_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = store.path.read_bytes()
+>       with pytest.raises(SettingsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:188: Failed
+____ test_req_vcs_049_preferences_cannot_change_protected_metadata[change4] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_preferences_c4')
+change = {'extra_json': '{}'}
+
+    @pytest.mark.parametrize('change', [
+        {'delete_retired': False}, {'archived_repos': ()}, {'archive_enabled': True},
+        {'rootdir': '/different'}, {'extra_json': '{}'},
+    ])
+    def test_req_vcs_049_preferences_cannot_change_protected_metadata(tmp_path, change):
+        store = fixture_store(tmp_path)
+        before = store.path.read_bytes()
+        with pytest.raises(SettingsError):
+>           store.save(replace(store.load(), **change))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_04...s_c4/repos', repos=('alpha',), external_diff_tool=(), list_view='changes', markdown_theme='system', history_height=240)
+changes = {'external_diff_tool': (), 'extra_json': '{}', 'history_height': 240, 'list_view': 'changes', ...}
+f = Field(name='history_height',type='int',default=240,default_factory=<dataclasses._MISSING_TYPE object at 0x105a83530>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD)
+
+    def replace(obj, /, **changes):
+        """Return a new object replacing specified fields with new values.
+    
+        This is especially useful for frozen classes.  Example usage::
+    
+          @dataclass(frozen=True)
+          class C:
+              x: int
+              y: int
+    
+          c = C(1, 2)
+          c1 = replace(c, x=3)
+          assert c1.x == 3 and c1.y == 2
+        """
+    
+        # We're going to mutate 'changes', but that's okay because it's a
+        # new dict, even if called with 'replace(obj, **my_changes)'.
+    
+        if not _is_dataclass_instance(obj):
+            raise TypeError("replace() should be called on dataclass instances")
+    
+        # It's an error to have init=False fields in 'changes'.
+        # If a field is not in 'changes', read its value from the provided obj.
+    
+        for f in getattr(obj, _FIELDS).values():
+            # Only consider normal fields or InitVars.
+            if f._field_type is _FIELD_CLASSVAR:
+                continue
+    
+            if not f.init:
+                # Error if this field is specified in changes.
+                if f.name in changes:
+                    raise ValueError(f'field {f.name} is declared with '
+                                     'init=False, it cannot be specified with '
+                                     'replace()')
+                continue
+    
+            if f.name not in changes:
+                if f._field_type is _FIELD_INITVAR and f.default is MISSING:
+                    raise ValueError(f"InitVar {f.name!r} "
+                                     'must be specified with replace()')
+                changes[f.name] = getattr(obj, f.name)
+    
+        # Create the new object, which calls __init__() and
+        # __post_init__() (if defined), using all of the init fields we've
+        # added and/or left in 'changes'.  If there are values supplied in
+        # changes that aren't fields, this will correctly raise a
+        # TypeError.
+>       return obj.__class__(**changes)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Settings.__init__() got an unexpected keyword argument 'extra_json'
+
+/Users/michal/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/dataclasses.py:1588: TypeError
+___ test_req_vcs_049_activation_serializes_with_requests_from_before_cutoff ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_activation_se0')
+
+    def test_req_vcs_049_activation_serializes_with_requests_from_before_cutoff(tmp_path):
+        store = SettingsStore(tmp_path / 'settings.json')
+        store.save(Settings(repos=('ghost',)))
+        before = store.load()
+        store.save(replace(before, repos=()))  # legacy forget remains valid before cutoff
+        restored = store.save(replace(store.load(), repos=('ghost',)))
+>       active = store.activate_archive_policy(restored)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'SettingsStore' object has no attribute 'activate_archive_policy'
+
+packages/vcs_lite/tests/core/test_archive_compatibility.py:199: AttributeError
+___ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[repos] ____
+
+operation = 'repos'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...ry_height=240) == Settings(root...ry_height=240)
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing attributes:
+E         ['repos']
+E         
+E         Drill down into differing attribute repos:
+E           repos: () != ('ghost',)
+E           Right contains one more item: 'ghost'
+E           Use -v to get more diff
+
+packages/vcs_lite/tests/app/test_archive_model.py:28: AssertionError
+_ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[list_view] __
+
+operation = 'list_view'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...ry_height=240) == Settings(root...ry_height=240)
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing attributes:
+E         ['list_view']
+E         
+E         Drill down into differing attribute list_view:
+E           list_view: 'project' != 'changes'
+E           - changes
+E           + project
+
+packages/vcs_lite/tests/app/test_archive_model.py:28: AssertionError
+_ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[markdown_theme] _
+
+operation = 'markdown_theme'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...ry_height=240) == Settings(root...ry_height=240)
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing attributes:
+E         ['markdown_theme']
+E         
+E         Drill down into differing attribute markdown_theme:
+E           markdown_theme: 'dark' != 'system'
+E           - system
+E           + dark
+
+packages/vcs_lite/tests/app/test_archive_model.py:28: AssertionError
+_ test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[history_height] _
+
+operation = 'history_height'
+
+    @pytest.mark.parametrize('operation', ['repos', 'list_view', 'markdown_theme', 'history_height'])
+    def test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged(operation):
+        def fail(_):
+            raise SettingsError('controlled failure')
+        initial = Settings(repos=('ghost',))
+        model = make_model(initial, fail)
+        model.selected = 'ghost'
+        notifications = []
+        model.subscribe(lambda: notifications.append(True))
+        with pytest.raises(SettingsError):
+            if operation == 'repos':
+                model.set_repos([])
+            else:
+                setattr(model, operation, {'list_view': 'project', 'markdown_theme': 'dark', 'history_height': 300}[operation])
+>       assert model._settings == initial
+E       AssertionError: assert Settings(root...ry_height=300) == Settings(root...ry_height=240)
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing attributes:
+E         ['history_height']
+E         
+E         Drill down into differing attribute history_height:
+E           history_height: 300 != 240
+
+packages/vcs_lite/tests/app/test_archive_model.py:28: AssertionError
+__ test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view[False] ___
+
+readd = False
+
+    @pytest.mark.parametrize('readd', [False, True])
+    def test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view(readd):
+        model = make_model(Settings(repos=('ghost',)))
+        view = model.view('ghost')
+        continued = []
+        # Directly controlled job completion; no timing sleeps or actual Git writes.
+        model._run(view, STAGE, lambda: GitResult((), 0, b'', b''), on_success=lambda: continued.append(True))
+        model.set_repos([])
+        if readd:
+            model.set_repos(['ghost'])
+        worker = model._worker
+>       worker.step()
+
+packages/vcs_lite/tests/app/test_archive_model.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/tests/fakes.py:39: in step
+    on_done(outcome)
+packages/vcs_lite/src/vcs_lite/app/model.py:652: in done
+    self.refresh(view.name)  # rejected while a chained operation holds the repository
+    ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <vcs_lite.app.model.AppModel object at 0x10bd71970>, name = 'ghost'
+
+    def refresh(self, name: str) -> None:
+>       view = self._repos[name]
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'ghost'
+
+packages/vcs_lite/src/vcs_lite/app/model.py:489: KeyError
+___ test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view[True] ___
+
+readd = True
+
+    @pytest.mark.parametrize('readd', [False, True])
+    def test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view(readd):
+        model = make_model(Settings(repos=('ghost',)))
+        view = model.view('ghost')
+        continued = []
+        # Directly controlled job completion; no timing sleeps or actual Git writes.
+        model._run(view, STAGE, lambda: GitResult((), 0, b'', b''), on_success=lambda: continued.append(True))
+        model.set_repos([])
+        if readd:
+            model.set_repos(['ghost'])
+        worker = model._worker
+        worker.step()
+>       assert continued == []
+E       assert [True] == []
+E         
+E         Left contains one more item: True
+E         Use -v to get more diff
+
+packages/vcs_lite/tests/app/test_archive_model.py:45: AssertionError
+____ test_req_vcs_049_model_guards_legacy_entry_without_persistent_adapter _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_049_model_guards_0')
+
+    def test_req_vcs_049_model_guards_legacy_entry_without_persistent_adapter(tmp_path):
+        data = Settings(rootdir=str(tmp_path), repos=('alpha',)).to_dict()
+        data.update(schema_version=2, delete_retired=True, archive_enabled=False, archived_repos=[str(tmp_path/'ghost')])
+        model = make_model(Settings.from_dict(data))
+        assert model.repo_names == ['alpha']
+        for names in ([], ['alpha', 'ghost']):
+>           with pytest.raises(SettingsError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'vcs_lite.core.settings.SettingsError'>
+
+packages/vcs_lite/tests/app/test_archive_model.py:58: Failed
+____ test_req_vcs_048_model_uses_updated_token_after_every_successful_write ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-523/test_req_vcs_048_model_uses_up0')
+
+    def test_req_vcs_048_model_uses_updated_token_after_every_successful_write(tmp_path):
+        store = SettingsStore(tmp_path/'settings.json')
+        model = make_model(store.load(), store.save)
+        model.markdown_theme = 'dark'
+        model.list_view = 'project'
+        model.history_height = 300
+        assert store.load().history_height == 300
+>       assert model._settings.revision == store.load().revision
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Settings' object has no attribute 'revision'
+
+packages/vcs_lite/tests/app/test_archive_model.py:70: AttributeError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_at_vcs_071_legacy_read_is_read_only_and_first_write_upgrades
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change0]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change1]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_at_vcs_071_preferences_preserve_archive_and_future_metadata[change2]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change0]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change1]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change2]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change3]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change4]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change5]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change6]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change7]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change8]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change9]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_invalid_state_is_rejected_without_rewriting[change10]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_047_active_and_archived_are_disjoint
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_at_vcs_072_stale_snapshot_cannot_overwrite_newer_preferences
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_048_deleted_file_does_not_allow_stale_snapshot_to_recreate_it
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_048_other_process_cannot_commit_stale_read
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_048_busy_lock_from_other_process_fails_without_write
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_at_vcs_073_removal_after_policy_is_refused_even_with_flag_off
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_049_archived_item_cannot_be_added_by_legacy_choice
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_049_preferences_cannot_change_protected_metadata[change0]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_049_preferences_cannot_change_protected_metadata[change1]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_049_preferences_cannot_change_protected_metadata[change2]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_049_preferences_cannot_change_protected_metadata[change3]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_049_preferences_cannot_change_protected_metadata[change4]
+FAILED packages/vcs_lite/tests/core/test_archive_compatibility.py::test_req_vcs_049_activation_serializes_with_requests_from_before_cutoff
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[repos]
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[list_view]
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[markdown_theme]
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_at_vcs_074_failed_save_leaves_model_and_selection_unchanged[history_height]
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view[False]
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_req_vcs_049_delayed_git_callback_cannot_continue_removed_view[True]
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_req_vcs_049_model_guards_legacy_entry_without_persistent_adapter
+FAILED packages/vcs_lite/tests/app/test_archive_model.py::test_req_vcs_048_model_uses_updated_token_after_every_successful_write
+36 failed, 1 passed in 0.28s
