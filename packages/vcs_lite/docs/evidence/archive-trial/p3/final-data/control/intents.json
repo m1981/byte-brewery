@@ -3,13 +3,13 @@
     "delayed_reason": "Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.",
     "reason": "Zapominanie wpisów jest wycofane. Użyj archiwizacji w zgodnym wydaniu; zachowano dane.",
     "resolution": "refused",
-    "revision": "49b4ac135c95bceddfb8d944f1d1b3d60f39423ffd55a3fe9b231cc210a0e805"
+    "revision": "b4d70bb7ddac74abbd6fb65a198bcf5802a3a7bbd5d7d987a4b4b6e06f9a5578"
   },
   "lost_ack": {
     "action": "archive",
     "current_generation": 13,
     "id": "lost-beta",
-    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta",
     "receipt_generation": 5,
     "resolution": "replayed"
   },
@@ -17,18 +17,18 @@
     "action": "archive",
     "current_generation": 13,
     "id": "archive-alpha",
-    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha",
     "receipt_generation": 6,
     "resolution": "replayed_active"
   },
   "stale_new": {
     "action": "archive",
     "id": "new-ghost",
-    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+    "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost",
     "reason": "Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.",
     "receipt_generation": 14,
     "refresh_decision": "Fixture operator explicitly re-read and confirmed archive ghost",
     "resolution": "refused_then_refreshed",
-    "revision": "49b4ac135c95bceddfb8d944f1d1b3d60f39423ffd55a3fe9b231cc210a0e805"
+    "revision": "b4d70bb7ddac74abbd6fb65a198bcf5802a3a7bbd5d7d987a4b4b6e06f9a5578"
   }
 }

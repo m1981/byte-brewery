@@ -1,18 +1,17 @@
 {
-  "phase": "P3 complete candidate awaiting independent review; not final delivery or user acceptance",
+  "phase": "P3 corrected candidate after one review round; independent re-review pending",
   "specification_commit": "e8f03d23b734dfc6bbca67bca48f132207427a84",
   "base_p2_commit": "ea81d9c76509cd4131016c8b93ef1f9efa494b74",
   "base_b1_commit": "5dafd1eec8d2aeb3f774917dba4a62391bd37a3c",
   "candidate_identification": "The local commit containing this manifest identifies the candidate; no P3 release tag before independent review.",
   "full_regression": {
-    "passed": 800,
-    "seconds": 88.03,
+    "passed": 807,
+    "seconds": 88.79,
+    "exit_code": 0,
     "log": "full-index.log",
-    "source": "exact index export recovered after environment restart",
-    "index_export": "/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/p3-final-index-u2fyg0uj",
-    "recovered_completion_summary": "800 passed in 88.03s (0:01:28)",
-    "recovery_code_identity_check": "recovery-check.json",
-    "repeated_after_restart": false
+    "source": "exact index export after R1/R2 correction",
+    "index_export": "/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/p3-corrected-index-eye6q448",
+    "identity_check": "correction-check.json"
   },
   "first_full_regression": {
     "passed": 798,
@@ -23,15 +22,13 @@
   "documentation_check": {
     "passed": 22,
     "exit_code": 0,
-    "seconds": 0.57,
-    "log": "recovery-traceability.log",
-    "index_export": "/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/p3-recovery-index-hw39xjr_",
-    "trace_matrix_unchanged": true
+    "log": "green-review.log",
+    "scope": "22 documentation checks included in 44 passed, repeated by the full 807-test index run"
   },
   "source_test_script_config_sha256": {
     "docs/evidence/archive-trial/p3/check_b1.py": "86647d81dc97cdf6af1ee90be440466f45976b426ac765827176dfd065d04d28",
     "docs/evidence/archive-trial/p3/check_ui.py": "df839467a5b5d67da33556a945df0704823677660f115276054e33a2f429ea29",
-    "docs/evidence/archive-trial/p3/procedure.py": "21c1a439d3edd48169d395233421a95473b2899ba90b8cf5dcbc1cc23eaf2de9",
+    "docs/evidence/archive-trial/p3/procedure.py": "d0d061c631dda4fa9bcbabc15beb2145d97db5c665b0b1fec0c423318b2400fe",
     "docs/evidence/archive-trial/p3/run_mutants.py": "4ddf2542fd974c2aa945b760bad8e8bf447114a125d7b856525be9192bb01068",
     "docs/evidence/archive-trial/p3/run_trial.py": "6a4e1f781408c46be62b51d0b00c00ffb5d66479d12d78a14c2a0d0af50a1be4",
     "pyproject.toml": "d651e154aa4ebeed4fbf4b5dc18f7369eda163a29ae33a3b60d2c337731afa47",
@@ -87,7 +84,7 @@
     "tests/conftest.py": "dd33ed529399fa4ee5e77b0a5f9d6d09e424e4041c6718d87b00555d9912b566",
     "tests/core/test_archive_commands.py": "b9a3dd5d5fee15a49d6943555d2017dadb08433c8ea6572012d0c5db718f7cb2",
     "tests/core/test_archive_compatibility.py": "02db301b7c437132ee9f6085c17b853c2c35b44bf50453b64145cfa2ec9f8967",
-    "tests/core/test_archive_p3.py": "835616ffd35cd17d650d38733aff66ad7bbc4df7a26fc0fb92f6ec163df568e2",
+    "tests/core/test_archive_p3.py": "41765900822689b5674ce2e6624c6c9c31f4759dfaaaf6826f22a17131b6fe3d",
     "tests/core/test_browser.py": "f9ad8db4871e0b514982e8546596f25bed1943d6cd677c04aaeaad3e3d7a36b0",
     "tests/core/test_change_details.py": "3cca26e431db5d5ce11bea6ad3241cfdb758155417c178b7a6f63f7b2fcc8924",
     "tests/core/test_difftool.py": "71d9120265020072adcad18e84bb7ce52e4ee16d3477ef49df0c99cf6a909f61",
@@ -150,86 +147,92 @@
   "evidence_and_document_sha256": {
     "docs/ACCEPTANCE.feature": "8cc03ee67e2043417ed488cd41f57d45d6674f7dac24a3f9fc359c4d575e4938",
     "docs/DESIGN.md": "925be3146e3fc3a9d602a7e92a2e233dc129259637fe8a9a3620204d2939538c",
-    "docs/PROBA-ARCHIWIZACJI.md": "262fad725769fe1e99e4380a5f3b74f18d983526f9838e8d5797d30f84eaf210",
+    "docs/PROBA-ARCHIWIZACJI.md": "3b596a7769b881de8b75b7fb9bee912caf74278402c7ae69c93d0a6f536d154b",
     "docs/PROMPT-STARTOWY.md": "6a1dd9e82f657bdd6e2746332604ef21025263eb4f778c10f3f8dd2187e3fede",
     "docs/SPEC.md": "55c73d7093fbc6c5f454b8542acd6486a8e3f0e32bbc14fc9ad799484b2e2947",
-    "docs/TRACE.md": "f88e300d8edab232cd5f2e3596303149c53de397c4486573170ce51163479ac9",
+    "docs/TRACE.md": "fe0c4f8021b8d6a8cb8af0d64cdf592e6c981081d933a835ed9637e216cb2839",
     "docs/WSPOLPRACA.md": "d367a98e783b2f593792d95b284f900650f1b8bfd5467851c1bbd1b69b6c215a",
-    "docs/evidence/archive-trial/p3/b1-b0.json": "fecc05ec66f476c3f1471d4d137aab639e6329c68c32d2a13ac3b239f2c2315d",
+    "docs/evidence/archive-trial/p3/b1-b0.json": "cb6076b80af21e6868a1fa4b5a663b2425852304d23ef91393cd98e61930ab64",
     "docs/evidence/archive-trial/p3/check_b1.py": "86647d81dc97cdf6af1ee90be440466f45976b426ac765827176dfd065d04d28",
     "docs/evidence/archive-trial/p3/check_ui.py": "df839467a5b5d67da33556a945df0704823677660f115276054e33a2f429ea29",
-    "docs/evidence/archive-trial/p3/final-data/control/intents.json": "e85a1245725872a86996126979f901d50fc78ea2c5431b653b1d022ea9c9b561",
-    "docs/evidence/archive-trial/p3/final-data/control/notes/e62d36ee7dcb2f958e9eb801d84fda9b5afe7746ffcea3f13b09d4c1883ca169.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176",
-    "docs/evidence/archive-trial/p3/final-data/control/settings.json": "90ebb7d474e4c0faf60dc249984ee35669915f806e8d04bac3e4895d51395a9f",
-    "docs/evidence/archive-trial/p3/final-data/pilot/intents.json": "78383f5cea758196b74f38ca2765196d5926f3d5ff97d63a4aa0c16fd74cdf9c",
-    "docs/evidence/archive-trial/p3/final-data/pilot/notes/e62d36ee7dcb2f958e9eb801d84fda9b5afe7746ffcea3f13b09d4c1883ca169.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176",
-    "docs/evidence/archive-trial/p3/final-data/pilot/settings.json": "6bfc36745951b9a7de98b695d93f1592264b583fc4a155adc2150ce6a5e5b1a7",
+    "docs/evidence/archive-trial/p3/correction-check.json": "67da4251e083f45cfc1bed594e7a94c1e6231c4d8304b3a0eacc1c44783464b4",
+    "docs/evidence/archive-trial/p3/final-data/control/intents.json": "001f514a0f8dfc83cccba88f7fb4b9eeaf7d78aeac04009bea8cd5c33ff10f9c",
+    "docs/evidence/archive-trial/p3/final-data/control/notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176",
+    "docs/evidence/archive-trial/p3/final-data/control/settings.json": "7391e6adc34da0c0c1d0eedb44debd9e8fda429b7ab389626e2351c170b1fcaa",
+    "docs/evidence/archive-trial/p3/final-data/pilot/intents.json": "80cb1d66259b1fcd5f6cd665d73afbe8f91f8a8d7137427c09e1f9da445ab6b1",
+    "docs/evidence/archive-trial/p3/final-data/pilot/notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176",
+    "docs/evidence/archive-trial/p3/final-data/pilot/settings.json": "b6f61d6d3bd206c0924eff231240fa464e879d8fb34a8a12a2244d57c9a4f1aa",
     "docs/evidence/archive-trial/p3/first-full-index.log": "4daabd8765d35d179fd4568ac469543d6f254cdee07c577c20cbec7997b3d4f0",
-    "docs/evidence/archive-trial/p3/full-index.log": "6a1d2a7bbd415db7eabb96771418528a192c2439faf39871513fb5ac439dfa0e",
+    "docs/evidence/archive-trial/p3/first-review.md": "7f9804036c8bc0570a2915beb4eeb87be38b0ec7c42b2c6a9076f4199f75d7ce",
+    "docs/evidence/archive-trial/p3/full-index-before-review.log": "6a1d2a7bbd415db7eabb96771418528a192c2439faf39871513fb5ac439dfa0e",
+    "docs/evidence/archive-trial/p3/full-index.log": "de4cc5ddaba2b1fc305e0f74ede90153658244b919c644c1cbce4e25f72cc1e4",
     "docs/evidence/archive-trial/p3/green-core.log": "4cfc4dac6c52c28e6b69ccd3c7a3f8bd055b2e37eee647217fca0eb0a37c7de5",
+    "docs/evidence/archive-trial/p3/green-review.log": "d1b77943203651d25ccd4a4367abb3c438d3c86238011442076b46dadcc267f1",
     "docs/evidence/archive-trial/p3/green-ui.log": "e0f99c009e3f0cb266186091c50ea73692ee91d8e6be128e02c71a43032856ce",
     "docs/evidence/archive-trial/p3/initial-implementation-error.log": "cb00ddb725cbb0652189b632dd3ba7beeec8079eae4c7c0ad5a878129f13cb5e",
-    "docs/evidence/archive-trial/p3/mutant-ignore-catalog.log": "c84050873d40eed1fe6ab5b200cbd10f776503fbd08be350598e825ef8959b89",
-    "docs/evidence/archive-trial/p3/mutant-trust-stale-pass.log": "e1528a83369eeedc8cc5e3521df7fc534a3605af7cd6d71f6b3af169557ea41f",
-    "docs/evidence/archive-trial/p3/mutants.json": "3e3d80717a2eb9615e7a58acae8f15a087bc2968cdfe65069091e6f12964ccf1",
-    "docs/evidence/archive-trial/p3/partial.json": "0cc3c6332d3a97379a4ebd040b1ae5069da45390dc989a7c660abcea75a033ab",
-    "docs/evidence/archive-trial/p3/procedure.py": "21c1a439d3edd48169d395233421a95473b2899ba90b8cf5dcbc1cc23eaf2de9",
-    "docs/evidence/archive-trial/p3/ready-before-change.json": "a33e387d18439b114670467c18f78ba121fbf7a376f02195a2912d2b540054bd",
-    "docs/evidence/archive-trial/p3/ready-final.json": "e3051c50f7ce376f9ad13ca7bcb8467fc066064beb5bdddd9e3754e1b46c0661",
+    "docs/evidence/archive-trial/p3/mutant-ignore-catalog.log": "1fd690f1d7d10eb5ed52915eb9539db5df09ae24a21ada9aa34f2e6a0b99fcae",
+    "docs/evidence/archive-trial/p3/mutant-trust-stale-pass.log": "228aee10c2abeb4248b3c89944bd23e563f63047d32eb94f5bbf2bbe31164d6e",
+    "docs/evidence/archive-trial/p3/mutants.json": "9b7f4baf5ca291e7b4dc5b2a4ede73da7db1c00d3e7e6686c76ec6f731a901c7",
+    "docs/evidence/archive-trial/p3/partial.json": "0d6e11dee2460b42f93e9405bd72e38942f13c9c0cd34f71f9f46b454b2199c9",
+    "docs/evidence/archive-trial/p3/procedure.py": "d0d061c631dda4fa9bcbabc15beb2145d97db5c665b0b1fec0c423318b2400fe",
+    "docs/evidence/archive-trial/p3/ready-before-change.json": "00c1dcfbe3716a5860b5642906a4fd13a0f69c331a67d499fb0ed8ea1d615834",
+    "docs/evidence/archive-trial/p3/ready-final.json": "9b478577e9aa42f053931b375172534c8d3a89e25895a1e4c698769ff2f8357c",
     "docs/evidence/archive-trial/p3/recovery-check.json": "8f4520167e389253b45eaaf51e0aa6b4fbd8c1bfac30e8d10d74584c02b63303",
     "docs/evidence/archive-trial/p3/recovery-traceability.log": "c1ee0b3488e716a80e62331e9595aef77c5029ea63ab3224f03cc0cd24977a90",
     "docs/evidence/archive-trial/p3/red-readiness.log": "8ec1f54cc6e3b1adb43af4f5179c243f139707a8025e079c17a3234139dcc680",
-    "docs/evidence/archive-trial/p3/run-trial.log": "51c7710af07f43a1a2cabc74053dc94865cc194590d9e63eaf50df35aa32385e",
+    "docs/evidence/archive-trial/p3/red-review.log": "eb44495b1f197965f78032621c684efcf2246a5f3453b7efdabfc7f6ba132df9",
+    "docs/evidence/archive-trial/p3/reviewer-cases-after-fix.log": "82a5d30a890be917c24adc4a91ca9bcfaf7a4017ba136230a81859188ed3a6dc",
+    "docs/evidence/archive-trial/p3/run-trial.log": "9ea501e045462e7abda831926ba0a978ecec92d20ec2f4f1c0c4fe58ec8ece5d",
     "docs/evidence/archive-trial/p3/run_mutants.py": "4ddf2542fd974c2aa945b760bad8e8bf447114a125d7b856525be9192bb01068",
     "docs/evidence/archive-trial/p3/run_trial.py": "6a4e1f781408c46be62b51d0b00c00ffb5d66479d12d78a14c2a0d0af50a1be4",
-    "docs/evidence/archive-trial/p3/stale-evidence.json": "77fdffd0a6ce3f2eee6f8278c9e469abc2e6ce096cf56ecfbe5416f5eee9cc82",
-    "docs/evidence/archive-trial/p3/start.json": "874e99bc5f853bd9c6992095313069cadd613acce6704a2af479a1ab46b10e44",
-    "docs/evidence/archive-trial/p3/ui.json": "df4ce0c4e9e27ebd648080f7534a22e5bc73df9c9247126fe266d2ce8fd525ab"
+    "docs/evidence/archive-trial/p3/stale-evidence.json": "0ddbaa291c34e41cefd5276d927e8bd046c0b1cad19960ecfbd3ab5e075465d7",
+    "docs/evidence/archive-trial/p3/start.json": "64667c06afd3bb3ca36bc0bc924630ab638bdd5bc6c183104e8b74f981f9ec11",
+    "docs/evidence/archive-trial/p3/ui.json": "a78a2224dac708b4922e5d847e67336b210654b8151ab2b90d7150125e51fdcb"
   },
   "cohorts": {
     "control": {
-      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/control/settings.json",
+      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/control/settings.json",
       "schema": 2,
       "generation": 15,
-      "revision": "2c779321e4f9a04053c3f0804975f2b128b79451e05b49f0f3af99cc42dbdb0f",
-      "sha256": "90ebb7d474e4c0faf60dc249984ee35669915f806e8d04bac3e4895d51395a9f",
+      "revision": "eb3b4174f5e2bfcf6285257b78d1ea2a63f04044584202052389039e154827fe",
+      "sha256": "7391e6adc34da0c0c1d0eedb44debd9e8fda429b7ab389626e2351c170b1fcaa",
       "enabled": true,
       "retired": true,
-      "intents_sha256": "e85a1245725872a86996126979f901d50fc78ea2c5431b653b1d022ea9c9b561",
+      "intents_sha256": "001f514a0f8dfc83cccba88f7fb4b9eeaf7d78aeac04009bea8cd5c33ff10f9c",
       "notes": {
-        "notes/e62d36ee7dcb2f958e9eb801d84fda9b5afe7746ffcea3f13b09d4c1883ca169.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+        "notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
       }
     },
     "pilot": {
-      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/pilot/settings.json",
+      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/pilot/settings.json",
       "schema": 2,
       "generation": 12,
-      "revision": "0fc1a41cc8e10eb5b7f0d41683b3cf04c1e2e0b97fd99ca1c42f1ac1d2573fef",
-      "sha256": "6bfc36745951b9a7de98b695d93f1592264b583fc4a155adc2150ce6a5e5b1a7",
+      "revision": "7f5b4136ac36114b8dca3fa7035f251ba80c23f58e65235b7657badf84e9176d",
+      "sha256": "b6f61d6d3bd206c0924eff231240fa464e879d8fb34a8a12a2244d57c9a4f1aa",
       "enabled": true,
       "retired": true,
-      "intents_sha256": "78383f5cea758196b74f38ca2765196d5926f3d5ff97d63a4aa0c16fd74cdf9c",
+      "intents_sha256": "80cb1d66259b1fcd5f6cd665d73afbe8f91f8a8d7137427c09e1f9da445ab6b1",
       "notes": {
-        "notes/e62d36ee7dcb2f958e9eb801d84fda9b5afe7746ffcea3f13b09d4c1883ca169.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+        "notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
       }
     }
   },
   "sensitivity": {
-    "source_sha256": "21c1a439d3edd48169d395233421a95473b2899ba90b8cf5dcbc1cc23eaf2de9",
+    "source_sha256": "d0d061c631dda4fa9bcbabc15beb2145d97db5c665b0b1fec0c423318b2400fe",
     "outcomes": [
       {
         "name": "ignore-catalog",
         "test": "test_at_vcs_081_readiness_rejects_incomplete_material[missing_catalog]",
         "exit": 1,
         "killed_by_behavior": true,
-        "mutant_sha256": "2fb8a5217699daf0a86f6752905ed87be0f2a2da2d8b36ea2645b6b7758b0c44"
+        "mutant_sha256": "4bf861a610288601c1f7d2db3082516c17c4172d28b58856dd46f3ddae25662e"
       },
       {
         "name": "trust-stale-pass",
         "test": "test_req_vcs_056_stale_pass_rejected_after_preference_change",
         "exit": 1,
         "killed_by_behavior": true,
-        "mutant_sha256": "804225890254a1b43b40ce91e3632a2b7dee5fef407d1e9e407cb136eb13ad3f"
+        "mutant_sha256": "6a6f7cb090a050e7738500da8d93cf4a6494004031b1ff47b6b0fd7f2e0949bf"
       }
     ]
   },
@@ -250,5 +253,40 @@
     "B1 settings module tested on P3 data copies; no full B1 GUI claim.",
     "Absolute fixture paths identify this execution; reproduce with run_trial.py in a new directory.",
     "No measured active user time or accepted cost thresholds."
-  ]
+  ],
+  "previous_candidate_commit": "a6095281865efc8eae83ef15e6aef8589832b05a",
+  "previous_full_regression": {
+    "passed": 800,
+    "seconds": 88.03,
+    "log": "full-index-before-review.log",
+    "candidate_commit": "a6095281865efc8eae83ef15e6aef8589832b05a"
+  },
+  "historical_evidence": [
+    "recovery-check.json",
+    "recovery-traceability.log",
+    "green-core.log",
+    "green-ui.log",
+    "first-full-index.log",
+    "initial-implementation-error.log",
+    "red-readiness.log",
+    "full-index-before-review.log",
+    "first-review.md"
+  ],
+  "correction": {
+    "review_source": "first-review.md",
+    "red": {
+      "failed": 7,
+      "log": "red-review.log"
+    },
+    "green": {
+      "passed": 44,
+      "log": "green-review.log"
+    },
+    "reviewer_reproductions_run_by_executor": {
+      "passed": 2,
+      "log": "reviewer-cases-after-fix.log"
+    },
+    "executor_claim": "R1/R2 fixed, awaiting independent confirmation",
+    "prepared_at_utc": "2026-10-29T21:01:07.718443+00:00"
+  }
 }

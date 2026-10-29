@@ -1,42 +1,42 @@
 {
   "archive_v1": {
     "entries": {
-      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha": "alpha",
-      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta": "beta",
-      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost": "ghost",
-      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/new-from-b1": "new-from-b1"
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha": "alpha",
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta": "beta",
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost": "ghost",
+      "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/new-from-b1": "new-from-b1"
     },
     "pending": [],
     "receipts": {
       "archive-alpha": {
         "action": "archive",
         "generation": 6,
-        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha",
         "state": "archived"
       },
       "lost-beta": {
         "action": "archive",
         "generation": 5,
-        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta",
         "state": "archived"
       },
       "new-ghost": {
         "action": "archive",
         "generation": 12,
-        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost",
         "state": "archived"
       },
       "restore-alpha": {
         "action": "restore",
         "generation": 7,
-        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+        "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha",
         "state": "active"
       }
     },
-    "root": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos",
+    "root": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos",
     "version": 1
   },
-  "rootdir": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos",
+  "rootdir": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos",
   "repos": [
     "alpha",
     "new-from-b1"
@@ -49,7 +49,7 @@
   "delete_retired": true,
   "archive_enabled": true,
   "archived_repos": [
-    "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
-    "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost"
+    "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta",
+    "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost"
   ]
 }

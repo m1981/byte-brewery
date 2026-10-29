@@ -3,7 +3,7 @@
   "code": {
     "docs/evidence/archive-trial/p3/check_b1.py": "86647d81dc97cdf6af1ee90be440466f45976b426ac765827176dfd065d04d28",
     "docs/evidence/archive-trial/p3/check_ui.py": "df839467a5b5d67da33556a945df0704823677660f115276054e33a2f429ea29",
-    "docs/evidence/archive-trial/p3/procedure.py": "21c1a439d3edd48169d395233421a95473b2899ba90b8cf5dcbc1cc23eaf2de9",
+    "docs/evidence/archive-trial/p3/procedure.py": "d0d061c631dda4fa9bcbabc15beb2145d97db5c665b0b1fec0c423318b2400fe",
     "docs/evidence/archive-trial/p3/run_mutants.py": "4ddf2542fd974c2aa945b760bad8e8bf447114a125d7b856525be9192bb01068",
     "docs/evidence/archive-trial/p3/run_trial.py": "6a4e1f781408c46be62b51d0b00c00ffb5d66479d12d78a14c2a0d0af50a1be4",
     "pyproject.toml": "d651e154aa4ebeed4fbf4b5dc18f7369eda163a29ae33a3b60d2c337731afa47",
@@ -59,7 +59,7 @@
     "tests/conftest.py": "dd33ed529399fa4ee5e77b0a5f9d6d09e424e4041c6718d87b00555d9912b566",
     "tests/core/test_archive_commands.py": "b9a3dd5d5fee15a49d6943555d2017dadb08433c8ea6572012d0c5db718f7cb2",
     "tests/core/test_archive_compatibility.py": "02db301b7c437132ee9f6085c17b853c2c35b44bf50453b64145cfa2ec9f8967",
-    "tests/core/test_archive_p3.py": "835616ffd35cd17d650d38733aff66ad7bbc4df7a26fc0fb92f6ec163df568e2",
+    "tests/core/test_archive_p3.py": "41765900822689b5674ce2e6624c6c9c31f4759dfaaaf6826f22a17131b6fe3d",
     "tests/core/test_browser.py": "f9ad8db4871e0b514982e8546596f25bed1943d6cd677c04aaeaad3e3d7a36b0",
     "tests/core/test_change_details.py": "3cca26e431db5d5ce11bea6ad3241cfdb758155417c178b7a6f63f7b2fcc8924",
     "tests/core/test_difftool.py": "71d9120265020072adcad18e84bb7ce52e4ee16d3477ef49df0c99cf6a909f61",
@@ -123,30 +123,30 @@
     "control": {
       "active": [
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha",
           "alpha"
         ],
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/new-from-b1",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/new-from-b1",
           "new-from-b1"
         ]
       ],
       "archived": [
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta",
           "beta"
         ],
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost",
           "ghost"
         ]
       ],
       "enabled": true,
       "entries": {
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha": "alpha",
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta": "beta",
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost": "ghost",
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/new-from-b1": "new-from-b1"
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha": "alpha",
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta": "beta",
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost": "ghost",
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/new-from-b1": "new-from-b1"
       },
       "errors": [],
       "generation": 14,
@@ -155,13 +155,13 @@
           "delayed_reason": "Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.",
           "reason": "Zapominanie wpisów jest wycofane. Użyj archiwizacji w zgodnym wydaniu; zachowano dane.",
           "resolution": "refused",
-          "revision": "49b4ac135c95bceddfb8d944f1d1b3d60f39423ffd55a3fe9b231cc210a0e805"
+          "revision": "b4d70bb7ddac74abbd6fb65a198bcf5802a3a7bbd5d7d987a4b4b6e06f9a5578"
         },
         "lost_ack": {
           "action": "archive",
           "current_generation": 13,
           "id": "lost-beta",
-          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta",
           "receipt_generation": 5,
           "resolution": "replayed"
         },
@@ -169,60 +169,60 @@
           "action": "archive",
           "current_generation": 13,
           "id": "archive-alpha",
-          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha",
           "receipt_generation": 6,
           "resolution": "replayed_active"
         },
         "stale_new": {
           "action": "archive",
           "id": "new-ghost",
-          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost",
           "reason": "Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.",
           "receipt_generation": 14,
           "refresh_decision": "Fixture operator explicitly re-read and confirmed archive ghost",
           "resolution": "refused_then_refreshed",
-          "revision": "49b4ac135c95bceddfb8d944f1d1b3d60f39423ffd55a3fe9b231cc210a0e805"
+          "revision": "b4d70bb7ddac74abbd6fb65a198bcf5802a3a7bbd5d7d987a4b4b6e06f9a5578"
         }
       },
-      "intents_sha256": "e85a1245725872a86996126979f901d50fc78ea2c5431b653b1d022ea9c9b561",
+      "intents_sha256": "001f514a0f8dfc83cccba88f7fb4b9eeaf7d78aeac04009bea8cd5c33ff10f9c",
       "notes": {
-        "notes/e62d36ee7dcb2f958e9eb801d84fda9b5afe7746ffcea3f13b09d4c1883ca169.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+        "notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
       },
-      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/control/settings.json",
+      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/control/settings.json",
       "pending": [],
       "ready": true,
       "retired": true,
-      "revision": "4ab03bbac32c7ad4581e67eb6ee747bd899130299ce504027aef18152b03dbc5",
+      "revision": "fd0e5da317a2eba438307bddb31cba0a0ec1218333a27cedc37a09ae3e508335",
       "schema": 2,
-      "sha256": "cfe94abbe60207a057024f87adb1e54f79ceb97a7efddfbcb45c00a1f3597ae0"
+      "sha256": "8e2b2fada8da57d614bb7742ed57011946bebc7c8f610fbe04c763d49383cee8"
     },
     "pilot": {
       "active": [
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha",
           "alpha"
         ],
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/new-from-b1",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/new-from-b1",
           "new-from-b1"
         ]
       ],
       "archived": [
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta",
           "beta"
         ],
         [
-          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+          "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost",
           "ghost"
         ]
       ],
       "enabled": true,
       "entries": {
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha": "alpha",
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta": "beta",
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost": "ghost",
-        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/new-from-b1": "new-from-b1"
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha": "alpha",
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta": "beta",
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost": "ghost",
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/new-from-b1": "new-from-b1"
       },
       "errors": [],
       "generation": 12,
@@ -231,13 +231,13 @@
           "delayed_reason": "Ustawienia zmieniły się od odczytu. Otwórz aplikację ponownie, aby odczytać bieżący stan; nie zapisano zmiany.",
           "reason": "Zapominanie wpisów jest wycofane. Użyj archiwizacji w zgodnym wydaniu; zachowano dane.",
           "resolution": "refused",
-          "revision": "f97f059c7d9d1acf8fa4d95d187ccada295eb19a1353e25585971e060740f557"
+          "revision": "8d23c1da8baefb6465a5cdb484feb3ecc6a5bda49e10f67bbd4fedff5304cd54"
         },
         "lost_ack": {
           "action": "archive",
           "current_generation": 11,
           "id": "lost-beta",
-          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/beta",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/beta",
           "receipt_generation": 5,
           "resolution": "replayed"
         },
@@ -245,32 +245,32 @@
           "action": "archive",
           "current_generation": 11,
           "id": "archive-alpha",
-          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/alpha",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/alpha",
           "receipt_generation": 6,
           "resolution": "replayed_active"
         },
         "stale_new": {
           "action": "archive",
           "id": "new-ghost",
-          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/repos/ghost",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/repos/ghost",
           "reason": "Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.",
           "receipt_generation": 12,
           "refresh_decision": "Fixture operator explicitly re-read and confirmed archive ghost",
           "resolution": "refused_then_refreshed",
-          "revision": "f97f059c7d9d1acf8fa4d95d187ccada295eb19a1353e25585971e060740f557"
+          "revision": "8d23c1da8baefb6465a5cdb484feb3ecc6a5bda49e10f67bbd4fedff5304cd54"
         }
       },
-      "intents_sha256": "78383f5cea758196b74f38ca2765196d5926f3d5ff97d63a4aa0c16fd74cdf9c",
+      "intents_sha256": "80cb1d66259b1fcd5f6cd665d73afbe8f91f8a8d7137427c09e1f9da445ab6b1",
       "notes": {
-        "notes/e62d36ee7dcb2f958e9eb801d84fda9b5afe7746ffcea3f13b09d4c1883ca169.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
+        "notes/bad4e369ff3a41b5b209214c16f828bccbe0b7e7b1398757ed65e3aaa82fae7f.md": "1f2b113a71d9350b5a7ca4c3ef8935b1a18fc0eb4989568364ec1f84175c1176"
       },
-      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/fixture/pilot/settings.json",
+      "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/fixture/pilot/settings.json",
       "pending": [],
       "ready": true,
       "retired": true,
-      "revision": "0fc1a41cc8e10eb5b7f0d41683b3cf04c1e2e0b97fd99ca1c42f1ac1d2573fef",
+      "revision": "7f5b4136ac36114b8dca3fa7035f251ba80c23f58e65235b7657badf84e9176d",
       "schema": 2,
-      "sha256": "6bfc36745951b9a7de98b695d93f1592264b583fc4a155adc2150ce6a5e5b1a7"
+      "sha256": "b6f61d6d3bd206c0924eff231240fa464e879d8fb34a8a12a2244d57c9a4f1aa"
     }
   },
   "ready": true,

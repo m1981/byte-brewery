@@ -5,7 +5,7 @@
     "legacy_refused": true,
     "manual_visual_acceptance": false,
     "notes_preserved": true,
-    "settings": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/ui-copies/control/settings.json"
+    "settings": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/ui-copies/control/settings.json"
   },
   "pilot": {
     "actual_composition_root": true,
@@ -13,6 +13,6 @@
     "legacy_refused": true,
     "manual_visual_acceptance": false,
     "notes_preserved": true,
-    "settings": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-reviewed-candidate/ui-copies/pilot/settings.json"
+    "settings": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p3-corrected-candidate/ui-copies/pilot/settings.json"
   }
 }

@@ -76,6 +76,31 @@ def create_fixture(folder):
     return {name: folder/name/'settings.json' for name in COHORTS}
 
 
+
+def read_intents(path):
+    """Validate the fixture journal before using it as commands or evidence."""
+    intents = json.loads(path.read_text())
+    if not isinstance(intents, dict) or set(intents) != set(KINDS):
+        raise ValueError('Unexpected known-intent inventory')
+    resolutions = dict(zip(KINDS, ('refused', 'replayed', 'replayed_active', 'refused_then_refreshed')))
+    for kind, item in intents.items():
+        if not isinstance(item, dict) or 'resolution' not in item:
+            raise ValueError('Invalid known-intent record: '+kind)
+        if item['resolution'] not in (None, resolutions[kind]):
+            raise ValueError('Invalid known-intent resolution: '+kind)
+        fields = ['revision'] if kind == 'legacy' else ['id', 'action', 'path']
+        if kind == 'stale_new':
+            fields.append('revision')
+        for field in fields:
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                raise ValueError('Missing/invalid known-intent field: '+kind+'.'+field)
+        if kind == 'stale_new' and item['resolution'] is not None:
+            decision = item.get('refresh_decision')
+            if not isinstance(decision, str) or not decision.strip():
+                raise ValueError('Resolved intent without recorded refresh decision')
+    return intents
+
+
 def inspect_cohort(path):
     path = Path(path).resolve()
     result = {'path': str(path), 'ready': False}
@@ -88,7 +113,7 @@ def inspect_cohort(path):
         active, archived = service.rows(current)  # validate identities and receipt structure
         meta = json.loads(current.extra_json)['archive_v1']
         intents_path = path.parent/'intents.json'
-        intents = json.loads(intents_path.read_text())
+        intents = read_intents(intents_path)
         result.update(schema=json.loads(path.read_text())['schema_version'], generation=current.generation,
                       revision=current.revision, sha256=digest(path),
                       enabled=current.archive_enabled, retired=current.delete_retired,
@@ -150,9 +175,7 @@ def settle(path):
     store = SettingsStore(path)
     service = ArchiveService(store)
     target = path.parent/'intents.json'
-    intents = json.loads(target.read_text())
-    if set(intents) != set(KINDS):
-        raise ValueError('Unexpected known-intent inventory')
+    intents = read_intents(target)
     # Do not rerun a resolved historical schedule against a newer snapshot.
     for kind in KINDS:
         item = intents[kind]

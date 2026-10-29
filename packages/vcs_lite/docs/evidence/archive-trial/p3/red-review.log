@@ -1,0 +1,213 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_ test_req_vcs_054_malformed_intent_returns_partial_and_resumes[missing_revision] _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_054_malformed_int0')
+damage = 'missing_revision'
+
+    @pytest.mark.parametrize('damage', ['missing_revision', 'missing_resolution', 'invalid_item'])
+    def test_req_vcs_054_malformed_intent_returns_partial_and_resumes(tmp_path, damage):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        journal = cohorts['control'].parent/'intents.json'
+        initial = json.loads(journal.read_text())
+        damaged = json.loads(journal.read_text())
+        if damage == 'missing_revision': del damaged['legacy']['revision']
+        elif damage == 'missing_resolution': del damaged['legacy']['resolution']
+        else: damaged['legacy'] = None
+        p3.write_json(journal, damaged)
+>       report = p3.switch(cohorts)
+                 ^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_p3.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:213: in switch
+    settle(path)
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:163: in settle
+    delayed = expect_refusal(lambda: store.save(replace(current, revision=item['revision'], repos=())), store)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:140: in expect_refusal
+    operation()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   delayed = expect_refusal(lambda: store.save(replace(current, revision=item['revision'], repos=())), store)
+                                                                          ^^^^^^^^^^^^^^^^
+E   KeyError: 'revision'
+
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:163: KeyError
+_ test_req_vcs_054_malformed_intent_returns_partial_and_resumes[missing_resolution] _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_054_malformed_int1')
+damage = 'missing_resolution'
+
+    @pytest.mark.parametrize('damage', ['missing_revision', 'missing_resolution', 'invalid_item'])
+    def test_req_vcs_054_malformed_intent_returns_partial_and_resumes(tmp_path, damage):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        journal = cohorts['control'].parent/'intents.json'
+        initial = json.loads(journal.read_text())
+        damaged = json.loads(journal.read_text())
+        if damage == 'missing_revision': del damaged['legacy']['revision']
+        elif damage == 'missing_resolution': del damaged['legacy']['resolution']
+        else: damaged['legacy'] = None
+        p3.write_json(journal, damaged)
+>       report = p3.switch(cohorts)
+                 ^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_p3.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:213: in switch
+    settle(path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_054_malformed_int1/trial/control/settings.json')
+
+    def settle(path):
+        """Reconcile only the four known fixture intents. Repeat is receipt-safe."""
+        store = SettingsStore(path)
+        service = ArchiveService(store)
+        target = path.parent/'intents.json'
+        intents = json.loads(target.read_text())
+        if set(intents) != set(KINDS):
+            raise ValueError('Unexpected known-intent inventory')
+        # Do not rerun a resolved historical schedule against a newer snapshot.
+        for kind in KINDS:
+            item = intents[kind]
+>           if item['resolution'] is not None:
+               ^^^^^^^^^^^^^^^^^^
+E           KeyError: 'resolution'
+
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:159: KeyError
+_ test_req_vcs_054_malformed_intent_returns_partial_and_resumes[invalid_item] __
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_054_malformed_int2')
+damage = 'invalid_item'
+
+    @pytest.mark.parametrize('damage', ['missing_revision', 'missing_resolution', 'invalid_item'])
+    def test_req_vcs_054_malformed_intent_returns_partial_and_resumes(tmp_path, damage):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        journal = cohorts['control'].parent/'intents.json'
+        initial = json.loads(journal.read_text())
+        damaged = json.loads(journal.read_text())
+        if damage == 'missing_revision': del damaged['legacy']['revision']
+        elif damage == 'missing_resolution': del damaged['legacy']['resolution']
+        else: damaged['legacy'] = None
+        p3.write_json(journal, damaged)
+>       report = p3.switch(cohorts)
+                 ^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_p3.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:213: in switch
+    settle(path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_054_malformed_int2/trial/control/settings.json')
+
+    def settle(path):
+        """Reconcile only the four known fixture intents. Repeat is receipt-safe."""
+        store = SettingsStore(path)
+        service = ArchiveService(store)
+        target = path.parent/'intents.json'
+        intents = json.loads(target.read_text())
+        if set(intents) != set(KINDS):
+            raise ValueError('Unexpected known-intent inventory')
+        # Do not rerun a resolved historical schedule against a newer snapshot.
+        for kind in KINDS:
+            item = intents[kind]
+>           if item['resolution'] is not None:
+               ^^^^^^^^^^^^^^^^^^
+E           TypeError: 'NoneType' object is not subscriptable
+
+packages/vcs_lite/docs/evidence/archive-trial/p3/procedure.py:159: TypeError
+__ test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[None] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_055_resolved_inte0')
+decision = None
+
+    @pytest.mark.parametrize('decision', [None, '', '   ', True])
+    def test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision(tmp_path, decision):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        old = p3.switch(cohorts)
+        assert old['ready']
+        journal = cohorts['control'].parent/'intents.json'
+        value = json.loads(journal.read_text())
+        if decision is None: del value['stale_new']['refresh_decision']
+        else: value['stale_new']['refresh_decision'] = decision
+        p3.write_json(journal, value)
+        before = {name:path.read_bytes() for name,path in cohorts.items()}
+        assert not p3.applicable(old, cohorts)
+>       assert not p3.assess(cohorts)['ready']
+E       assert not True
+
+packages/vcs_lite/tests/core/test_archive_p3.py:187: AssertionError
+____ test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_055_resolved_inte1')
+decision = ''
+
+    @pytest.mark.parametrize('decision', [None, '', '   ', True])
+    def test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision(tmp_path, decision):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        old = p3.switch(cohorts)
+        assert old['ready']
+        journal = cohorts['control'].parent/'intents.json'
+        value = json.loads(journal.read_text())
+        if decision is None: del value['stale_new']['refresh_decision']
+        else: value['stale_new']['refresh_decision'] = decision
+        p3.write_json(journal, value)
+        before = {name:path.read_bytes() for name,path in cohorts.items()}
+        assert not p3.applicable(old, cohorts)
+>       assert not p3.assess(cohorts)['ready']
+E       assert not True
+
+packages/vcs_lite/tests/core/test_archive_p3.py:187: AssertionError
+___ test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[   ] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_055_resolved_inte2')
+decision = '   '
+
+    @pytest.mark.parametrize('decision', [None, '', '   ', True])
+    def test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision(tmp_path, decision):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        old = p3.switch(cohorts)
+        assert old['ready']
+        journal = cohorts['control'].parent/'intents.json'
+        value = json.loads(journal.read_text())
+        if decision is None: del value['stale_new']['refresh_decision']
+        else: value['stale_new']['refresh_decision'] = decision
+        p3.write_json(journal, value)
+        before = {name:path.read_bytes() for name,path in cohorts.items()}
+        assert not p3.applicable(old, cohorts)
+>       assert not p3.assess(cohorts)['ready']
+E       assert not True
+
+packages/vcs_lite/tests/core/test_archive_p3.py:187: AssertionError
+__ test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[True] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-600/test_req_vcs_055_resolved_inte3')
+decision = True
+
+    @pytest.mark.parametrize('decision', [None, '', '   ', True])
+    def test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision(tmp_path, decision):
+        cohorts = p3.create_fixture(tmp_path/'trial')
+        old = p3.switch(cohorts)
+        assert old['ready']
+        journal = cohorts['control'].parent/'intents.json'
+        value = json.loads(journal.read_text())
+        if decision is None: del value['stale_new']['refresh_decision']
+        else: value['stale_new']['refresh_decision'] = decision
+        p3.write_json(journal, value)
+        before = {name:path.read_bytes() for name,path in cohorts.items()}
+        assert not p3.applicable(old, cohorts)
+>       assert not p3.assess(cohorts)['ready']
+E       assert not True
+
+packages/vcs_lite/tests/core/test_archive_p3.py:187: AssertionError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_054_malformed_intent_returns_partial_and_resumes[missing_revision]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_054_malformed_intent_returns_partial_and_resumes[missing_resolution]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_054_malformed_intent_returns_partial_and_resumes[invalid_item]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[None]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[   ]
+FAILED packages/vcs_lite/tests/core/test_archive_p3.py::test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision[True]
+7 failed, 15 deselected in 0.68s

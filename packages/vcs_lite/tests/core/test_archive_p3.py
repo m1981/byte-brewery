@@ -25,6 +25,7 @@ def complete(cohorts):
         for kind, item in intents.items():
             item['resolution'] = {'legacy': 'refused', 'lost_ack': 'replayed',
                                   'retry_after_restore': 'replayed_active', 'stale_new': 'refused_then_refreshed'}[kind]
+        intents['stale_new']['refresh_decision'] = 'Explicit refresh recorded in this completed test fixture'
         p3.write_json(path.parent/'intents.json', intents)
 
 
@@ -149,3 +150,41 @@ def test_req_vcs_056_report_json_roundtrip_and_code_change(tmp_path, monkeypatch
     original = p3.code_identity()
     monkeypatch.setattr(p3, 'code_identity', lambda: {**original, 'changed.py': 'different'})
     assert not p3.applicable(report, cohorts)
+
+
+@pytest.mark.parametrize('damage', ['missing_revision', 'missing_resolution', 'invalid_item'])
+def test_req_vcs_054_malformed_intent_returns_partial_and_resumes(tmp_path, damage):
+    cohorts = p3.create_fixture(tmp_path/'trial')
+    journal = cohorts['control'].parent/'intents.json'
+    initial = json.loads(journal.read_text())
+    damaged = json.loads(journal.read_text())
+    if damage == 'missing_revision': del damaged['legacy']['revision']
+    elif damage == 'missing_resolution': del damaged['legacy']['resolution']
+    else: damaged['legacy'] = None
+    p3.write_json(journal, damaged)
+    report = p3.switch(cohorts)
+    assert not report['ready']
+    assert report['cohorts']['pilot']['ready']
+    assert not report['cohorts']['control']['ready']
+    assert 'control' in report['failures']
+    pilot = cohorts['pilot'].read_bytes()
+    p3.write_json(journal, initial)
+    assert p3.switch(cohorts)['ready']
+    assert cohorts['pilot'].read_bytes() == pilot
+
+
+@pytest.mark.parametrize('decision', [None, '', '   ', True])
+def test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision(tmp_path, decision):
+    cohorts = p3.create_fixture(tmp_path/'trial')
+    old = p3.switch(cohorts)
+    assert old['ready']
+    journal = cohorts['control'].parent/'intents.json'
+    value = json.loads(journal.read_text())
+    if decision is None: del value['stale_new']['refresh_decision']
+    else: value['stale_new']['refresh_decision'] = decision
+    p3.write_json(journal, value)
+    before = {name:path.read_bytes() for name,path in cohorts.items()}
+    assert not p3.applicable(old, cohorts)
+    assert not p3.assess(cohorts)['ready']
+    assert not p3.switch(cohorts)['ready']
+    assert {name:path.read_bytes() for name,path in cohorts.items()} == before

@@ -20,7 +20,7 @@
         }
       },
       "rollback_preserved": true,
-      "source_sha256": "90ebb7d474e4c0faf60dc249984ee35669915f806e8d04bac3e4895d51395a9f"
+      "source_sha256": "7391e6adc34da0c0c1d0eedb44debd9e8fda429b7ab389626e2351c170b1fcaa"
     },
     "pilot": {
       "candidates": {
@@ -42,7 +42,7 @@
         }
       },
       "rollback_preserved": true,
-      "source_sha256": "6bfc36745951b9a7de98b695d93f1592264b583fc4a155adc2150ce6a5e5b1a7"
+      "source_sha256": "b6f61d6d3bd206c0924eff231240fa464e879d8fb34a8a12a2244d57c9a4f1aa"
     }
   },
   "scope": "actual P3 data copies; settings store only, not B1 GUI"
