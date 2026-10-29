@@ -62,6 +62,9 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | REQ-VCS-054 | DES-VCS-087 | AT-VCS-079 | VER-VCS-028 | test_at_vcs_079_interrupted_switch_preserves_completed_cohort_and_notes, test_req_vcs_054_empty_pending_still_discovers_new_b1_entry, test_req_vcs_054_malformed_intent_returns_partial_and_resumes, test_req_vcs_054_write_error_keeps_partial_state_and_retry | — |
 | REQ-VCS-055 | DES-VCS-087 | AT-VCS-080 | VER-VCS-028 | test_at_vcs_080_known_intents_resolve_without_reexecuting_archive, test_req_vcs_055_crash_after_command_before_resolution_replays_receipt, test_req_vcs_055_resolved_intent_requires_recorded_refresh_decision | — |
 | REQ-VCS-056 | DES-VCS-088 | AT-VCS-081 | VER-VCS-028 | test_at_vcs_081_final_cohort_ui_archive_restore_guard, test_at_vcs_081_readiness_rejects_incomplete_material, test_req_vcs_056_report_json_roundtrip_and_code_change, test_req_vcs_056_stale_pass_rejected_after_preference_change | — |
+| REQ-VCS-057 | DES-VCS-089 | AT-VCS-082, AT-VCS-083 | VER-VCS-029 | — | — |
+| REQ-VCS-058 | DES-VCS-090 | AT-VCS-084, AT-VCS-085 | VER-VCS-029 | — | — |
+| REQ-VCS-059 | DES-VCS-089 | AT-VCS-084 | VER-VCS-029 | — | — |
 | REQ-VCS-100 | DES-VCS-008, DES-VCS-034, DES-VCS-062, DES-VCS-076 | AT-VCS-016 | VER-VCS-006 | test_at_vcs_016_vcs_lite_stays_within_85_mib_with_an_open_compare, test_des_vcs_062_a_missing_or_broken_icon_never_stops_the_start, test_des_vcs_062_the_icon_is_set_on_the_window, test_des_vcs_062_the_window_icon_ships_with_the_package_small_and_shaped | vcs_lite/core/filekind.py, vcs_lite/core/textpage.py, vcs_lite/ui/main.py |
 | REQ-VCS-101 | DES-VCS-017, DES-VCS-035, DES-VCS-047, DES-VCS-053 | — | VER-VCS-006 | test_des_vcs_017_nothing_is_pending_while_idle_so_the_ui_stops_polling, test_des_vcs_017_pump_polls_only_while_work_is_pending, test_des_vcs_017_results_are_delivered_only_by_drain_on_the_calling_thread, test_des_vcs_017_the_key_stays_busy_until_drained_and_then_frees, test_des_vcs_035_every_call_is_counted, test_des_vcs_047_each_call_is_logged_as_a_json_line_without_paths, test_des_vcs_047_lines_from_parallel_calls_never_interleave, test_des_vcs_047_nothing_is_written_without_the_variable, test_des_vcs_053_errors_keep_the_exit_code_and_stderr, test_des_vcs_053_leaving_early_stops_git, test_des_vcs_053_missing_git_is_a_result_not_an_exception, test_des_vcs_053_stream_gives_lines_as_git_writes_them, test_des_vcs_053_stream_has_a_time_limit, test_des_vcs_053_stream_is_logged_like_any_call, test_des_vcs_053_stream_reads_without_optional_locks, test_req_vcs_101_no_git_calls_while_idle_with_an_open_compare, test_req_vcs_101_the_model_makes_no_git_calls_while_idle | vcs_lite/app/history.py, vcs_lite/app/search.py, vcs_lite/app/worker.py, vcs_lite/core/gitcli.py, vcs_lite/ui/pump.py |
 | REQ-VCS-102 | DES-VCS-034, DES-VCS-076 | — | VER-VCS-006 | test_req_vcs_102_refreshing_300_changes_takes_under_a_second | vcs_lite/ui/main.py |
@@ -162,6 +165,10 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | AT-VCS-079 | confirmed | REQ-VCS-054 |
 | AT-VCS-080 | confirmed | REQ-VCS-055 |
 | AT-VCS-081 | confirmed | REQ-VCS-056 |
+| AT-VCS-082 | proposal | REQ-VCS-057 |
+| AT-VCS-083 | proposal | REQ-VCS-057 |
+| AT-VCS-084 | proposal | REQ-VCS-058, REQ-VCS-059 |
+| AT-VCS-085 | proposal | REQ-VCS-058 |
 
 ## Wstecz: decyzja projektowa → wymagania
 
@@ -255,6 +262,8 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | DES-VCS-086 | REQ-VCS-050, REQ-VCS-051, REQ-VCS-053 |
 | DES-VCS-087 | REQ-VCS-054, REQ-VCS-055 |
 | DES-VCS-088 | REQ-VCS-056 |
+| DES-VCS-089 | REQ-VCS-057, REQ-VCS-059 |
+| DES-VCS-090 | REQ-VCS-058 |
 
 ## Wstecz: test → ID
 

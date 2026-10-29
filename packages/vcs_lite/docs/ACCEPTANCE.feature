@@ -701,3 +701,30 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     Then dawny dowód nie ma zastosowania i konieczna jest świeża ocena
     And błędna kohorta, off, niepełny katalog lub otwarty zamiar blokują pass
     And końcowe dane obsługuje UI oraz zachowany magazyn B1 po wyłączeniu ekspozycji na kopii
+
+  @AT_VCS_082 @proposal @REQ_VCS_057 @VER_VCS_029
+  Scenario: Nowa konfiguracja ma trwałą archiwizację bez flag
+    Given brak pliku albo zachowany legacy wybór repo
+    When aplikacja uruchamia konfigurację i użytkownik archiwizuje oraz przywraca wpis
+    Then schemat 3 i kompletny katalog przetrwają restart a notatka pozostaje
+    And dodany wpis jest skatalogowany w tym samym zapisie
+
+  @AT_VCS_083 @proposal @REQ_VCS_057 @VER_VCS_029
+  Scenario: P4 przyjmuje wyłącznie ukończone P3
+    Given obie kohorty ukończonego P3 z wpisami i receipts
+    When start przenosi je do schematu 3
+    Then wszystkie dane poza usuniętymi flagami oraz notatki są zachowane
+    And off, pending, brak katalogu lub awaria zapisu daje odmowę bez półzmian
+
+  @AT_VCS_084 @proposal @REQ_VCS_058 @REQ_VCS_059 @VER_VCS_029
+  Scenario: Stare wejścia nie przywracają zapominania
+    Given legacy dane albo schemat 3 oraz zachowane rzeczywiste B1 i P3
+    When stary wybór próbuje zapomnieć wpis albo stary magazyn zapisać nowe dane
+    Then odmowa zachowuje bajty a rollback B1 jest jawnie niedopuszczalny
+
+  @AT_VCS_085 @proposal @REQ_VCS_058 @VER_VCS_029
+  Scenario: Końcowe archive i restore zachowują bezpieczeństwo
+    Given aktualny model i UI schematu 3
+    When wystąpi stale, awaria, utracone potwierdzenie albo callback dawnego widoku
+    Then brak półzmian a retry po restore nie cofa przywrócenia
+    And UI pozwala świadomie odświeżyć stan oraz zachowuje notatki i preferencje
