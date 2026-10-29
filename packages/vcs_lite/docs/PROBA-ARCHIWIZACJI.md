@@ -1,6 +1,6 @@
 # Próba zmiany SDLC — rejestr i punkt wznowienia
 
-Zaktualizowano: 2026-10-29. Status: **P0 i P1 wykonane technicznie; B1 zachowana jako punkt zgodności. Pełna próba i odbiór U pozostają otwarte.**
+Zaktualizowano: 2026-10-29. Status: **P0/P1 wykonane; P2 w toku, kontrakt przed kodem. Pełna próba i odbiór U otwarte.**
 
 ## Zamiar i upoważnienie
 
@@ -133,3 +133,31 @@ Nie używać `uv run vcs-lite` do próby: instalacja edytowalna wskazuje orygina
 **Wynik:** DoD technicznego przyrostu P1 spełniony w zadeklarowanych granicach; nie jest to odbiór całej próby. Nie wykonano archive/restore, backfillu, pomiaru użyteczności, oceny kosztu U ani ręcznej oceny wyglądu przez użytkownika. P1-10 sprawdza niezależny fixture, nie dane z przyszłego P2. Nie zmieniano modelu procesu v0.7 ani osobistych ustawień.
 
 **Następny krok / A: P2.** Wprowadzić jawne operacje archiwizacji/przywracania i makietę ich UI, przed kodem określić idempotencję oraz postęp migracji, następnie wykonać ograniczoną ekspozycję, przerwanie/wznowienie i ponowienia przez TDD. Zachować B1; każdą zgodność P2→B1 sprawdzić na danych rzeczywiście zapisanych przez P2. **R:** ocenić nowy kontrakt P2 i jego wynik. **U:** przed pomiarem całej próby ustalić proponowane progi kosztu, na końcu ocenić użyteczność i odebrać konkretny wynik. Nie żądać ponownie zgody na już autoryzowaną lokalną próbę.
+
+
+## Kontrakt P2 przed kodem — 2026-10-29
+
+**ARC-Z14 / zamiar U:** „wykonaj P2 i pamietaj o celu glownym”. P2 jest jednym sprawdzianem trudnej zmiany dla współpracy operator–agent. Nie budujemy silnika procesu ani uniwersalnego systemu migracji. Specyfikacja: DEC-VCS-136, REQ-VCS-050–053, DES-VCS-084–086, AT-VCS-075–078. Baza B1: 5dafd1e / trial-archive-b1. Odczyt zegara przygotowania: 2026-10-29 19:57:40 UTC (czas ścienny, nie pomiar aktywnej pracy U).
+
+**ARC-DA09:** katalog migracji zawiera tożsamość/nazwę, bez drugiej kopii active/archived, ponieważ B1 ma już autorytatywne listy. Adaptacja pierwotnego backfillu stanu z planu jest jawna: sprawdzamy rzeczywiste wznowienie rozszerzenia danych, a ochronę nowszej archiwizacji mierzymy na istniejących listach. **ARC-DA10:** powtórny receipt może być odczytany z flagą off; odczyt nie zmienia danych. Nowe polecenie przy off zawsze odmawia. Zakres ID to dany plik ustawień; nie jest to system wieloużytkownikowych uprawnień.
+
+| Wyrocznia | Przebieg i oczekiwany wynik przed kodem |
+|---|---|
+| P2-01 | alpha, beta i brakujące ghost: prepare zachowuje listę, atomowo retired=true i kolejkę, enabled=false; pilot enable=true, kontrola off. Nieprzygotowany/brak konfiguracji/malformed/obcy path odmawia. Retarget symlinka wpisu oraz osobno rootdir po prepare: odmowa bez zmiany JSON/notatki. |
+| P2-02 | Archive(alpha,A) → restart → Restore(alpha,B): zachowane pełna ścieżka/nazwa i bajty notatki; zwykła lista i archiwum rozłączne; ghost można przywrócić mimo braku na dysku. |
+| P2-03 | Commit A, utracone potwierdzenie → retry starego expected/A: jeden skutek i jeden receipt, brak nowego generation. Restore B → retry A: stan active, historyczny wynik archived. Inny payload przy A odmawia bez zmiany bajtów. |
+| P2-04 | migrate_batch(1) → przerwanie procesu → archiwizacja przez drugi proces → stale batch odmawia → reload i wznowienie. Brak utraty/nadpisania archive; ponowienie zakończonej migracji bez nowego zapisu. |
+| P2-05 | Błąd przed replace komendy/partii: brak połowicznego receipt, skutku i postępu; po poprawce można powtórzyć. Dwa procesy z tym samym ID: zajęta blokada może odmówić (LOCK_NB); po zwolnieniu retry odczytuje historyczny wynik, bez ponownego skutku. |
+| P2-06 | UI: jawne akcje i listy, odmowa zachowuje stan; „Ponów” zachowuje ID, „Odśwież” czyta nową migawkę; po off nowe działania odmawiają. Stare set_repos i B1 nie omijają zakazu. |
+| P2-07 | B1 z tagu na danych zapisanych przez P2: po off zmienia preferencję, zachowuje katalog/postęp/receipts i archiwum; powrót P2 nadal rozpoznaje receipt i stan. B0 pozostaje odrzucone. Po zakończonym backfillu rzeczywiste B1 dodaje nowy aktywny wpis: kolejna partia go kataloguje, zachowuje archive/receipts, a dalsze powtórzenie nic nie zapisuje. |
+| P2-08 | Czułość: mutant powtórnego wykonania A cofa restore; mutant backfillu przywraca archiwum. Testy wykrywają oba asercją zachowania. |
+
+**DoD P2:** wyrocznie powyżej, RED/GREEN, pełna regresja dokładnej dostawy, R bez otwartych blokerów, zachowane B1 i P2, działające izolowane demo oraz zapisany wpływ/ograniczenia dla głównego celu. Nowy UI można wykonać w ramach udzielonej swobody gałęzi; makieta jest decyzją agenta, nie fikcyjną akceptacją wizualną U. Ręczny odbiór wyglądu pozostaje czynnością U, nie warunkiem deklarowania wykonanego kodu/testów.
+
+**Próba procesu w P2:** przed przekazaniem zachować oczekiwania do pięciu pytań w pliku dowodowym; nowy R otrzyma tylko repo i punkt wejścia, bez rozmowy. Sprawdzimy odtworzenie celu, wariantu, dowodu/blokady, zakresu zgody i następnego kroku. Wynik będzie obserwacją, nie akceptacją progów narzutu. Odnotować faktyczny zakres ręcznie utrzymywanych plików i błędy wykryte przez kontrole; nie wnioskować z liczby testów o oszczędności czasu U.
+
+**Granica końca:** P2 pozostawia współistnienie kodu i flagę; P3/P4 oraz odbiór całej próby nie są wykonywane pod nazwą P2. Powstałe wnioski mają zasilić E3–E5; bez samoczynnej zmiany process.yaml.
+
+**Bieżący punkt wznowienia / A:** kontrakt i makieta przed kodem, R, commit specyfikacji, TDD P2. Dotychczasowe sekcje wyniku P1 pozostają historią i dowodami.
+
+2026-10-29 / ARC-Z15: R p2_contract_review przed kodem wskazał brak jawnych prób retarget aliasu/rootdir i dodania wpisu przez B1 po zakończonym backfillu. Wyrocznie uzupełniono. Ponowne prepare ze świeżą rewizją jest no-op (nie resetuje flagi, katalogu ani receipts); stara rewizja odmawia. Dwa procesy uwzględniają legalną odmowę zajętego locka i retry. To doprecyzowanie istniejących wymagań, bez rozszerzania P2.
