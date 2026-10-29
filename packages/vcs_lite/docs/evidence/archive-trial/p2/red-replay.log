@@ -1,0 +1,110 @@
+F.F....................F....                                             [100%]
+=================================== FAILURES ===================================
+__________________ test_at_vcs_075_prepare_cohorts_and_repeat __________________
+
+case = (<vcs_lite.core.settings.SettingsStore object at 0x107618d40>, <vcs_lite.core.archive.ArchiveService object at 0x10761...te/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_at_vcs_075_prepare_cohort0/repos'))
+
+    def test_at_vcs_075_prepare_cohorts_and_repeat(case):
+        store, service, root = case
+        before = store.load()
+        prepared = service.prepare(before)
+        assert prepared.repos == before.repos
+        assert prepared.delete_retired and not prepared.archive_enabled
+        assert len(metadata(prepared)['pending']) == 3
+        assert metadata(prepared)['entries'] == {}
+        enabled = service.enable(prepared)
+        result = service.execute(enabled, 'archive', str(root / 'alpha'), 'A')
+        raw = store.path.read_bytes()
+        assert service.prepare(result.settings) == result.settings
+        assert store.path.read_bytes() == raw
+        with pytest.raises(SettingsError):
+            service.prepare(before)
+        off = store.disable_archive_exposure(result.settings)
+        with pytest.raises(SettingsError):
+            service.execute(off, 'restore', str(root / 'alpha'), 'B')
+        # Reading an old receipt is allowed when exposure is off.
+>       assert service.execute(before, 'archive', str(root / 'alpha'), 'A').replayed
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_commands.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/core/archive.py:168: in execute
+    self._fresh(expected, current)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_at_vcs_075...em', history_height=240, generation=1, delete_retired=False, archive_enabled=False, archived_repos=(), extra_json='{}')
+current = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_at_vcs_075...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_at_vcs_075_prepare_cohort0/repos", "version": 1}}')
+
+    @staticmethod
+    def _fresh(expected: Settings, current: Settings):
+        if expected.revision != current.revision:
+>           raise SettingsError('Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.')
+E           vcs_lite.core.settings.SettingsError: Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.
+
+packages/vcs_lite/src/vcs_lite/core/archive.py:43: SettingsError
+____________ test_req_vcs_051_lost_ack_and_old_retry_after_restore _____________
+
+case = (<vcs_lite.core.settings.SettingsStore object at 0x10764d4c0>, <vcs_lite.core.archive.ArchiveService object at 0x10764...te/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_051_lost_ack_and_0/repos'))
+
+    def test_req_vcs_051_lost_ack_and_old_retry_after_restore(case):
+        store, service, root = case
+        expected = ready(case)
+        path = str(root / 'alpha')
+        committed = service.execute(expected, 'archive', path, 'A')
+        raw = store.path.read_bytes()
+>       retried = service.execute(expected, 'archive', path, 'A')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_commands.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/core/archive.py:168: in execute
+    self._fresh(expected, current)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_05...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_051_lost_ack_and_0/repos", "version": 1}}')
+current = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_05...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_051_lost_ack_and_0/repos", "version": 1}}')
+
+    @staticmethod
+    def _fresh(expected: Settings, current: Settings):
+        if expected.revision != current.revision:
+>           raise SettingsError('Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.')
+E           vcs_lite.core.settings.SettingsError: Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.
+
+packages/vcs_lite/src/vcs_lite/core/archive.py:43: SettingsError
+_______________ test_req_vcs_051_process_lock_and_same_id_retry ________________
+
+case = (<vcs_lite.core.settings.SettingsStore object at 0x10764eed0>, <vcs_lite.core.archive.ArchiveService object at 0x10764...te/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_051_process_lock_0/repos'))
+
+    def test_req_vcs_051_process_lock_and_same_id_retry(case):
+        store, service, root = case
+        expected = ready(case)
+        with store._locked():
+            process = child(store, f'a.execute(s.load(), "archive", {str(root/"alpha")!r}, "A")')
+            assert process.returncode != 0 and 'zajęte' in process.stderr
+        process = child(store, f'a.execute(s.load(), "archive", {str(root/"alpha")!r}, "A")')
+        assert process.returncode == 0, process.stderr
+        raw = store.path.read_bytes()
+>       assert service.execute(expected, 'archive', str(root/'alpha'), 'A').replayed
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/core/test_archive_commands.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/vcs_lite/src/vcs_lite/core/archive.py:168: in execute
+    self._fresh(expected, current)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_05...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_051_process_lock_0/repos", "version": 1}}')
+current = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_05...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-545/test_req_vcs_051_process_lock_0/repos", "version": 1}}')
+
+    @staticmethod
+    def _fresh(expected: Settings, current: Settings):
+        if expected.revision != current.revision:
+>           raise SettingsError('Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.')
+E           vcs_lite.core.settings.SettingsError: Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.
+
+packages/vcs_lite/src/vcs_lite/core/archive.py:43: SettingsError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/core/test_archive_commands.py::test_at_vcs_075_prepare_cohorts_and_repeat
+FAILED packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_051_lost_ack_and_old_retry_after_restore
+FAILED packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_051_process_lock_and_same_id_retry
+3 failed, 25 passed in 0.37s

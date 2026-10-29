@@ -1,6 +1,6 @@
 """Repository dialog E-02 after the reference (UI-REFERENCE §8, P8): modal, folder shown, native checkboxes.
 
-Trace: DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-019, DES-VCS-042, REQ-VCS-001, REQ-VCS-018, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, E-02
+Trace: DES-VCS-086, REQ-VCS-053, DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-019, DES-VCS-042, REQ-VCS-001, REQ-VCS-018, DEC-VCS-007, DEC-VCS-016, DEC-VCS-027, DEC-VCS-049, E-02
 """
 
 from __future__ import annotations
@@ -21,9 +21,12 @@ NOTE = "Pokazane są repozytoria z pierwszego poziomu folderu. Zwykłe i ukryte 
 
 
 class RepoDialog(tk.Toplevel):
-    def __init__(self, master: tk.Misc, model: AppModel, on_close: Callable[[], None]):
+    def __init__(self, master: tk.Misc, model: AppModel, on_close: Callable[[], None],
+                 on_archive: Callable[[], None] | None = None):
         super().__init__(master, bg=C["bg"])
         self._model, self._on_close = model, on_close
+        self._on_archive = on_archive
+        self.archive_button = None
         self.title("Repozytoria do obserwowania")
         self.transient(master.winfo_toplevel())
         self.resizable(False, False)
@@ -114,6 +117,16 @@ class RepoDialog(tk.Toplevel):
                                      highlightbackground=C["panel"], state=tk.NORMAL if can_save else tk.DISABLED)
         self.save_button.pack(side=tk.RIGHT)
         tk.Button(foot, text="Anuluj", command=self.cancel, highlightbackground=C["panel"]).pack(side=tk.RIGHT, padx=(0, 8))
+
+        if self._model.archive_enabled and self._on_archive is not None:
+            self.archive_button = tk.Button(foot, text="Archiwum…", command=self.open_archive,
+                                            highlightbackground=C["panel"])
+            self.archive_button.pack(side=tk.RIGHT, padx=(0, 8))
+
+    def open_archive(self):
+        self._close()
+        if self._on_archive is not None:
+            self._on_archive()
 
     def _place_over(self, parent: tk.Misc) -> None:
         self.update_idletasks()

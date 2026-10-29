@@ -1,0 +1,11 @@
+{
+  "compatible": true,
+  "b1_commit": "5dafd1eec8d2aeb3f774917dba4a62391bd37a3c",
+  "b1_settings_sha256": "ccbff2eb0b5de12f6205369bb23935c791062f9198a3ba72c70bfaea87dade55",
+  "actual_p2_data": true,
+  "partial_progress_preserved": true,
+  "archive_and_receipt_preserved": true,
+  "replay_when_off_read_only": true,
+  "b1_addition_after_completed_backfill_catalogued": true,
+  "final_repeat_no_write": true
+}

@@ -1,0 +1,66 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_req_vcs_053_adopting_project_view_reads_existing_repository[reload] ___
+
+root = <tkinter.Frame object .!frame>
+world = <world.World object at 0x108ffe000>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-553/test_req_vcs_053_adopting_proj0')
+route = 'reload'
+
+    @pytest.mark.parametrize('route', ['reload', 'replay'])
+    def test_req_vcs_053_adopting_project_view_reads_existing_repository(root, world, tmp_path, route):
+        store, service, model = setup_trial(world, tmp_path)
+        window = MainWindow(root, model)
+        model.select('alpha')
+        world.worker.settle()
+        assert model.project_files() == []
+        if route == 'replay':
+            model.archive_command('archive', str(world.root.resolve()/'ghost'), 'A')
+        store.save(replace(store.load(), list_view='project'))
+        if route == 'replay':
+            model.archive_command('archive', str(world.root.resolve()/'ghost'), 'A')
+        else:
+            model.reload_archive_settings()
+        world.worker.settle()
+        assert model.list_view == window.list_view.get() == 'project'
+>       assert [entry.path for entry in model.project_files()] == ['README.md']
+E       AssertionError: assert [] == ['README.md']
+E         
+E         Right contains one more item: 'README.md'
+E         Use -v to get more diff
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:158: AssertionError
+___ test_req_vcs_053_adopting_project_view_reads_existing_repository[replay] ___
+
+root = <tkinter.Frame object .!frame2>
+world = <world.World object at 0x108fcf830>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-553/test_req_vcs_053_adopting_proj1')
+route = 'replay'
+
+    @pytest.mark.parametrize('route', ['reload', 'replay'])
+    def test_req_vcs_053_adopting_project_view_reads_existing_repository(root, world, tmp_path, route):
+        store, service, model = setup_trial(world, tmp_path)
+        window = MainWindow(root, model)
+        model.select('alpha')
+        world.worker.settle()
+        assert model.project_files() == []
+        if route == 'replay':
+            model.archive_command('archive', str(world.root.resolve()/'ghost'), 'A')
+        store.save(replace(store.load(), list_view='project'))
+        if route == 'replay':
+            model.archive_command('archive', str(world.root.resolve()/'ghost'), 'A')
+        else:
+            model.reload_archive_settings()
+        world.worker.settle()
+        assert model.list_view == window.list_view.get() == 'project'
+>       assert [entry.path for entry in model.project_files()] == ['README.md']
+E       AssertionError: assert [] == ['README.md']
+E         
+E         Right contains one more item: 'README.md'
+E         Use -v to get more diff
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:158: AssertionError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_adopting_project_view_reads_existing_repository[reload]
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_adopting_project_view_reads_existing_repository[replay]
+2 failed, 5 deselected in 0.57s

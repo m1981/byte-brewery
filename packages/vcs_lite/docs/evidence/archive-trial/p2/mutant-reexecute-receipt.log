@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_req_vcs_051_retry_does_not_undo_restore _________________
+
+case = (<vcs_lite.core.settings.SettingsStore object at 0x106d70d40>, <vcs_lite.core.archive.ArchiveService object at 0x1011d...te/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-551/test_req_vcs_051_retry_does_no0/repos'))
+
+    def test_req_vcs_051_retry_does_not_undo_restore(case):
+        store, service, root = case
+        expected = ready(case)
+        path = str(root/'alpha')
+        service.execute(expected, 'archive', path, 'A')
+        restored = service.execute(store.load(), 'restore', path, 'B')
+        historical = service.execute(restored.settings, 'archive', path, 'A')
+>       assert 'alpha' in historical.settings.repos
+E       assert 'alpha' in ('beta', 'ghost')
+E        +  where ('beta', 'ghost') = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-551/test_req_vcs_05...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-551/test_req_vcs_051_retry_does_no0/repos", "version": 1}}').repos
+E        +    where Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-551/test_req_vcs_05...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-551/test_req_vcs_051_retry_does_no0/repos", "version": 1}}') = ArchiveResult(settings=Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pyt...al/pytest-551/test_req_vcs_051_retry_does_no0/repos", "version": 1}}'), state='archived', generation=6, replayed=False).settings
+
+tests/core/test_archive_commands.py:274: AssertionError
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_commands.py::test_req_vcs_051_retry_does_not_undo_restore
+1 failed in 0.05s

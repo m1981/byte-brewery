@@ -1,0 +1,18 @@
+{
+  "reviewer": "p2_implementation_review",
+  "basis_head": "14da4fba1494ab0f11ea477e1e068762ed0ec639",
+  "sha256": {
+    "packages/vcs_lite/src/vcs_lite/core/archive.py": "63c3554afad499e127c37bc2a70fd90fba5251a9d85e76f4dbf3a24e02a74293",
+    "packages/vcs_lite/src/vcs_lite/core/settings.py": "48d1e0c2e21d997b98dd61171e73b7969be196566f77cd2850d95f1b7a1e4f3b",
+    "packages/vcs_lite/src/vcs_lite/app/model.py": "7500f69e0ed5425c26f40e04cbdf96687d43cf5372341870df474e9eb99ceaa8",
+    "packages/vcs_lite/src/vcs_lite/ui/archive_dialog.py": "01b1892a0c3d2dcce9b3f0974c5060ac3e3e2b62e04941daeca89affd5c3ecb7",
+    "packages/vcs_lite/src/vcs_lite/ui/main_window.py": "087f17d0a5ce52a69b02eb5667fff8177d8cd52fc7ba388bb992245ff39484e2",
+    "packages/vcs_lite/src/vcs_lite/ui/settings_dialog.py": "fce8666aed250156572802707ad2d7eec9a6b0c6b3d994ff10c0d3f879458e62",
+    "packages/vcs_lite/src/vcs_lite/ui/main.py": "796d519674ab3c4e8dbef87ffb0783f4001c83ffea283d970c6f07e1e91f69c9",
+    "packages/vcs_lite/tests/core/test_archive_commands.py": "b9a3dd5d5fee15a49d6943555d2017dadb08433c8ea6572012d0c5db718f7cb2",
+    "packages/vcs_lite/tests/ui/test_archive_dialog.py": "ef3a3088f604334dcadd771975c62a48ba1a44ab158b813330af05c00c290ab7",
+    "packages/vcs_lite/docs/SPEC.md": "bed07840e964f4ef16e516d627d56c649288d121517f75b85f68f4b73e9fd772",
+    "packages/vcs_lite/docs/DESIGN.md": "9241321db5d118777acc1b8dc4521c9e5ca92ebeebef8dd2184a079a5c798880",
+    "packages/vcs_lite/docs/PROBA-ARCHIWIZACJI.md": "4ce31fed9e2360e06f218887916b67ba3a8db4982e34c2928217508b62e8158f"
+  }
+}

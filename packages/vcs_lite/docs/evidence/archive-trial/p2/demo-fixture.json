@@ -1,0 +1,50 @@
+{
+  "scope": "isolated fixtures only; not production or user acceptance",
+  "cohorts": {
+    "pilot": {
+      "settings": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/pilot/settings.json",
+      "generation": 5,
+      "enabled": true,
+      "retired": true,
+      "active": [
+        "alpha",
+        "ghost"
+      ],
+      "archived": [
+        "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/repos/beta"
+      ],
+      "pending": [
+        {
+          "name": "beta",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/repos/beta"
+        },
+        {
+          "name": "ghost",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/repos/ghost"
+        }
+      ]
+    },
+    "control": {
+      "settings": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/control/settings.json",
+      "generation": 3,
+      "enabled": false,
+      "retired": true,
+      "active": [
+        "alpha",
+        "beta",
+        "ghost"
+      ],
+      "archived": [],
+      "pending": [
+        {
+          "name": "beta",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/repos/beta"
+        },
+        {
+          "name": "ghost",
+          "path": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/repos/ghost"
+        }
+      ]
+    }
+  }
+}

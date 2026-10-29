@@ -1,0 +1,18 @@
+{
+  "settings": "/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/pilot/settings.json",
+  "enabled": true,
+  "entry_exposed": true,
+  "manual_visual_acceptance": false,
+  "active": [
+    "alpha",
+    "ghost — niedostępne"
+  ],
+  "archived": [
+    "beta"
+  ],
+  "dialog_size": [
+    560,
+    380
+  ],
+  "buttons_within_window": true
+}

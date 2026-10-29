@@ -1,6 +1,6 @@
 """Entry point and composition root: settings, git, worker, model and the main window.
 
-Trace: DES-VCS-067, DES-VCS-070, DES-VCS-069, DES-VCS-062, REQ-VCS-104, DEC-VCS-112, DES-VCS-028, DES-VCS-029, DES-VCS-034, DES-VCS-036, DES-VCS-041, DES-VCS-055, REQ-VCS-033, REQ-VCS-103
+Trace: DES-VCS-086, REQ-VCS-053, DES-VCS-067, DES-VCS-070, DES-VCS-069, DES-VCS-062, REQ-VCS-104, DEC-VCS-112, DES-VCS-028, DES-VCS-029, DES-VCS-034, DES-VCS-036, DES-VCS-041, DES-VCS-055, REQ-VCS-033, REQ-VCS-103
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from vcs_lite.app.history import HistorySession
 from vcs_lite.app.model import AppModel
 from vcs_lite.app.search import SearchSession
 from vcs_lite.app.worker import Worker
+from vcs_lite.core.archive import ArchiveService
 from vcs_lite.core.gitcli import GitCli
 from vcs_lite.core.gitgrep import GitGrepSearcher
 from vcs_lite.core.gitlog import GitLog
@@ -46,7 +47,7 @@ def build(settings_path: Path) -> tuple[tk.Tk, AppModel, TkPump]:
     pump, git = TkPump(root, Worker()), GitCli()
     model = AppModel.from_settings(store.load(), git=git, worker=pump,
                                    confirm=lambda title, message: ask(root, title, message),
-                                   save_settings=store.save)
+                                   save_settings=store.save, archive_service=ArchiveService(store))
     search = SearchSession(GitGrepSearcher(git), pump, later=tk_later(root), repo=lambda: model.selected_path,
                            open_match=model.open_match)
     history = HistorySession(GitLog(git), pump, later=tk_later(root), model=model)

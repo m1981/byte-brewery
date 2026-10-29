@@ -1,0 +1,26 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_req_vcs_053_reload_synchronizes_history_height ______________
+
+root = <tkinter.Frame object .!frame>
+world = <world.World object at 0x10b5fa5a0>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-555/test_req_vcs_053_reload_synchr0')
+
+    def test_req_vcs_053_reload_synchronizes_history_height(root, world, tmp_path):
+        store, service, model = setup_trial(world, tmp_path)
+        window = MainWindow(root, model)
+        store.save(replace(store.load(), history_height=320))
+        model.reload_archive_settings()
+        assert model.history_height == 320
+>       assert int(window.split.panecget(window.history, 'height')) == 320
+E       AssertionError: assert 240 == 320
+E        +  where 240 = int(240)
+E        +    where 240 = panecget(<vcs_lite.ui.history_panel.HistoryPanel object .!frame.!mainwindow.!panedwindow.!historypanel>, 'height')
+E        +      where panecget = <tkinter.PanedWindow object .!frame.!mainwindow.!panedwindow>.panecget
+E        +        where <tkinter.PanedWindow object .!frame.!mainwindow.!panedwindow> = <vcs_lite.ui.main_window.MainWindow object .!frame.!mainwindow>.split
+E        +      and   <vcs_lite.ui.history_panel.HistoryPanel object .!frame.!mainwindow.!panedwindow.!historypanel> = <vcs_lite.ui.main_window.MainWindow object .!frame.!mainwindow>.history
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:167: AssertionError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_reload_synchronizes_history_height
+1 failed, 7 deselected in 0.42s

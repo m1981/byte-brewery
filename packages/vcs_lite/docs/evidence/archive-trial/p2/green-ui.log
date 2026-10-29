@@ -1,0 +1,35 @@
+..F..................................................................... [ 74%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+______________ test_req_vcs_053_reload_after_failure_and_flag_off ______________
+
+root = <tkinter.Frame object .!frame3>
+world = <world.World object at 0x107711b20>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-548/test_req_vcs_053_reload_after_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107710b60>
+
+    def test_req_vcs_053_reload_after_failure_and_flag_off(root, world, tmp_path, monkeypatch):
+        store, service, model = setup_trial(world, tmp_path)
+        window = MainWindow(root, model)
+        dialog = window.open_archive()
+        original = store._write_atomically
+        def fail(payload): raise OSError('disk full')
+        monkeypatch.setattr(store, '_write_atomically', fail)
+        dialog.active_list.selection_set(0)
+        dialog.archive_button.invoke()
+        assert model.repo_names == ['alpha', 'ghost']
+        pending_id = dialog.pending[2]
+        monkeypatch.setattr(store, '_write_atomically', original)
+        store.disable_archive_exposure(store.load())
+        dialog.retry_button.invoke()
+        assert dialog.pending[2] == pending_id
+>       assert 'wyłączona' in dialog.status.cget('text')
+E       AssertionError: assert 'wyłączona' in 'Nie potwierdzono operacji. Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.'
+E        +  where 'Nie potwierdzono operacji. Ustawienia zmieniły się. Użyj „Odśwież”, sprawdź stan i ponów zamiar.' = cget('text')
+E        +    where cget = <tkinter.Label object .!frame3.!mainwindow.!archivedialog.!label3>.cget
+E        +      where <tkinter.Label object .!frame3.!mainwindow.!archivedialog.!label3> = <vcs_lite.ui.archive_dialog.ArchiveDialog object .!frame3.!mainwindow.!archivedialog>.status
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_reload_after_failure_and_flag_off
+1 failed, 96 passed in 13.96s

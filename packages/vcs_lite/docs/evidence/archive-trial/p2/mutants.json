@@ -1,0 +1,19 @@
+{
+  "source_sha256": "63c3554afad499e127c37bc2a70fd90fba5251a9d85e76f4dbf3a24e02a74293",
+  "outcomes": [
+    {
+      "name": "reexecute-receipt",
+      "test": "test_req_vcs_051_retry_does_not_undo_restore",
+      "exit_code": 1,
+      "killed_by_behavior": true,
+      "mutant_sha256": "264e37506f5d71d4640ecd7e86bf2c8960fb2ce85c1371d724848df75bc155e5"
+    },
+    {
+      "name": "backfill-reactivates",
+      "test": "test_at_vcs_077_interrupted_batch_another_process_and_resume",
+      "exit_code": 1,
+      "killed_by_behavior": true,
+      "mutant_sha256": "7fc451c170f6ffa9857e4e0e97b47752f24caaf9129c2ecc1247c9e15bd648a4"
+    }
+  ]
+}

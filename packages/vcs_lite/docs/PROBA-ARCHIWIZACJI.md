@@ -1,6 +1,8 @@
 # Próba zmiany SDLC — rejestr i punkt wznowienia
 
-Zaktualizowano: 2026-10-29. Status: **P0/P1 wykonane; P2 w toku, kontrakt przed kodem. Pełna próba i odbiór U otwarte.**
+Zaktualizowano: 2026-10-29. Status: **P0/P1/P2 wykonane technicznie; następne P3/P4 i ocena całej próby. Odbiór U pozostaje otwarty.**
+
+**Bieżący punkt wznowienia:** wynik P2 i „Wnioski dla celu głównego” na końcu tego pliku. Zachowana B1: trial-archive-b1. Dostawa P2: lokalny tag trial-archive-p2 (tworzony wraz z końcowym commitem); 783 testy dokładnego indeksu passed, R bez blokerów. Historyczne „następne kroki” poniżej opisują chwilę ich zapisania i nie zastępują tego punktu.
 
 ## Zamiar i upoważnienie
 
@@ -158,6 +160,62 @@ Nie używać `uv run vcs-lite` do próby: instalacja edytowalna wskazuje orygina
 
 **Granica końca:** P2 pozostawia współistnienie kodu i flagę; P3/P4 oraz odbiór całej próby nie są wykonywane pod nazwą P2. Powstałe wnioski mają zasilić E3–E5; bez samoczynnej zmiany process.yaml.
 
-**Bieżący punkt wznowienia / A:** kontrakt i makieta przed kodem, R, commit specyfikacji, TDD P2. Dotychczasowe sekcje wyniku P1 pozostają historią i dowodami.
+**Historyczny punkt wznowienia przed kodem / A:** kontrakt i makieta, R, commit specyfikacji, TDD P2. Dotychczasowe sekcje wyniku P1 pozostają historią i dowodami.
 
 2026-10-29 / ARC-Z15: R p2_contract_review przed kodem wskazał brak jawnych prób retarget aliasu/rootdir i dodania wpisu przez B1 po zakończonym backfillu. Wyrocznie uzupełniono. Ponowne prepare ze świeżą rewizją jest no-op (nie resetuje flagi, katalogu ani receipts); stara rewizja odmawia. Dwa procesy uwzględniają legalną odmowę zajętego locka i retry. To doprecyzowanie istniejących wymagań, bez rozszerzania P2.
+
+2026-10-29 / ARC-Z16: specyfikacja P2 w commicie 14da4fb. RED API (brak modułu/metody) nie jest dowodem zachowania. Pierwsza implementacja bez obsługi replay: red-replay.log **3 failed / 25 passed**, ponieważ CAS odrzucał odczyt wykonanego polecenia. Dodano receipt przed CAS: core wraz ze starymi Settings **53 passed**. UI pierwsza integracja **96 passed / 1 failed**: test oczekiwał komunikatu off mimo wcześniejszej odmowy CAS. Zachowano log; poprawiono wyrocznię, aby sprawdzić odmowę stale, potem odświeżyć i sprawdzić off. Nie zmieniono kodu w celu ukrycia tej porażki. Niezależny przegląd implementacji rozpoczęty.
+
+2026-10-29 / ARC-Z17: rzeczywisty moduł SettingsStore z B1 5dafd1e na danych zapisanych przez P2: kompatybilny, zachowuje częściowy postęp/receipt/archive, po zakończeniu backfillu dodaje nowy wpis, który P2 kataloguje bez reaktywacji archiwum. To test magazynu B1 w subprocess, nie całego GUI B1. Dwa mutanty (reexecute receipt, backfill reactivates) wykryte asercjami. Recenzent R wykrył R-P2-01 (pusty Projekt po adopcji preferencji z innej instancji) i R-P2-02 (wysokość historii). RED 2+1 porażki zachowania, poprawki i niezależna weryfikacja R: 78 core/app + 22 UI passed, brak otwartych blokerów. A po poprawkach: 59 testów P2/trace passed. Status @confirmed AT075–078 dotyczy kryteriów wykonywanej próby z upoważnienia U, nie odbioru etapu/wyglądu.
+
+2026-10-29 / ARC-Z18: utworzono izolowane demo pilot/control (osobne pliki ustawień, wspólne wyłącznie testowe repo). Rzeczywiste composition root i okna uruchomione: pilot eksponuje archiwum, kontrola nie; przyciski mieszczą się w 560×380. Wyniki ui-smoke-*.json. Nie wykonywano subiektywnego odbioru wyglądu za U. Następny krok: pełna regresja kopii indeksu, przekazanie kontekstu, manifest i dostawa P2.
+
+## Wynik techniczny P2 i użycie demo — 2026-10-29
+
+**ARC-Z19:** pełna regresja dokładnego indeksu: **783 passed w 87,18 s**, bez skip. To 746 przypadków B1 i 37 nowych parametrów/przypadków P2. [Pełny log](evidence/archive-trial/p2/full-index.log), [R](evidence/archive-trial/p2/implementation-review.md), [B1 na rzeczywistych danych P2](evidence/archive-trial/p2/b1-actual-p2.json), [mutanty](evidence/archive-trial/p2/mutants.json). Część testów zaczęła od braku API, nie porażki zachowania; nie przypisujemy jej fikcyjnego RED. Istotne porażki zachowania: red-replay.log, red-review-project.log, red-review-height.log i oba mutanty.
+
+| Kryterium P2 | Dowód i granica |
+|---|---|
+| P2-01 | Prepare/repeat/stale, off, brak konfiguracji, malformed, obcy wpis, retarget wpisu/root, duplikat aliasu — test_archive_commands.py. Nie chronimy przed zmianą symlinka dokładnie w trakcie transakcji przez zewnętrznego administratora. |
+| P2-02 | Restart usługi, archive/restore alpha i nieobecnego ghost; rzeczywisty NoteStore w UI zachowuje bajty notatki. Pliki repo nie są kasowane. |
+| P2-03 | Utrata potwierdzenia, konflikt ID/payload, A→B→retry A, brak nowego zapisu; UI pokazuje bieżącą listę i historyczne potwierdzenie oddzielnie. |
+| P2-04 | Proces kończy się kodem 23 po pierwszej partii; drugi proces archiwizuje beta; stale batch odmawia; wznowienie nie przywraca beta. Zakończona migracja jest no-op. |
+| P2-05 | Awaria przed replace dla przygotowania/partii/polecenia: brak częściowego zapisu; flock odmawia zajętości, retry po zwolnieniu odczytuje receipt. Badamy konkretne harmonogramy, nie wszystkie przeploty. |
+| P2-06 | 8 prób nowego UI; retry z tym samym ID, nowy cel z nowym ID, reload, off w otwartym oknie, brak wejścia w kontroli; stare testy i niezależna recenzja integracji. |
+| P2-07 | Rzeczywisty moduł B1 z niezmiennego commita: preferencja, odmowa forget, zachowanie metadanych; dodanie nowego wpisu po zakończeniu backfillu. To nie wykonanie całej aplikacji B1. |
+| P2-08 | Dwa mutanty wykryte asercjami zachowania; kopie tymczasowe, kod dostawy bez mutantów. |
+
+**Demo lokalne:** `/Users/michal/PycharmProjects/iso-model-state/artifacts/archive-trial/p2-demo/`. Fixture zawiera repo alpha/beta, nieobecny ghost, notatkę alpha oraz osobne pliki pilot/control. Migracja jest celowo częściowa; pilot ma beta w archiwum. Kopia danych i receipts pozostają testowe. Wygenerowanie świeżego demo (katalog musi nie istnieć) i uruchomienie z katalogu worktree:
+
+```sh
+PYTHONPATH=packages/vcs_lite/src /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python packages/vcs_lite/docs/evidence/archive-trial/p2/make_demo.py /tmp/vcs-p2-demo-new
+PYTHONPATH=packages/vcs_lite/src /Users/michal/PycharmProjects/byte-brewery/.venv/bin/python -m vcs_lite.ui.main --settings /tmp/vcs-p2-demo-new/pilot/settings.json
+```
+
+W oknie: **Repozytoria… → Archiwum… → wybierz alpha → Archiwizuj → wybierz alpha w archiwum → Przywróć**. Po ponownym wyborze alpha notatka pozostaje. Dla `control/settings.json` nie ma wejścia Archiwum, a stare zapominanie po granicy odmawia. Do ręcznej oceny: czy nazwy/listy, komunikat odmowy i „Ponów” wyjaśniają wynik bez odczytu kodu; nie oznaczono tego jako zaakceptowanego przez U.
+
+„Ponów” zachowuje ID w pamięci otwartego dialogu. Zamknięcie dialogu lub aplikacji traci ten lokalny zamiar; trwałe receipts pozostają w JSON i można je odczytać usługą znając ID. Nie zbudowano trwałej kolejki poleceń UI ani automatycznego ponawiania po restarcie. „Odśwież” nie zastępuje pending nowym ID. Nowy cel/akcja tworzy nowe ID. Wyłączenie ekspozycji nie usuwa receipts ani nie cofa granicy polityki. W P2 receipts nie są przycinane; ich retencja i skala produkcyjna nie zostały sprawdzone.
+
+**Rollback:** zastosować instrukcję B1 powyżej, najpierw zakończyć nowe operacje i wyłączyć ekspozycję na świeżej migawce, zachować bieżące dane; kandydatem jest wyłącznie zachowane B1. `check_b1.py` powtarza test na danych produkowanych od nowa przez P2, w TemporaryDirectory. Nie traktować dawnego backupu jako zachowującego późniejsze dane. B0 nadal niedopuszczalne. Nie wykonywano rollbacku ani migracji na danych użytkownika.
+
+**Rozliczenie końca P2 / A:** wynik niezależnego odtworzenia kontekstu poniżej; manifest zgodności kodu/indeksu/recenzji w evidence/archive-trial/p2/manifest.json; dostawę utrwala lokalny tag trial-archive-p2. Techniczne sprawdzenia nie są odbiorem całej próby. **Następny przyrost po dostawie / A:** ograniczone P3/P4, potem ocena próby i powrót do pozostałego E3; bez kolejnego ogólnego frameworka. **U:** ocena użyteczności/wyglądu i uzgodnienie progów kosztu przed końcowym odbiorem; zgoda na P2 nie zastępuje tego odbioru.
+
+
+## Wnioski dla celu głównego i punkt wznowienia po P2
+
+**ARC-Z20 / próba przekazania kontekstu:** nowy R bez historii rozmowy otrzymał repo i punkt wejścia. Oczekiwania do pięciu pytań zapisano przed przekazaniem; [wyrocznia](evidence/archive-trial/p2/handoff-expectations.json), [obserwacja](evidence/archive-trial/p2/handoff-observation.json). R poprawnie odtworzył 5/5: cel, badany wariant, dowody/ograniczenia, zakres zgody, następny krok. Odczyt trwał 24 s czasu ściennego i objął 16 plików, w tym 4 z nadrzędnego repo. To nie pomiar aktywnej pracy człowieka. W chwili odczytu pełna regresja trwała; R słusznie nie nadał jej wyniku pass.
+
+**Wynik procesu jest mieszany.** Kontekst dało się odzyskać bez pytania U, ale R musiał rozstrzygnąć trzy niespójności: stary nagłówek „przed kodem”, opóźniony PLAN/STAN oraz dawną regułę autorstwa commitów. W jednej rundzie uporządkowano bieżący punkt wznowienia, oznaczono historię i zsynchronizowano mapę; reguła commitów otrzymała odnośnik do późniejszego istniejącego polecenia U. Nie wymyślono nowego zatwierdzenia. **5/5 nie oznacza spełnienia kryterium użyteczności ani oszczędności czasu U.**
+
+| Obserwacja | Praktyczny wniosek do projektu nadrzędnego |
+|---|---|
+| Replay ma historyczny wynik, a przywrócony obiekt ma bieżący stan active. | Przy późniejszym CLI rozdzielić identyfikację polecenia, dowód jego wykonania i aktualny stan. Zgoda nie jest bezterminową licencją na powtarzanie skutku. Nie zmieniamy teraz modelu v0.7. |
+| R znalazł regresje widoku Projekt i wysokości historii, choć testy archiwizacji przechodziły. | Lista wpływu obejmuje wszystkich konsumentów nowej migawki, także dotychczasowe preferencje/UI. Zielone testy nowej funkcji nie zastępują przeglądu wpływu. |
+| B1 zachowuje rzeczywiste dane P2; B0 pozostaje niedopuszczalne. | Dowód zgodności odnosić do konkretnego kodu i formatu danych; sam commit/tag lub backup nie potwierdza bezpiecznego powrotu. |
+| 16 plików i trzy niespójności przy odtwarzaniu pięciu odpowiedzi. | Przed kolejną próbą aktualizować jeden wskazany punkt wznowienia; mapa nadrzędna linkuje wynik, nie powiela całego statusu. To kandydat do sprawdzania spójności E5, nie powód do nowego etapu naprawczego. |
+
+**Koszt i granice:** ręcznie utrzymane dokumenty produktu w P2: SPEC, DESIGN, ACCEPTANCE.feature, rejestr PROBA, makieta HTML oraz korekta WSPOLPRACA; TRACE wygenerowany. Nadrzędne PLAN/STAN/dokument próby i wpis katalogu aktualizowane dla nawigacji. Surowe logi, manifesty, skrypty odtworzenia i dwie recenzje są dowodami, a nie kolejnymi dokumentami zamiaru. Ten narzut jest zauważalny; nie mamy podstaw twierdzić, że jest już optymalny. Nie wykonano pomiaru kosztu U ani porównania z pracą bez procesu. W P2 nie potrzebowano nowej decyzji U po poleceniu wykonania.
+
+**ARC-DA11 / decyzja agenta:** wnioski przekazać do już zaplanowanych E3–E5 i zakończyć próbę po P3/P4 oraz jednej rundzie korekt, bez tworzenia N4, systemu śledzenia dla samej próby czy kolejnego API. Powód: archiwizacja jest narzędziem badania kontroli zmian, a nie nowym celem projektu.
+
+**Otwarte:** A — P3/P4: pełne przełączenie testowych kohort, uzgodnienie poleceń w toku i usunięcie zbędnego przejściowego kodu/flagi z testami i R; potem zbiorczy wynik również z ograniczeniami. U — ocena wyglądu/użyteczności i progi narzutu przed ich użyciem jako bramki; odbiór całej próby pozostaje osobny. A — po próbie powrót do pozostałego E3, potem E4/E5 zgodnie z nadrzędnym PLAN. N1–N3 nie uzyskały odbioru przez samo wykonanie P2.

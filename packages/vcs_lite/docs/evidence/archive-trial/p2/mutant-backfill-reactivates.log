@@ -1,0 +1,29 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_at_vcs_077_interrupted_batch_another_process_and_resume _________
+
+case = (<vcs_lite.core.settings.SettingsStore object at 0x10b870c80>, <vcs_lite.core.archive.ArchiveService object at 0x10b87...te/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-552/test_at_vcs_077_interrupted_ba0/repos'))
+
+    def test_at_vcs_077_interrupted_batch_another_process_and_resume(case):
+        store, service, root = case
+        ready(case)
+        process = child(store, 'a.migrate_batch(s.load(), 1)\nos._exit(23)')
+        assert process.returncode == 23, process.stderr
+        stale = store.load()
+        assert len(metadata(stale)['entries']) == 1
+        process = child(store, f'a.execute(s.load(), "archive", {str(root/"beta")!r}, "A")')
+        assert process.returncode == 0, process.stderr
+        raw = store.path.read_bytes()
+        with pytest.raises(SettingsError): service.migrate_batch(stale, 1)
+        assert store.path.read_bytes() == raw
+        while metadata(store.load())['pending']:
+            service.migrate_batch(store.load(), 1)
+        current = store.load()
+>       assert 'beta' not in current.repos
+E       assert 'beta' not in ('alpha', 'ghost', 'beta')
+E        +  where ('alpha', 'ghost', 'beta') = Settings(rootdir='/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-552/test_at_vcs_077...4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-552/test_at_vcs_077_interrupted_ba0/repos", "version": 1}}').repos
+
+tests/core/test_archive_commands.py:216: AssertionError
+=========================== short test summary info ============================
+FAILED tests/core/test_archive_commands.py::test_at_vcs_077_interrupted_batch_another_process_and_resume
+1 failed in 0.13s

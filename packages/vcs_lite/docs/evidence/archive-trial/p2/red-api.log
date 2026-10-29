@@ -1,0 +1,312 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEE                                             [100%]
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_at_vcs_075_prepare_cohorts_and_repeat _________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_at_vcs_075_prepare_cohort0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+___ ERROR at setup of test_at_vcs_076_restart_restore_missing_repo_and_note ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_at_vcs_076_restart_restor0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+___ ERROR at setup of test_req_vcs_051_lost_ack_and_old_retry_after_restore ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_051_lost_ack_and_0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_ ERROR at setup of test_req_vcs_050_invalid_commands_preserve_bytes[outside] __
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_invalid_comma0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_ ERROR at setup of test_req_vcs_050_invalid_commands_preserve_bytes[relative] _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_invalid_comma1')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_ ERROR at setup of test_req_vcs_050_invalid_commands_preserve_bytes[unknown] __
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_invalid_comma2')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_ ERROR at setup of test_req_vcs_050_invalid_commands_preserve_bytes[empty_id] _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_invalid_comma3')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+__ ERROR at setup of test_req_vcs_050_invalid_commands_preserve_bytes[action] __
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_invalid_comma4')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+__ ERROR at setup of test_req_vcs_050_invalid_commands_preserve_bytes[stale] ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_invalid_comma5')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_______ ERROR at setup of test_req_vcs_050_unprepared_and_missing_refuse _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_unprepared_an0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+______ ERROR at setup of test_req_vcs_050_malformed_fails_closed[version] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_malformed_fai0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+______ ERROR at setup of test_req_vcs_050_malformed_fails_closed[pending] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_malformed_fai1')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+______ ERROR at setup of test_req_vcs_050_malformed_fails_closed[entries] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_malformed_fai2')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_____ ERROR at setup of test_req_vcs_050_malformed_fails_closed[receipts] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_malformed_fai3')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_______ ERROR at setup of test_req_vcs_050_malformed_fails_closed[root] ________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_malformed_fai4')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+____ ERROR at setup of test_req_vcs_050_malformed_fails_closed[missing_key] ____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_malformed_fai5')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_______ ERROR at setup of test_req_vcs_050_retarget_alias_refuses[entry] _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_retarget_alia0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_______ ERROR at setup of test_req_vcs_050_retarget_alias_refuses[root] ________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_retarget_alia1')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_____ ERROR at setup of test_req_vcs_050_duplicate_alias_identity_refuses ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_050_duplicate_ali0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_ ERROR at setup of test_at_vcs_077_interrupted_batch_another_process_and_resume _
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_at_vcs_077_interrupted_ba0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_____ ERROR at setup of test_req_vcs_052_failed_replace_is_atomic[command] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_052_failed_replac0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+______ ERROR at setup of test_req_vcs_052_failed_replace_is_atomic[batch] ______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_052_failed_replac1')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_____ ERROR at setup of test_req_vcs_052_failed_replace_is_atomic[prepare] _____
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_052_failed_replac2')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+______ ERROR at setup of test_req_vcs_051_process_lock_and_same_id_retry _______
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_051_process_lock_0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+__________ ERROR at setup of test_req_vcs_052_invalid_batch_limit[0] ___________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_052_invalid_batch0')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+__________ ERROR at setup of test_req_vcs_052_invalid_batch_limit[-1] __________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_052_invalid_batch1')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_________ ERROR at setup of test_req_vcs_052_invalid_batch_limit[True] _________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_052_invalid_batch2')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+_________ ERROR at setup of test_req_vcs_052_invalid_batch_limit[1.2] __________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-544/test_req_vcs_052_invalid_batch3')
+
+    @pytest.fixture
+    def case(tmp_path):
+>       from vcs_lite.core.archive import ArchiveService
+E       ModuleNotFoundError: No module named 'vcs_lite.core.archive'
+
+packages/vcs_lite/tests/core/test_archive_commands.py:16: ModuleNotFoundError
+=========================== short test summary info ============================
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_at_vcs_075_prepare_cohorts_and_repeat
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_at_vcs_076_restart_restore_missing_repo_and_note
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_051_lost_ack_and_old_retry_after_restore
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_invalid_commands_preserve_bytes[outside]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_invalid_commands_preserve_bytes[relative]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_invalid_commands_preserve_bytes[unknown]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_invalid_commands_preserve_bytes[empty_id]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_invalid_commands_preserve_bytes[action]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_invalid_commands_preserve_bytes[stale]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_unprepared_and_missing_refuse
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_malformed_fails_closed[version]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_malformed_fails_closed[pending]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_malformed_fails_closed[entries]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_malformed_fails_closed[receipts]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_malformed_fails_closed[root]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_malformed_fails_closed[missing_key]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_retarget_alias_refuses[entry]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_retarget_alias_refuses[root]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_050_duplicate_alias_identity_refuses
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_at_vcs_077_interrupted_batch_another_process_and_resume
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_052_failed_replace_is_atomic[command]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_052_failed_replace_is_atomic[batch]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_052_failed_replace_is_atomic[prepare]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_051_process_lock_and_same_id_retry
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_052_invalid_batch_limit[0]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_052_invalid_batch_limit[-1]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_052_invalid_batch_limit[True]
+ERROR packages/vcs_lite/tests/core/test_archive_commands.py::test_req_vcs_052_invalid_batch_limit[1.2]
+28 errors in 0.17s

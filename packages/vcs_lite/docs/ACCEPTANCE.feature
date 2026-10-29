@@ -652,28 +652,28 @@ Feature: Lekki panel VCS dla kilku repozytoriów
     And stary callback nie odświeża innego widoku ani nie uruchamia kolejnej operacji
 
 
-  @AT_VCS_075 @proposal @REQ_VCS_050 @VER_VCS_027
+  @AT_VCS_075 @confirmed @REQ_VCS_050 @VER_VCS_027
   Scenario: Wpis wraca z archiwum z tą samą tożsamością
     Given przygotowany pilot z włączoną ekspozycją i notatką repo
     When wpis jest archiwizowany i przywracany
     Then znika i wraca na listę obserwowanych bez zmiany ścieżki i notatki
     And obca ścieżka i stare wejście zapominania otrzymują odmowę
 
-  @AT_VCS_076 @proposal @REQ_VCS_051 @VER_VCS_027
+  @AT_VCS_076 @confirmed @REQ_VCS_051 @VER_VCS_027
   Scenario: Ponowienie po utracie potwierdzenia nie cofa późniejszej operacji
     Given archiwizacja A została zapisana, ale potwierdzenie nie dotarło
     When wykonano przywrócenie B i ponowiono A
     Then wpis pozostaje aktywny, a wynik A jest historyczny
     And użycie ID A dla innego działania lub wpisu jest odrzucone
 
-  @AT_VCS_077 @proposal @REQ_VCS_052 @VER_VCS_027
+  @AT_VCS_077 @confirmed @REQ_VCS_052 @VER_VCS_027
   Scenario: Wznowienie migracji nie nadpisuje nowszej archiwizacji
     Given migracja katalogu została przerwana po pierwszej partii
     When inna instancja archiwizuje wpis i migracja jest wznowiona
     Then postęp i dane pozostają spójne, a wpis pozostaje archiwalny
     And kod B1 zachowuje dane rzeczywiście zapisane przez P2
 
-  @AT_VCS_078 @proposal @REQ_VCS_053 @VER_VCS_027
+  @AT_VCS_078 @confirmed @REQ_VCS_053 @VER_VCS_027
   Scenario: Kontrolowana ekspozycja i jawne ponowienie w oknie
     Given pilot ma ekspozycję włączoną, a kontrolny plik wyłączoną
     When użytkownik otwiera archiwum, wykonuje operację i ponawia niepotwierdzoną

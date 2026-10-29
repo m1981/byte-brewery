@@ -223,14 +223,17 @@ class SettingsStore:
                         protected.append("archive_enabled")
                     if any(getattr(current, key) != getattr(candidate, key) for key in protected):
                         raise SettingsError("Zwykły zapis nie zmienia metadanych archiwum ani polityki. Użyj właściwej operacji zgodnego wydania.")
-                candidate = replace(candidate, generation=current.generation + 1)
-                payload = json.dumps(candidate.to_dict(), ensure_ascii=False, indent=2, allow_nan=False)
-                # Compute the result before the commit point; only non-raising cleanup follows replace.
-                result = replace(candidate, revision=self._revision(payload.encode("utf-8")))
-                self._write_atomically(payload)
-                return result
+                return self._write_snapshot(current, candidate)
         except (OSError, ValueError, TypeError) as exc:
             raise SettingsError(f"Nie można zapisać ustawień {self.path}: {exc}") from exc
+
+    def _write_snapshot(self, current: Settings, candidate: Settings) -> Settings:
+        """Internal publisher; caller holds _locked and has checked the operation's contract."""
+        candidate = replace(Settings.from_dict(candidate.to_dict()), generation=current.generation + 1)
+        payload = json.dumps(candidate.to_dict(), ensure_ascii=False, indent=2, allow_nan=False)
+        result = replace(candidate, revision=self._revision(payload.encode("utf-8")))
+        self._write_atomically(payload)
+        return result
 
     def _write_atomically(self, payload: str) -> None:
         fd, tmp = tempfile.mkstemp(dir=self.path.parent, prefix=".settings-", suffix=".tmp")

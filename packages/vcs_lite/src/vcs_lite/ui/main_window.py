@@ -1,6 +1,6 @@
 """Main window E-01 after the reference: toolbar, repositories, files, commit panel, status bar.
 
-Trace: DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-071, REQ-VCS-041, DES-VCS-069, REQ-VCS-036, DEC-VCS-118, DES-VCS-063, REQ-VCS-035, DES-VCS-018, DES-VCS-057, REQ-VCS-033, DEC-VCS-097, REQ-VCS-015, DEC-VCS-059, DES-VCS-022, DES-VCS-024, DES-VCS-026, DES-VCS-045, DES-VCS-042, DES-VCS-043, REQ-VCS-002, REQ-VCS-021, REQ-VCS-022, REQ-VCS-025, REQ-VCS-027, REQ-VCS-031, REQ-VCS-032, DES-VCS-051, DEC-VCS-064, DEC-VCS-083, DEC-VCS-102, DEC-VCS-106, DEC-VCS-107, DEC-VCS-091, DEC-VCS-092, DEC-VCS-068, E-01, E-02
+Trace: DES-VCS-086, REQ-VCS-053, DES-VCS-083, REQ-VCS-049, DES-VCS-078, REQ-VCS-045, DES-VCS-071, REQ-VCS-041, DES-VCS-069, REQ-VCS-036, DEC-VCS-118, DES-VCS-063, REQ-VCS-035, DES-VCS-018, DES-VCS-057, REQ-VCS-033, DEC-VCS-097, REQ-VCS-015, DEC-VCS-059, DES-VCS-022, DES-VCS-024, DES-VCS-026, DES-VCS-045, DES-VCS-042, DES-VCS-043, REQ-VCS-002, REQ-VCS-021, REQ-VCS-022, REQ-VCS-025, REQ-VCS-027, REQ-VCS-031, REQ-VCS-032, DES-VCS-051, DEC-VCS-064, DEC-VCS-083, DEC-VCS-102, DEC-VCS-106, DEC-VCS-107, DEC-VCS-091, DEC-VCS-092, DEC-VCS-068, E-01, E-02
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from vcs_lite.ui.history_panel import HistoryPanel
 from vcs_lite.ui.keys import DoubleShift
 from vcs_lite.ui.search_dialog import SearchDialog
 from vcs_lite.ui.settings_dialog import RepoDialog
+from vcs_lite.ui.archive_dialog import ArchiveDialog
 from vcs_lite.ui.sidebar import RepoSidebar
 from vcs_lite.ui.widgets import Pill, SegmentedControl, Tooltip, kbd, rounded_rect
 
@@ -69,6 +70,8 @@ class MainWindow(tk.Frame):
         self._busy_phase = 0
         self._shown_repo: str | None = None
         self.settings_dialog: RepoDialog | None = None
+        self.archive_dialog: ArchiveDialog | None = None
+        self._shown_history_height = model.history_height
         self._placeholder = False
         self._away = False                     # the focus left the app (DEC-VCS-059)
         self._focus_after: str | None = None   # pending refresh after coming back
@@ -508,10 +511,22 @@ class MainWindow(tk.Frame):
 
     def open_settings(self) -> RepoDialog:
         if self.settings_dialog is None:
-            self.settings_dialog = RepoDialog(self, self.model, on_close=self._settings_closed)
+            self.settings_dialog = RepoDialog(self, self.model, on_close=self._settings_closed, on_archive=self.open_archive)
         else:
             self.settings_dialog.lift()
         return self.settings_dialog
+
+    def open_archive(self) -> ArchiveDialog:
+        if self.settings_dialog is not None:
+            self.settings_dialog.cancel()
+        if self.archive_dialog is None:
+            self.archive_dialog = ArchiveDialog(self, self.model, on_close=self._archive_closed)
+        else:
+            self.archive_dialog.lift()
+        return self.archive_dialog
+
+    def _archive_closed(self) -> None:
+        self.archive_dialog = None
 
     def _settings_closed(self) -> None:
         self.settings_dialog = None
@@ -525,6 +540,12 @@ class MainWindow(tk.Frame):
     # ---------- drawing the model ----------
 
     def render(self) -> None:
+        if self.model.history_height != self._shown_history_height:
+            self.split.paneconfigure(self.history, height=self.model.history_height)
+            self._shown_history_height = self.model.history_height
+        self.view_switch.set(self.model.list_view)
+        self.list_view.set(self.model.list_view)
+        self.markdown_theme.set(self.model.markdown_theme)
         self.notes.select_repo(self.model.selected_path)
         self.winfo_toplevel().title(self.model.window_title)
         self._render_toolbar()

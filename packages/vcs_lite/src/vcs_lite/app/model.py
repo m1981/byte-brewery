@@ -1,6 +1,6 @@
 """State and rules of the main window, without Tk: repository list, files, drafts, buttons, operations.
 
-Trace: DES-VCS-083, REQ-VCS-049, DES-VCS-073, REQ-VCS-042, REQ-VCS-043, DES-VCS-067, DES-VCS-069, REQ-VCS-036, DES-VCS-068, DES-VCS-063, REQ-VCS-035, DES-VCS-016, DES-VCS-046, DES-VCS-055, DES-VCS-056, DES-VCS-060, REQ-VCS-033, REQ-VCS-034, DEC-VCS-095, DEC-VCS-098, DEC-VCS-100, DEC-VCS-106, REQ-VCS-027, REQ-VCS-029, REQ-VCS-030, DES-VCS-048, REQ-VCS-031, DES-VCS-049, REQ-VCS-032, DES-VCS-050, DES-VCS-018, DES-VCS-021, DES-VCS-043, DES-VCS-045, DES-VCS-026, DES-VCS-036, DES-VCS-038, REQ-VCS-002, REQ-VCS-009, REQ-VCS-010, REQ-VCS-011, REQ-VCS-012, REQ-VCS-013, REQ-VCS-015, REQ-VCS-016, REQ-VCS-018, REQ-VCS-019, REQ-VCS-020, REQ-VCS-021, REQ-VCS-022, REQ-VCS-023, REQ-VCS-024, REQ-VCS-025, REQ-VCS-026, REQ-VCS-001, S-VCS-01, E-02
+Trace: DES-VCS-086, REQ-VCS-053, DES-VCS-083, REQ-VCS-049, DES-VCS-073, REQ-VCS-042, REQ-VCS-043, DES-VCS-067, DES-VCS-069, REQ-VCS-036, DES-VCS-068, DES-VCS-063, REQ-VCS-035, DES-VCS-016, DES-VCS-046, DES-VCS-055, DES-VCS-056, DES-VCS-060, REQ-VCS-033, REQ-VCS-034, DEC-VCS-095, DEC-VCS-098, DEC-VCS-100, DEC-VCS-106, REQ-VCS-027, REQ-VCS-029, REQ-VCS-030, DES-VCS-048, REQ-VCS-031, DES-VCS-049, REQ-VCS-032, DES-VCS-050, DES-VCS-018, DES-VCS-021, DES-VCS-043, DES-VCS-045, DES-VCS-026, DES-VCS-036, DES-VCS-038, REQ-VCS-002, REQ-VCS-009, REQ-VCS-010, REQ-VCS-011, REQ-VCS-012, REQ-VCS-013, REQ-VCS-015, REQ-VCS-016, REQ-VCS-018, REQ-VCS-019, REQ-VCS-020, REQ-VCS-021, REQ-VCS-022, REQ-VCS-023, REQ-VCS-024, REQ-VCS-025, REQ-VCS-026, REQ-VCS-001, S-VCS-01, E-02
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ from datetime import datetime
 from enum import Enum
 from pathlib import Path
 
+from vcs_lite.core.archive import ArchiveService, ArchiveResult
 from vcs_lite.app.opening import PageOpener
 from vcs_lite.app.worker import Executor, Outcome
 from vcs_lite.core import pagekit
@@ -131,6 +132,7 @@ REFRESH_FAILED = "Odświeżanie nie powiodło się"
 
 class AppModel:
     def __init__(self, settings: Settings, *, git: GitCli, worker: Executor, confirm: Callable[[str, str], bool],
+                 archive_service: ArchiveService | None = None,
                  clock: Callable[[], datetime] = datetime.now,
                  save_settings: Callable[[Settings], Settings | None] = lambda settings: None,
                  diff_tool: ExternalDiffTool | None = None, markdown_tool: ExternalDiffTool | None = None,
@@ -142,6 +144,7 @@ class AppModel:
         `external_tool` is the optional command-line plugin (DEC-VCS-106); `browser` shows images and PDFs."""
         self._settings = settings
         self._save_settings = save_settings
+        self._archive_service = archive_service
         self._clock = clock
         self._git = git
         self._worker = worker
@@ -160,10 +163,11 @@ class AppModel:
 
     @classmethod
     def from_settings(cls, settings: Settings, *, git: GitCli, worker: Executor, confirm: Callable[[str, str], bool],
-                      save_settings: Callable[[Settings], Settings | None] = lambda settings: None) -> AppModel:
+                      save_settings: Callable[[Settings], Settings | None] = lambda settings: None,
+                      archive_service: ArchiveService | None = None) -> AppModel:
         external = CommandTemplateDiffTool(settings.external_diff_tool) if settings.external_diff_tool else None
         return cls(settings, git=git, worker=worker, confirm=confirm, save_settings=save_settings,
-                   external_tool=external)
+                   external_tool=external, archive_service=archive_service)
 
     def _page_theme(self) -> str:
         """Read at every opening, so a change in the menu applies to the next page (DEC-VCS-083)."""
@@ -194,6 +198,7 @@ class AppModel:
             found = scan_rootdir(self._settings.root_path)
         except SettingsError as exc:
             return [], str(exc)
+        found = [name for name in found if str(self._settings.repo_path(name).resolve()) not in self._settings.archived_repos]
         chosen = set(self._settings.repos)
         choices = [RepoChoice(name, name in chosen) for name in found]
         choices += [RepoChoice(name, True, missing=True) for name in self._settings.repos if name not in found]
@@ -204,14 +209,45 @@ class AppModel:
         candidate = replace(self._settings, repos=tuple(names))
         guard_legacy_choice(self._settings, candidate)
         self._persist_settings(candidate)
+        self._adopt_settings(self._settings)
+
+    def _adopt_settings(self, settings: Settings) -> None:
+        previous_view = self._settings.list_view
         old = self._repos
-        self._repos = {name: old.get(name) or RepoView(name, self._settings.repo_path(name)) for name in names}
+        self._settings = settings
+        self._repos = {}
+        for name in settings.repos:
+            path = settings.repo_path(name)
+            previous = old.get(name)
+            self._repos[name] = previous if previous and previous.path == path else RepoView(name, path)
         if self.selected not in self._repos:
             self.selected = None
         self._changed()
-        for name in names:
-            if name not in old:
+        for name, view in self._repos.items():
+            if (old.get(name) is not view or
+                    (name == self.selected and previous_view != "project" and settings.list_view == "project")):
                 self.refresh(name)
+
+    @property
+    def archive_enabled(self) -> bool:
+        return self._archive_service is not None and self._settings.archive_enabled
+
+    def archive_rows(self):
+        if self._archive_service is None:
+            raise SettingsError('To uruchomienie nie obsługuje archiwum.')
+        return self._archive_service.rows(self._settings)
+
+    def archive_command(self, action: str, path: str, command_id: str) -> ArchiveResult:
+        if self._archive_service is None:
+            raise SettingsError('To uruchomienie nie obsługuje archiwum.')
+        result = self._archive_service.execute(self._settings, action, path, command_id)
+        self._adopt_settings(result.settings)
+        return result
+
+    def reload_archive_settings(self) -> None:
+        if self._archive_service is None:
+            raise SettingsError('To uruchomienie nie obsługuje archiwum.')
+        self._adopt_settings(self._archive_service.load())
 
     # ---------- folder view (REQ-VCS-025) ----------
 

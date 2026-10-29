@@ -1,0 +1,157 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_at_vcs_078_archive_restore_lists_note_and_legacy_guard __________
+
+root = <tkinter.Frame object .!frame>
+world = <world.World object at 0x10ad2e210>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_at_vcs_078_archive_restor0')
+
+    def test_at_vcs_078_archive_restore_lists_note_and_legacy_guard(root, world, tmp_path):
+>       store, service, model = setup_trial(world, tmp_path)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <world.World object at 0x10ad2e210>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_at_vcs_078_archive_restor0')
+enabled = True
+
+    def setup_trial(world, tmp_path, enabled=True):
+        world.repo('alpha')
+        store = SettingsStore(tmp_path / 'config' / 'settings.json')
+        store.save(replace(store.load(), rootdir=str(world.root.resolve()), repos=('alpha', 'ghost')))
+        service = ArchiveService(store)
+        prepared = service.prepare(store.load())
+        if enabled: service.enable(prepared)
+>       model = AppModel.from_settings(store.load(), git=world.git, worker=world.worker,
+                                      confirm=lambda *args: True, save_settings=store.save, archive_service=service)
+E       TypeError: AppModel.from_settings() got an unexpected keyword argument 'archive_service'
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:19: TypeError
+_________ test_req_vcs_053_lost_ack_retry_same_id_reads_current_state __________
+
+root = <tkinter.Frame object .!frame2>
+world = <world.World object at 0x10ad195b0>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_lost_ack_retr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b20e3c0>
+
+    def test_req_vcs_053_lost_ack_retry_same_id_reads_current_state(root, world, tmp_path, monkeypatch):
+>       store, service, model = setup_trial(world, tmp_path)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <world.World object at 0x10ad195b0>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_lost_ack_retr0')
+enabled = True
+
+    def setup_trial(world, tmp_path, enabled=True):
+        world.repo('alpha')
+        store = SettingsStore(tmp_path / 'config' / 'settings.json')
+        store.save(replace(store.load(), rootdir=str(world.root.resolve()), repos=('alpha', 'ghost')))
+        service = ArchiveService(store)
+        prepared = service.prepare(store.load())
+        if enabled: service.enable(prepared)
+>       model = AppModel.from_settings(store.load(), git=world.git, worker=world.worker,
+                                      confirm=lambda *args: True, save_settings=store.save, archive_service=service)
+E       TypeError: AppModel.from_settings() got an unexpected keyword argument 'archive_service'
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:19: TypeError
+______________ test_req_vcs_053_reload_after_failure_and_flag_off ______________
+
+root = <tkinter.Frame object .!frame3>
+world = <world.World object at 0x10b20d5b0>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_reload_after_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b20d400>
+
+    def test_req_vcs_053_reload_after_failure_and_flag_off(root, world, tmp_path, monkeypatch):
+>       store, service, model = setup_trial(world, tmp_path)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <world.World object at 0x10b20d5b0>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_reload_after_0')
+enabled = True
+
+    def setup_trial(world, tmp_path, enabled=True):
+        world.repo('alpha')
+        store = SettingsStore(tmp_path / 'config' / 'settings.json')
+        store.save(replace(store.load(), rootdir=str(world.root.resolve()), repos=('alpha', 'ghost')))
+        service = ArchiveService(store)
+        prepared = service.prepare(store.load())
+        if enabled: service.enable(prepared)
+>       model = AppModel.from_settings(store.load(), git=world.git, worker=world.worker,
+                                      confirm=lambda *args: True, save_settings=store.save, archive_service=service)
+E       TypeError: AppModel.from_settings() got an unexpected keyword argument 'archive_service'
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:19: TypeError
+________________ test_req_vcs_053_control_has_no_archive_entry _________________
+
+root = <tkinter.Frame object .!frame4>
+world = <world.World object at 0x10b20e630>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_control_has_n0')
+
+    def test_req_vcs_053_control_has_no_archive_entry(root, world, tmp_path):
+>       store, service, model = setup_trial(world, tmp_path, enabled=False)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <world.World object at 0x10b20e630>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_control_has_n0')
+enabled = False
+
+    def setup_trial(world, tmp_path, enabled=True):
+        world.repo('alpha')
+        store = SettingsStore(tmp_path / 'config' / 'settings.json')
+        store.save(replace(store.load(), rootdir=str(world.root.resolve()), repos=('alpha', 'ghost')))
+        service = ArchiveService(store)
+        prepared = service.prepare(store.load())
+        if enabled: service.enable(prepared)
+>       model = AppModel.from_settings(store.load(), git=world.git, worker=world.worker,
+                                      confirm=lambda *args: True, save_settings=store.save, archive_service=service)
+E       TypeError: AppModel.from_settings() got an unexpected keyword argument 'archive_service'
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:19: TypeError
+_________________ test_req_vcs_053_changed_target_gets_new_id __________________
+
+root = <tkinter.Frame object .!frame5>
+world = <world.World object at 0x10b20ec30>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_changed_targe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b20d0d0>
+
+    def test_req_vcs_053_changed_target_gets_new_id(root, world, tmp_path, monkeypatch):
+>       store, service, model = setup_trial(world, tmp_path)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <world.World object at 0x10b20ec30>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-547/test_req_vcs_053_changed_targe0')
+enabled = True
+
+    def setup_trial(world, tmp_path, enabled=True):
+        world.repo('alpha')
+        store = SettingsStore(tmp_path / 'config' / 'settings.json')
+        store.save(replace(store.load(), rootdir=str(world.root.resolve()), repos=('alpha', 'ghost')))
+        service = ArchiveService(store)
+        prepared = service.prepare(store.load())
+        if enabled: service.enable(prepared)
+>       model = AppModel.from_settings(store.load(), git=world.git, worker=world.worker,
+                                      confirm=lambda *args: True, save_settings=store.save, archive_service=service)
+E       TypeError: AppModel.from_settings() got an unexpected keyword argument 'archive_service'
+
+packages/vcs_lite/tests/ui/test_archive_dialog.py:19: TypeError
+=========================== short test summary info ============================
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_at_vcs_078_archive_restore_lists_note_and_legacy_guard
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_lost_ack_retry_same_id_reads_current_state
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_reload_after_failure_and_flag_off
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_control_has_no_archive_entry
+FAILED packages/vcs_lite/tests/ui/test_archive_dialog.py::test_req_vcs_053_changed_target_gets_new_id
+5 failed in 1.08s

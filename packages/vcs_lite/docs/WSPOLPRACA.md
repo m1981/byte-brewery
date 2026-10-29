@@ -28,6 +28,6 @@ Wspólny język rozmów, makiet i kodu: [SLOWNIK.md](SLOWNIK.md). Dla paneli uż
 
 ## Bez zmian
 
-- Język polski; commity i pushe robi użytkownik, agent o nie nie pyta.
+- Język polski. Historyczna reguła: commity i pushe robi użytkownik. **Aktualizacja wynikająca z późniejszego polecenia U z 2026-10-26**, przytoczonego w [PROMPT-STARTOWY.md](PROMPT-STARTOWY.md): „rob commity po kazdym logicznym przyroscie” — agent wykonuje lokalne commity wskazanych plików po sprawdzeniu indeksu; push pozostaje po stronie U albo wymaga wyraźnego polecenia. W gałęzi próby zakres doprecyzowuje [PROBA-ARCHIWIZACJI.md](PROBA-ARCHIWIZACJI.md), „Zamiar i upoważnienie”. Korekta nawigacji 2026-10-29 nie jest nowym upoważnieniem.
 - TDD, nazwy testów od ID, linia `Trace:` w modułach.
 - Zrzuty robi użytkownik; agent uruchamia okno i porównuje zrzut ze wzorcem.
