@@ -212,7 +212,7 @@ flowchart TB
 | DES-VCS-084 | REQ-VCS-211 w `oracle_rules.tests_without_oracle(sources: Mapping[str, str]) -> list[str]`, gdzie klucz to ścieżka pliku w `tests/`, a wartość jego tekst. Funkcja ma wyrocznię, gdy jej ciało zawiera `assert`, wywołanie `raises`, `warns` albo `fail` (także jako `pytest.raises` i w `with`), albo wywołanie funkcji o nazwie, która ma wyrocznię. Zbiór funkcji z wyrocznią liczony jest do punktu stałego po wszystkich funkcjach z `tests/` (testy, `conftest.py`, `world.py`, moduły pomocnicze). Decyzja agenta: dopasowanie po nazwie, nie po imporcie; możliwe fałszywe uznanie przy dwóch funkcjach o tej samej nazwie jest akceptowane, bo reguła ma wyłapywać testy bez żadnego sprawdzenia. Zgłaszane są tylko funkcje `test_…`. | REQ-VCS-211 |
 | DES-VCS-085 | REQ-VCS-209 w `doc_links.check(files, texts, start, exceptions) -> DocReport(errors, warnings)`. `files`: ścieżki względem `docs/`, w kopii roboczej z `git ls-files docs`, a poza repozytorium (kopia indeksu) wszystkie pliki katalogu. `texts`: treść plików `.md` i `.html`. Odsyłacze: markdown `[tekst](cel)` i atrybuty `href`/`src` w HTML, poza blokami kodu i fragmentami w odwrotnych apostrofach; pomijane schematy `http`, `https`, `mailto`, `data`. Cel dekodowany z `%`; cel poza `docs/` musi istnieć, ale nie jest dalej przeglądany. Kotwica w pliku `.md`: identyfikator nagłówka według reguły GitHub (małe litery, usunięte znaki inne niż litery, cyfry, spacja, `-` i `_`, spacje na `-`, powtórzenia z przyrostkiem `-1`, `-2`); w `.html`: atrybut `id` lub `name`. Osiągalność: przejście po odsyłaczach od `PROMPT-STARTOWY.md` przez pliki `.md` i `.html`; inne pliki są liśćmi. Błędy: zepsuty odsyłacz, zepsuta kotwica, plik nieosiągalny bez wyjątku. Ostrzeżenia (do sekcji „Ostrzeżenia” w `TRACE.md`): wyjątek dla pliku osiągalnego albo nieistniejącego. Wyjątki: tabela „Wyjątki osiągalności dokumentów” poniżej. | REQ-VCS-209 |
 | DES-VCS-086 | REQ-VCS-210 w `coverage_gaps.analyse(coverage, sources, register) -> GapReport`. Funkcja to definicja `def` z kwalifikowaną nazwą (`Klasa.metoda`, `funkcja.wewnętrzna`) i zbiorem linii instrukcji ciała: bez docstringu i bez ciał zagnieżdżonych definicji (sam nagłówek zagnieżdżonego `def`/`class` należy do funkcji zewnętrznej). Funkcja niewykonana: żadna linia instrukcji nie jest w zbiorze wykonanych linii. Wyłączone: funkcje abstrakcyjne, czyli ciało złożone tylko z docstringu, `pass`, `...` lub `raise NotImplementedError` (porty Protocol). Odwołania do nazwy: wystąpienia całego słowa w tekstach `src/`, `tests/` i `tools/` poza linią własnej definicji. Rozstrzygnięcie według tabeli decyzyjnej T-VCS-02. `# pragma: no cover` nie wyłącza funkcji z analizy, bo analiza używa własnych zakresów z AST. | REQ-VCS-210 |
-| DES-VCS-087 | REQ-VCS-210: przebieg `tools/coverage_review.py --root <packages/vcs_lite kopii> --out <katalog poza kopią> --version <opis wersji>` według diagramu sekwencji. Konfiguracja `[tool.coverage.run]` w `pyproject.toml`: `branch = true`, `parallel = true`, `patch = ["subprocess"]`, `source_pkgs = ["vcs_lite"]`; plik danych w katalogu wyjściowym. Pytest: `-p no:cacheprovider -q tests`, `PYTHONPATH=src`, pełny log do pliku. Okno mierzone przez `tests/measure_footprint.py` dostaje środowisko bez zmiennych `COVERAGE_*` (osobna funkcja budująca środowisko), więc pomiar pamięci zostaje bez instrumentacji. Kody wyjścia: 0 suita zaliczona i brak blokad, 1 suita niezaliczona (raport powstaje, ale luki nie są rozstrzygane), 3 suita zaliczona i są blokady; 2 zostaje dla błędów wywołania (`argparse`). Raport `raport.md`: wersja, zakres, czas przebiegu, blokady, kandydaci na kod martwy, luki zarejestrowane, wpisy nieaktualne, a dla każdego modułu liczba instrukcji, linii niewykonanych i gałęzi częściowych. | REQ-VCS-210, REQ-VCS-100, REQ-VCS-105 |
+| DES-VCS-087 | REQ-VCS-210: przebieg `tools/coverage_review.py --root <packages/vcs_lite kopii> --out <katalog poza kopią> --version <opis wersji>` według diagramu sekwencji. Konfiguracja `[tool.coverage.run]` w `pyproject.toml`: `branch = true`, `source_pkgs = ["vcs_lite"]`; bez `parallel` i `patch`, bo procesy potomne nie są mierzone (DEC-VCS-140); plik danych w katalogu wyjściowym. Pytest: `-p no:cacheprovider -q tests`, `PYTHONPATH=src`, pełny log do pliku. Funkcje wykonywane tylko w procesie potomnym (np. `vcs_lite/ui/main.py:main`) są w analizie niewykonane i wymagają wpisu ANALIZA z dowodem albo testu w procesie. Okno w pomiarze pamięci i w testach wydajności działa w osobnym procesie, więc zostaje bez instrumentacji. Kody wyjścia: 0 suita zaliczona i brak blokad, 1 suita niezaliczona (raport powstaje, ale luki nie są rozstrzygane), 3 suita zaliczona i są blokady; 2 zostaje dla błędów wywołania (`argparse`). Raport `raport.md`: wersja, zakres, czas przebiegu, blokady, kandydaci na kod martwy, luki zarejestrowane, wpisy nieaktualne, a dla każdego modułu liczba instrukcji, linii niewykonanych i gałęzi częściowych. | REQ-VCS-210, REQ-VCS-100, REQ-VCS-105, DEC-VCS-140 |
 
 #### Przebieg pomiaru pokrycia
 
@@ -221,16 +221,12 @@ sequenceDiagram
     actor A as Agent
     participant R as coverage_review
     participant P as pytest pod coverage
-    participant C as procesy potomne
     participant D as coverage_data
     participant G as coverage_gaps
     A->>R: --root kopii indeksu, --out, --version
     R->>P: coverage run -m pytest tests (PYTHONPATH=src)
-    P->>C: mdpage, textpage, main z COVERAGE_PROCESS_CONFIG
-    Note over P,C: okno pomiaru pamięci startuje bez COVERAGE_*
-    C-->>R: pliki danych procesów (parallel)
-    P-->>R: kod wyjścia i pełny log
-    R->>R: coverage combine
+    Note over P: procesy potomne (mdpage, textpage, okno pomiarów) bez pomiaru, DEC-VCS-140
+    P-->>R: kod wyjścia, pełny log, plik danych
     R->>D: plik danych
     D-->>R: wykonane linie, linie niewykonane i gałęzie częściowe per moduł
     R->>G: dane pokrycia, teksty src/tests/tools, rejestr POKRYCIE.md
@@ -244,9 +240,10 @@ Kolejność wierszy jest kolejnością sprawdzania; pierwszy pasujący rozstrzyg
 
 | Warunek | Wpis w `POKRYCIE.md` | Wynik | Blokuje |
 |---|---|---|---|
-| wpis dla symbolu, którego nie ma w kodzie | dowolny | wpis nieaktualny | nie |
-| wpis z nieznaną kategorią, pustym uzasadnieniem lub dowodem, albo drugi wpis tego samego symbolu | dowolny | błąd rejestru | tak |
-| funkcja abstrakcyjna | — | pominięta | nie |
+| wpis z nieznaną kategorią, pustym uzasadnieniem lub dowodem, błędnym symbolem albo drugi wpis tego samego symbolu | dowolny | błąd rejestru | tak |
+| wpis dla symbolu, którego nie ma w kodzie | poprawny | wpis nieaktualny | nie |
+| funkcja abstrakcyjna | brak | pominięta | nie |
+| funkcja abstrakcyjna | jest | wpis nieaktualny | nie |
 | funkcja wykonana | brak | w porządku | nie |
 | funkcja wykonana | jest | wpis nieaktualny | nie |
 | funkcja niewykonana | ANALIZA lub DEZAKTYWOWANY | luka zarejestrowana | nie |
@@ -279,6 +276,123 @@ stateDiagram-v2
 |---|---|
 
 Lista jest pusta: sześć dzisiejszych plików bez odsyłacza dostaje odsyłacze w etapie 4. Nowy wyjątek wymaga powodu; wyjątek dla pliku już osiągalnego jest ostrzeżeniem.
+
+#### Plan testów (VER-VCS-026)
+
+Techniki projektowania testów:
+
+| Technika | Zastosowanie |
+|---|---|
+| Test charakteryzujący (*golden master*) | etap 2: podział `traceability.py` bez zmiany zachowania, dowodem `TRACE.md` bajt w bajt |
+| Test architektury | reguła zależności DES-VCS-082, rozszerzany o każdy nowy moduł |
+| Klasy równoważności i wartości brzegowe | reguły REQ-VCS-208, REQ-VCS-209, REQ-VCS-211: po jednym przypadku na klasę wejścia (zgłoszenie / brak zgłoszenia) i na granicę (np. ciało abstrakcyjne z jedną instrukcją więcej) |
+| Testowanie tabeli decyzyjnej | jeden test na każdy wiersz T-VCS-02 i test pierwszeństwa wierszy |
+| Testowanie przejść stanów | każde przejście cyklu życia luki ma test (mapa niżej) |
+| Test reguły na prawdziwym repo | każda szybka reguła przechodzi na bieżących dokumentach, testach i kodzie |
+| Atrapa procesu | `coverage_review` bez prawdziwej suity: atrapa uruchamiania pytest i gotowe dane pokrycia |
+
+**Czerwony z właściwego powodu.** Najpierw powstaje szkielet funkcji reguły zwracający pustą listę (albo pusty raport); test oblewa na asercji o treści zgłoszenia, nie na `ImportError` ani `AttributeError`. Log z tą porażką jest dowodem przyrostu. Każde zgłoszenie jest sprawdzane pełnym tekstem w formacie `<miejsce>: <ID reguły>: <opis>`.
+
+**Etap 2 — podział `tests/traceability.py`** (`tests/test_traceability.py`)
+
+| Test | Wejście | Oczekiwany wynik |
+|---|---|---|
+| kontrola TRACE z [WSPOLPRACA](WSPOLPRACA.md#kontrola-aktualności-trace-na-kopii-indeksu) na kopii indeksu | repo przed i po podziale | SHA-256 `TRACE.md` identyczne; wszystkie dotychczasowe testy REQ-VCS-200–207 przechodzą bez zmiany asercji |
+| `test_des_vcs_082_verification_modules_import_neither_product_nor_coverage` | AST modułów `tests/verification/` | brak importu `vcs_lite` i `coverage` poza `coverage_data`; oblewa na przykładowym module z takim importem |
+
+**Etap 3 — REQ-VCS-208** (`tests/test_traceability.py`)
+
+| Test | Wejście (mały korpus) | Oczekiwany wynik |
+|---|---|---|
+| `test_req_vcs_208_checker_reports_test_of_withdrawn_design` | test `test_des_vcs_…` na DES WYCOFANE | jedno zgłoszenie z nazwą testu i ID |
+| `test_req_vcs_208_checker_reports_test_of_superseded_requirement` | test `test_req_vcs_…` na REQ ZASTĄPIONE | jedno zgłoszenie |
+| `test_req_vcs_208_checker_reports_design_without_requirement` | DES wskazujący tylko DEC | jedno zgłoszenie |
+| `test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements` | VER wskazujący tylko REQ ZASTĄPIONE | jedno zgłoszenie |
+| `test_req_vcs_208_checker_accepts_every_kind_of_path` (parametryzowany) | drogi: wprost REQ, tag AT, DES → REQ, REQ wymieniające ID, T → REQ | brak zgłoszeń |
+| `test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204` | test na ID niezdefiniowane | brak zgłoszenia REQ-VCS-208, jest zgłoszenie REQ-VCS-204 |
+| `test_req_vcs_208_tests_reach_a_live_requirement` | prawdziwe repo | brak zgłoszeń |
+
+**Etap 3 — REQ-VCS-211** (`tests/test_oracle_rules.py`)
+
+| Test | Wejście (teksty plików) | Oczekiwany wynik |
+|---|---|---|
+| `test_req_vcs_211_checker_reports_test_without_oracle` | test z samymi wywołaniami | jedno zgłoszenie |
+| `test_req_vcs_211_checker_accepts_direct_oracles` (parametryzowany) | `assert`; `pytest.raises` w `with`; `raises(...)`; `pytest.warns`; `pytest.fail` | brak zgłoszeń |
+| `test_req_vcs_211_checker_accepts_oracle_in_helper_chain` | test → pomocnik w innym pliku → pomocnik z `assert` | brak zgłoszeń |
+| `test_req_vcs_211_checker_reports_helper_chain_without_oracle` | test → pomocnik → pomocnik bez wyroczni | jedno zgłoszenie |
+| `test_req_vcs_211_checker_reports_only_test_functions` | pomocnik bez wyroczni, nie `test_…` | brak zgłoszeń |
+| `test_req_vcs_211_tests_have_an_oracle` | prawdziwe repo | brak zgłoszeń |
+
+**Etap 4 — REQ-VCS-209** (`tests/test_doc_links.py`)
+
+| Test | Wejście (mały zestaw dokumentów) | Oczekiwany wynik |
+|---|---|---|
+| `test_req_vcs_209_checker_reports_missing_file` | odsyłacz do nieistniejącego pliku | błąd z plikiem źródłowym i celem |
+| `test_req_vcs_209_checker_reports_missing_anchor` | kotwica bez nagłówka | błąd |
+| `test_des_vcs_085_anchor_follows_github_rule` (parametryzowany) | nagłówki z półpauzą i myślnikiem (`--`), polskimi literami, nawiasami, kropką, powtórzeniem (`-1`) | kotwica uznana |
+| `test_des_vcs_085_html_anchor_is_id_or_name` | `id=` i `name=` w `.html` | kotwica uznana |
+| `test_des_vcs_085_links_in_code_are_ignored` | odsyłacz w bloku kodu i w odwrotnych apostrofach | brak błędu |
+| `test_des_vcs_085_external_schemes_are_skipped` | `http`, `https`, `mailto`, `data` | brak błędu |
+| `test_des_vcs_085_percent_encoded_target_is_decoded` | `%20` w ścieżce | cel znaleziony |
+| `test_des_vcs_085_target_outside_docs_must_exist_but_is_not_followed` | `../src/x.py` istniejący i nieistniejący; odsyłacze w pliku spoza `docs/` | błąd tylko dla nieistniejącego; plik spoza `docs/` nie poszerza osiągalności |
+| `test_req_vcs_209_checker_reports_unreachable_file` | plik bez odsyłacza | błąd |
+| `test_des_vcs_085_non_text_files_are_leaves` | obraz osiągalny przez `src=` | osiągalny, nieprzeglądany |
+| `test_req_vcs_209_exception_with_reason_accepts_unreachable_file` | wyjątek z powodem | brak błędu |
+| `test_req_vcs_209_exception_without_reason_is_an_error` | wyjątek z pustym powodem | błąd |
+| `test_des_vcs_085_needless_exception_is_a_warning` (parametryzowany) | wyjątek dla pliku osiągalnego; dla pliku nieistniejącego | ostrzeżenie, nie błąd |
+| `test_des_vcs_085_warnings_appear_in_the_matrix` | ostrzeżenie dokumentu | wiersz w sekcji „Ostrzeżenia” `TRACE.md` |
+| `test_des_vcs_085_file_list_comes_from_index_or_directory` | repo git z plikiem nieśledzonym; katalog bez `.git` | w repo plik nieśledzony pominięty; bez repo wszystkie pliki |
+| `test_req_vcs_209_docs_are_reachable_and_links_resolve` | prawdziwe repo | brak błędów |
+
+**Etap 5 — REQ-VCS-210, analiza** (`tests/test_coverage_gaps.py`)
+
+| Test | Wejście | Oczekiwany wynik |
+|---|---|---|
+| `test_t_vcs_02_malformed_entry_is_a_register_error` (parametryzowany) | nieznana kategoria; puste uzasadnienie; pusty dowód; symbol bez dwukropka; zdublowany symbol | błąd rejestru, blokada |
+| `test_t_vcs_02_malformed_entry_wins_over_missing_symbol` | wadliwy wpis dla nieistniejącej funkcji | błąd rejestru, nie wpis nieaktualny (pierwszy pasujący wiersz) |
+| `test_t_vcs_02_entry_for_missing_symbol_is_stale` | poprawny wpis dla nieistniejącej funkcji | wpis nieaktualny, bez blokady |
+| `test_t_vcs_02_abstract_function_is_skipped` (parametryzowany) | ciało: sam docstring; `pass`; `...`; `raise NotImplementedError` | pominięta |
+| `test_t_vcs_02_entry_for_abstract_function_is_stale` | wpis dla funkcji abstrakcyjnej | wpis nieaktualny, bez blokady |
+| `test_des_vcs_086_body_with_one_more_statement_is_not_abstract` | `...` i druga instrukcja | analizowana |
+| `test_t_vcs_02_executed_function_without_entry_is_fine` | funkcja wykonana | brak wyniku |
+| `test_t_vcs_02_entry_for_executed_function_is_stale` | funkcja wykonana z wpisem | wpis nieaktualny, bez blokady |
+| `test_t_vcs_02_registered_gap_does_not_block` (parametryzowany) | niewykonana; ANALIZA; DEZAKTYWOWANY | luka zarejestrowana |
+| `test_t_vcs_02_unreferenced_unexecuted_function_is_a_dead_code_candidate` | niewykonana, nazwa bez odwołań | kandydat na kod martwy, blokada |
+| `test_t_vcs_02_referenced_unexecuted_function_is_an_unresolved_gap` | niewykonana, z odwołaniem | luka bez rozstrzygnięcia, blokada |
+| `test_des_vcs_086_qualified_names` | metoda, funkcja zagnieżdżona, metoda klasy zagnieżdżonej | `Klasa.metoda`, `f.g`, `A.B.m` |
+| `test_des_vcs_086_nested_header_belongs_to_outer_function` | wykonany tylko nagłówek zagnieżdżonego `def` | zewnętrzna wykonana, wewnętrzna niewykonana |
+| `test_des_vcs_086_docstring_is_not_a_statement` | wykonana tylko linia docstringu | niewykonana |
+| `test_des_vcs_086_references_are_whole_words_outside_own_definition` | `show` przy `_show`, `shows`, `self.show`, sama definicja | liczone tylko całe słowa poza definicją |
+| `test_des_vcs_086_pragma_no_cover_does_not_hide_a_function` | `# pragma: no cover` przy niewykonanej funkcji | nadal luka |
+| `test_des_vcs_086_register_symbol_format` | `vcs_lite/ui/main.py:main`, `…:Klasa.metoda`, symbol bez dwukropka | dwa poprawne, jeden błąd rejestru |
+| `test_des_vcs_086_removed_function_leaves_no_result` | funkcja usunięta, bez wpisu | brak jakiegokolwiek wyniku |
+| `test_req_vcs_210_register_is_well_formed` | prawdziwy `docs/POKRYCIE.md` i źródła `src/` | brak błędów rejestru i wpisów dla nieistniejących symboli (bez danych pokrycia) |
+
+**Etap 5 — REQ-VCS-210, przebieg** (`tests/test_coverage_review.py`)
+
+| Test | Wejście | Oczekiwany wynik |
+|---|---|---|
+| `test_des_vcs_087_adapter_reads_lines_from_a_data_file` | mały moduł wykonany przez API `coverage` w katalogu tymczasowym | wykonane linie, linie niewykonane i gałęzie częściowe zgodne z modułem |
+| `test_des_vcs_087_exit_codes` (parametryzowany) | atrapa pytest: zaliczona bez blokad; niezaliczona; zaliczona z blokadą | 0; 1 bez rozstrzygania luk; 3 |
+| `test_des_vcs_087_invalid_arguments_exit_2` | brak `--root`; `--out` wewnątrz kopii | 2 |
+| `test_des_vcs_087_pytest_command_and_environment` | atrapa uruchamiania | `coverage run --rcfile=pyproject.toml --data-file=<out>/… -m pytest -p no:cacheprovider -q tests`, `PYTHONPATH=src`, katalog roboczy kopii |
+| `test_des_vcs_087_report_sections_are_complete_and_sorted` | GapReport z każdym rodzajem wyniku | `raport.md` z wersją, zakresem, czasem i wszystkimi sekcjami, posortowany |
+
+**Poza pytest**, bo wymagają pełnej suity: pierwszy przebieg `tools/coverage_review.py` na kopii indeksu, który rozstrzyga dzisiejsze funkcje niewykonane (usunięcie, test albo wpis); pomiar narzutu względem zwykłego przebiegu (czas obu, ta sama wersja). Wynik z wersją, zakresem i logiem trafia do Punktu wznowienia, a raport do `docs/experiments/` przy zamknięciu etapu.
+
+**Mapa przejść cyklu życia luki**
+
+| Przejście | Test |
+|---|---|
+| Wykryta (z odwołaniami / bez odwołań) | `test_t_vcs_02_referenced_unexecuted_function_is_an_unresolved_gap`, `test_t_vcs_02_unreferenced_unexecuted_function_is_a_dead_code_candidate` |
+| Wykryta → Pokryta | `test_t_vcs_02_executed_function_without_entry_is_fine` |
+| Wykryta → Usunięta | `test_des_vcs_086_removed_function_leaves_no_result` |
+| Wykryta → Zarejestrowana | `test_t_vcs_02_registered_gap_does_not_block` |
+| Wykryta → Brak w wymaganiach → Pokryta | poza automatem: decyzja użytkownika, potem zwykły przyrost TDD |
+| Zarejestrowana → Nieaktualna | `test_t_vcs_02_entry_for_executed_function_is_stale`, `test_t_vcs_02_entry_for_missing_symbol_is_stale` |
+| Nieaktualna → koniec | `test_req_vcs_210_register_is_well_formed` (prawdziwy rejestr bez wpisów nieistniejących symboli) |
+
+**Etap 6 — WSPOLPRACA:** zmiana tylko dokumentu; sprawdzają ją REQ-VCS-209 (odsyłacze i kotwice) i kontrola TRACE.
 
 ## Uruchamianie
 
