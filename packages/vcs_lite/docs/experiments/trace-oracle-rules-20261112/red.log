@@ -1,0 +1,125 @@
+.......................FFFF.........F......F.                            [100%]
+=================================== FAILURES ===================================
+__________ test_req_vcs_208_checker_reports_test_of_withdrawn_design ___________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-58/test_req_vcs_208_checker_repor0')
+
+    def test_req_vcs_208_checker_reports_test_of_withdrawn_design(tmp_path):
+        c = _with_test(tmp_path, "test_des_vcs_002_x")
+>       assert rules.check_208(c) == ["test_a.py::test_des_vcs_002_x: REQ-VCS-208: DES-VCS-002 jest WYCOFANE"]
+E       AssertionError: assert [] == ['test_a.py::...est WYCOFANE']
+E         
+E         Right contains one more item: 'test_a.py::test_des_vcs_002_x: REQ-VCS-208: DES-VCS-002 jest WYCOFANE'
+E         Use -v to get more diff
+
+tests/test_traceability.py:191: AssertionError
+_______ test_req_vcs_208_checker_reports_test_of_superseded_requirement ________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-58/test_req_vcs_208_checker_repor1')
+
+    def test_req_vcs_208_checker_reports_test_of_superseded_requirement(tmp_path):
+        c = _with_test(tmp_path, "test_req_vcs_003_x")
+>       assert rules.check_208(c) == ["test_a.py::test_req_vcs_003_x: REQ-VCS-208: REQ-VCS-003 jest ZASTĄPIONE"]
+E       AssertionError: assert [] == ['test_a.py::...t ZASTĄPIONE']
+E         
+E         Right contains one more item: 'test_a.py::test_req_vcs_003_x: REQ-VCS-208: REQ-VCS-003 jest ZASTĄPIONE'
+E         Use -v to get more diff
+
+tests/test_traceability.py:196: AssertionError
+_________ test_req_vcs_208_checker_reports_design_without_requirement __________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-58/test_req_vcs_208_checker_repor2')
+
+    def test_req_vcs_208_checker_reports_design_without_requirement(tmp_path):
+        c = _with_test(tmp_path, "test_des_vcs_003_x")
+>       assert rules.check_208(c) == ["test_a.py::test_des_vcs_003_x: REQ-VCS-208: DES-VCS-003 nie prowadzi do obowiązującego REQ"]
+E       AssertionError: assert [] == ['test_a.py::...zującego REQ']
+E         
+E         Right contains one more item: 'test_a.py::test_des_vcs_003_x: REQ-VCS-208: DES-VCS-003 nie prowadzi do obowiązującego REQ'
+E         Use -v to get more diff
+
+tests/test_traceability.py:201: AssertionError
+__ test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements ___
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-58/test_req_vcs_208_checker_repor3')
+
+    def test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements(tmp_path):
+        c = _with_test(tmp_path, "test_ver_vcs_002_x")
+>       assert rules.check_208(c) == ["test_a.py::test_ver_vcs_002_x: REQ-VCS-208: VER-VCS-002 nie prowadzi do obowiązującego REQ"]
+E       AssertionError: assert [] == ['test_a.py::...zującego REQ']
+E         
+E         Right contains one more item: 'test_a.py::test_ver_vcs_002_x: REQ-VCS-208: VER-VCS-002 nie prowadzi do obowiązującego REQ'
+E         Use -v to get more diff
+
+tests/test_traceability.py:206: AssertionError
+_____________ test_req_vcs_211_checker_reports_test_without_oracle _____________
+
+    def test_req_vcs_211_checker_reports_test_without_oracle():
+        sources = {"test_a.py": "def test_x():\n    run()\n    settle()\n"}
+>       assert tests_without_oracle(sources) == ["test_a.py::test_x: REQ-VCS-211: test nie ma wyroczni"]
+E       AssertionError: assert [] == ['test_a.py::... ma wyroczni']
+E         
+E         Right contains one more item: 'test_a.py::test_x: REQ-VCS-211: test nie ma wyroczni'
+E         Use -v to get more diff
+
+tests/test_oracle_rules.py:22: AssertionError
+_________ test_req_vcs_211_checker_reports_helper_chain_without_oracle _________
+
+    def test_req_vcs_211_checker_reports_helper_chain_without_oracle():
+        sources = {
+            "test_a.py": "def test_x(world):\n    world.check_rows()\n",
+            "world.py": "class World:\n    def check_rows(self):\n        _log(self.rows)\n",
+            "conftest.py": "def _log(rows):\n    print(rows)\n",
+        }
+>       assert tests_without_oracle(sources) == ["test_a.py::test_x: REQ-VCS-211: test nie ma wyroczni"]
+E       AssertionError: assert [] == ['test_a.py::... ma wyroczni']
+E         
+E         Right contains one more item: 'test_a.py::test_x: REQ-VCS-211: test nie ma wyroczni'
+E         Use -v to get more diff
+
+tests/test_oracle_rules.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_traceability.py::test_req_vcs_208_checker_reports_test_of_withdrawn_design
+FAILED tests/test_traceability.py::test_req_vcs_208_checker_reports_test_of_superseded_requirement
+FAILED tests/test_traceability.py::test_req_vcs_208_checker_reports_design_without_requirement
+FAILED tests/test_traceability.py::test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements
+FAILED tests/test_oracle_rules.py::test_req_vcs_211_checker_reports_test_without_oracle
+FAILED tests/test_oracle_rules.py::test_req_vcs_211_checker_reports_helper_chain_without_oracle
+6 failed, 39 passed in 0.57s
+
+
+=== Druga runda: test brzegowy is_test (funkcja test_… poza plikiem test_*.py) ===
+
+F........F                                                               [100%]
+=================================== FAILURES ===================================
+____________________ test_req_vcs_211_tests_have_an_oracle _____________________
+
+    def test_req_vcs_211_tests_have_an_oracle():
+        sources = {str(p.relative_to(TESTS)): p.read_text(encoding="utf-8") for p in sorted(TESTS.rglob("*.py"))}
+        found = tests_without_oracle(sources)
+>       assert not found, "\n" + "\n".join(found)
+E       AssertionError: 
+E         verification/corpus.py::test_id: REQ-VCS-211: test nie ma wyroczni
+E       assert not ['verification/corpus.py::test_id: REQ-VCS-211: test nie ma wyroczni']
+
+tests/test_oracle_rules.py:17: AssertionError
+_____________ test_req_vcs_211_checker_reports_only_test_functions _____________
+
+    def test_req_vcs_211_checker_reports_only_test_functions():
+        """Tests are what pytest collects: test_… functions in test_*.py files, also in subfolders."""
+        sources = {
+            "world.py": "def make_repo():\n    return 1\n",
+            "verification/corpus.py": "def test_id(name):\n    return name\n",
+            "ui/test_b.py": "def test_y():\n    run()\n",
+        }
+>       assert tests_without_oracle(sources) == ["ui/test_b.py::test_y: REQ-VCS-211: test nie ma wyroczni"]
+E       AssertionError: assert ['ui/test_b.p... ma wyroczni'] == ['ui/test_b.p... ma wyroczni']
+E         
+E         Left contains one more item: 'verification/corpus.py::test_id: REQ-VCS-211: test nie ma wyroczni'
+E         Use -v to get more diff
+
+tests/test_oracle_rules.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_oracle_rules.py::test_req_vcs_211_tests_have_an_oracle - As...
+FAILED tests/test_oracle_rules.py::test_req_vcs_211_checker_reports_only_test_functions
+2 failed, 8 passed in 0.14s

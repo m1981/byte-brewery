@@ -66,10 +66,10 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | REQ-VCS-205 | DES-VCS-040, DES-VCS-082 | — | VER-VCS-014 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_205_checker_reports_confirmed_scenario_without_test, test_req_vcs_205_confirmed_scenarios_have_tests | — |
 | REQ-VCS-206 | DES-VCS-040, DES-VCS-082 | — | VER-VCS-014 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_206_checker_requires_trace_line, test_req_vcs_206_modules_carry_trace | — |
 | REQ-VCS-207 | DES-VCS-040, DES-VCS-082 | — | VER-VCS-014 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_207_matrix_is_generated, test_req_vcs_207_matrix_links_tests_through_referenced_ids | — |
-| REQ-VCS-208 | DES-VCS-081, DES-VCS-082, DES-VCS-083 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage | — |
+| REQ-VCS-208 | DES-VCS-081, DES-VCS-082, DES-VCS-083 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_208_checker_accepts_every_kind_of_path, test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204, test_req_vcs_208_checker_reports_design_without_requirement, test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements, test_req_vcs_208_checker_reports_test_of_superseded_requirement, test_req_vcs_208_checker_reports_test_of_withdrawn_design, test_req_vcs_208_tests_reach_a_live_requirement | — |
 | REQ-VCS-209 | DES-VCS-081, DES-VCS-082, DES-VCS-085 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage | — |
 | REQ-VCS-210 | DES-VCS-081, DES-VCS-082, DES-VCS-086, DES-VCS-087 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage | — |
-| REQ-VCS-211 | DES-VCS-081, DES-VCS-082, DES-VCS-084 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage | — |
+| REQ-VCS-211 | DES-VCS-081, DES-VCS-082, DES-VCS-084 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_211_checker_accepts_direct_oracles, test_req_vcs_211_checker_accepts_oracle_in_helper_chain, test_req_vcs_211_checker_reports_helper_chain_without_oracle, test_req_vcs_211_checker_reports_only_test_functions, test_req_vcs_211_checker_reports_test_without_oracle, test_req_vcs_211_tests_have_an_oracle | — |
 
 ## Wstecz: scenariusz → wymagania
 
@@ -864,6 +864,19 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_req_vcs_206_modules_carry_trace` | test_traceability.py | REQ-VCS-206 |
 | `test_req_vcs_207_matrix_is_generated` | test_traceability.py | REQ-VCS-207 |
 | `test_req_vcs_207_matrix_links_tests_through_referenced_ids` | test_traceability.py | REQ-VCS-207 |
+| `test_req_vcs_208_checker_accepts_every_kind_of_path` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_208_checker_reports_design_without_requirement` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_208_checker_reports_test_of_superseded_requirement` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_208_checker_reports_test_of_withdrawn_design` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_208_tests_reach_a_live_requirement` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_211_checker_accepts_direct_oracles` | test_oracle_rules.py | REQ-VCS-211 |
+| `test_req_vcs_211_checker_accepts_oracle_in_helper_chain` | test_oracle_rules.py | REQ-VCS-211 |
+| `test_req_vcs_211_checker_reports_helper_chain_without_oracle` | test_oracle_rules.py | REQ-VCS-211 |
+| `test_req_vcs_211_checker_reports_only_test_functions` | test_oracle_rules.py | REQ-VCS-211 |
+| `test_req_vcs_211_checker_reports_test_without_oracle` | test_oracle_rules.py | REQ-VCS-211 |
+| `test_req_vcs_211_tests_have_an_oracle` | test_oracle_rules.py | REQ-VCS-211 |
 | `test_t_vcs_01_added_is_staged_empty_vs_index` | test_status.py | T-VCS-01 |
 | `test_t_vcs_01_conflict_is_listed_without_diff_sides` | test_status.py | T-VCS-01 |
 | `test_t_vcs_01_deleted_in_index_is_staged_head_vs_empty` | test_status.py | T-VCS-01 |

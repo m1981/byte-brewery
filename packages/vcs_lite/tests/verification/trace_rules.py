@@ -1,4 +1,4 @@
-"""Traceability rules REQ-VCS-200..207: each check takes a corpus and returns its findings, empty when the rule holds.
+"""Traceability rules REQ-VCS-200..208: each check takes a corpus and returns its findings, empty when the rule holds.
 
 Design: DES-VCS-040, DES-VCS-082.
 """
@@ -6,7 +6,8 @@ Design: DES-VCS-040, DES-VCS-082.
 from __future__ import annotations
 
 from verification.corpus import Corpus, test_id
-from verification.trace_graph import des_exception, links, req_to, req_to_at, rows, superseded
+from verification.trace_graph import (covered_reqs, des_exception, is_live_req, links, req_to, req_to_at, retirement,
+                                      rows, superseded)
 
 
 def check_200(c: Corpus) -> list[str]:
@@ -67,3 +68,22 @@ def check_206(c: Corpus) -> list[str]:
         else:
             errors += [f"{mod}: Trace wskazuje niezdefiniowane {i}" for i in ids if i not in c.definitions]
     return errors
+
+
+def check_208(c: Corpus) -> list[str]:
+    """A test whose ID is retired, or leads to no live REQ, checks behaviour nobody requires any more (DES-VCS-083).
+
+    Tests without an ID or with an undefined one belong to REQ-VCS-204 and are not reported twice.
+    """
+    errors = []
+    for name, file in c.tests:
+        tid = test_id(name)
+        if tid is None or tid not in c.definitions:
+            continue
+        place = f"{file}::{name}: REQ-VCS-208: {tid}"
+        status = retirement(c.definitions[tid][0])
+        if status:
+            errors.append(f"{place} jest {status}")
+        elif not any(is_live_req(c, r) for r in covered_reqs(c, tid)):
+            errors.append(f"{place} nie prowadzi do obowiązującego REQ")
+    return sorted(errors)

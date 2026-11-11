@@ -61,6 +61,10 @@ def test_req_vcs_206_modules_carry_trace(corpus):
     _ok(rules.check_206(corpus))
 
 
+def test_req_vcs_208_tests_reach_a_live_requirement(corpus):
+    _ok(rules.check_208(corpus))
+
+
 def test_req_vcs_207_matrix_is_generated(corpus):
     warnings = [] if TDD_STARTED else rules.check_205(corpus)
     text = render_matrix(corpus, warnings)
@@ -171,10 +175,58 @@ def test_req_vcs_201_checker_resolves_ids_cited_in_the_manual_checklist(tmp_path
     assert "odwołanie do niezdefiniowanego AT-VCS-009 w MANUAL-UI.md" in rules.check_201(c)
 
 
+# ---------- REQ-VCS-208: every test reaches a live requirement ----------
+
+SPEC_WITH_TABLE = SPEC.replace("| REQ-VCS-001 | Stage. |", "| REQ-VCS-001 | Stage według T-VCS-01. |") + "## T-VCS-01 — tabela\n\n| a | b |\n"
+RETIRED_SPEC = SPEC + "| REQ-VCS-003 | ZASTĄPIONE przez REQ-VCS-001. | x |\n| VER-VCS-002 | REQ-VCS-003 | test | — |\n"
+RETIRED_DESIGN = DESIGN + "| DES-VCS-002 | WYCOFANE. | REQ-VCS-001 |\n| DES-VCS-003 | Moduł. | DEC-VCS-001 |\n"
+
+
+def _with_test(tmp_path, name: str, spec: str = RETIRED_SPEC, design: str = RETIRED_DESIGN) -> Corpus:
+    return _corpus(tmp_path, spec=spec, design=design, tests={"test_a.py": f"def {name}():\n    pass\n"})
+
+
+def test_req_vcs_208_checker_reports_test_of_withdrawn_design(tmp_path):
+    c = _with_test(tmp_path, "test_des_vcs_002_x")
+    assert rules.check_208(c) == ["test_a.py::test_des_vcs_002_x: REQ-VCS-208: DES-VCS-002 jest WYCOFANE"]
+
+
+def test_req_vcs_208_checker_reports_test_of_superseded_requirement(tmp_path):
+    c = _with_test(tmp_path, "test_req_vcs_003_x")
+    assert rules.check_208(c) == ["test_a.py::test_req_vcs_003_x: REQ-VCS-208: REQ-VCS-003 jest ZASTĄPIONE"]
+
+
+def test_req_vcs_208_checker_reports_design_without_requirement(tmp_path):
+    c = _with_test(tmp_path, "test_des_vcs_003_x")
+    assert rules.check_208(c) == ["test_a.py::test_des_vcs_003_x: REQ-VCS-208: DES-VCS-003 nie prowadzi do obowiązującego REQ"]
+
+
+def test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements(tmp_path):
+    c = _with_test(tmp_path, "test_ver_vcs_002_x")
+    assert rules.check_208(c) == ["test_a.py::test_ver_vcs_002_x: REQ-VCS-208: VER-VCS-002 nie prowadzi do obowiązującego REQ"]
+
+
+@pytest.mark.parametrize("name", [
+    "test_req_vcs_001_directly",           # the REQ itself
+    "test_at_vcs_001_through_its_tag",     # @REQ_VCS_001 on the scenario
+    "test_des_vcs_001_through_its_link",   # DES -> REQ
+    "test_ver_vcs_001_through_its_link",   # VER -> REQ
+    "test_t_vcs_01_named_by_a_requirement",  # the REQ row cites the table
+])
+def test_req_vcs_208_checker_accepts_every_kind_of_path(tmp_path, name):
+    assert rules.check_208(_with_test(tmp_path, name, spec=SPEC_WITH_TABLE, design=DESIGN)) == []
+
+
+def test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204(tmp_path):
+    c = _with_test(tmp_path, "test_des_vcs_099_x")
+    assert rules.check_208(c) == []
+    assert rules.check_204(c) == ["test_a.py::test_des_vcs_099_x wskazuje niezdefiniowane DES-VCS-099"]
+
+
 # ---------- architecture of the checker (DES-VCS-082) ----------
 
 VERIFICATION = TESTS / "verification"
-SPLIT_MODULES = {"corpus.py", "trace_graph.py", "trace_rules.py", "trace_matrix.py"}
+EXPECTED_MODULES = {"corpus.py", "trace_graph.py", "trace_rules.py", "trace_matrix.py", "oracle_rules.py"}
 FORBIDDEN_ROOTS = ("vcs_lite", "coverage")   # the product is read as text and AST, never imported
 ADAPTER_IMPORTS = {"coverage_data.py": {"coverage"}}   # the one adapter allowed to know the coverage format
 
@@ -213,5 +265,5 @@ def test_des_vcs_082_checker_reports_forbidden_imports():
 
 def test_des_vcs_082_verification_modules_import_neither_product_nor_coverage():
     sources = {p.name: p.read_text(encoding="utf-8") for p in VERIFICATION.glob("*.py")}
-    assert SPLIT_MODULES <= sources.keys(), f"brak modułów: {sorted(SPLIT_MODULES - sources.keys())}"
+    assert EXPECTED_MODULES <= sources.keys(), f"brak modułów: {sorted(EXPECTED_MODULES - sources.keys())}"
     _ok(forbidden_imports(sources))

@@ -28,6 +28,22 @@ def withdrawn(d: Definition) -> bool:
     return cells(d)[1].startswith("WYCOFANE")
 
 
+RETIREMENT_WORDS = ("ZASTĄPIONE", "WYCOFANE")
+
+
+def retirement(d: Definition) -> str | None:
+    """ZASTĄPIONE or WYCOFANE when a table row opens its description with it; None otherwise, also for headings and scenarios."""
+    if not d.text.startswith("| "):
+        return None
+    return next((word for word in RETIREMENT_WORDS if cells(d)[1].startswith(word)), None)
+
+
+def is_live_req(c: Corpus, id_: str) -> bool:
+    """A defined REQ that is neither superseded nor withdrawn."""
+    defs = c.definitions.get(id_)
+    return id_.startswith("REQ-") and bool(defs) and retirement(defs[0]) is None
+
+
 def des_exception(d: Definition) -> bool:
     """„bez DES: <powód>” counts only outside the description cell."""
     return any("bez DES:" in x for x in cells(d)[2:])
