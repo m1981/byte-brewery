@@ -1,0 +1,15 @@
+zabity   ui/main.py: reduce_motion
+zabity   ui/main.py: settings_default
+zabity   ui/pump.py: tk_later
+zabity   ui/pump.py: pump_reports
+zabity   ui/keys.py: monotonic_milliseconds
+zabity   app/model.py: theme_at_every
+zabity   ui/history_panel.py: arrow_down
+zabity   ui/history_panel.py: wheel_scrolls_a_long
+zabity   ui/search_dialog.py: click_selects
+zabity   ui/search_dialog.py: taller_than
+zabity   ui/main_window.py: hides_and_comes_back
+zabity   ui/main_window.py: placeholder_back
+zabity   ui/notes.py: selection_or_the_whole
+zabity   ui/widgets.py: tooltip
+zabite 14 z 14

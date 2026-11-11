@@ -386,7 +386,7 @@ Techniki projektowania testów:
 | `test_des_vcs_087_pytest_command_and_environment` | atrapa uruchamiania | `coverage run --rcfile=pyproject.toml --data-file=<out>/.coverage -m pytest -p no:cacheprovider -q tests`, potem `coverage json … -o <out>/coverage.json`, `PYTHONPATH=src`, katalog roboczy kopii |
 | `test_des_vcs_087_report_sections_are_complete_and_sorted` | GapReport z każdym rodzajem wyniku | `raport.md` z wersją, zakresem, czasem i wszystkimi sekcjami, posortowany |
 
-**Poza pytest**, bo wymagają pełnej suity: pierwszy przebieg `tools/coverage_review.py` na kopii indeksu, który rozstrzyga dzisiejsze funkcje niewykonane (usunięcie, test albo wpis); pomiar narzutu względem zwykłego przebiegu (czas obu, ta sama wersja). Wynik z wersją, zakresem i logiem trafia do Punktu wznowienia, a raport do `docs/experiments/` przy zamknięciu etapu.
+**Poza pytest**, bo wymagają pełnej suity: pierwszy przebieg `tools/coverage_review.py` na kopii indeksu, który rozstrzyga dzisiejsze funkcje niewykonane (usunięcie, test albo wpis); pomiar narzutu względem zwykłego przebiegu (czas obu, ta sama wersja). Wynik z wersją, zakresem i logiem trafia do Punktu wznowienia, a raport do `docs/experiments/` przy zamknięciu etapu. Wykonane 2026-11-12: [raport końcowy](experiments/coverage-review-20261112/raport.md); testy dla funkcji niewykonanych w `tests/ui/test_direct_handlers.py` i `tests/ui/test_startup_adapters.py`, sprawdzone [próbą mutacyjną](experiments/coverage-review-20261112/mutanty.log).
 
 **Mapa przejść cyklu życia luki**
 
