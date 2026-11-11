@@ -4,7 +4,7 @@ Zacznij od:
 1. [WSPOLPRACA.md](WSPOLPRACA.md): obowiązujące reguły współpracy i wykonania, w tym zakres zgody na commit/push. Późniejsze polecenia użytkownika mają pierwszeństwo.
 2. [SPEC — Punkt wznowienia](SPEC.md#punkt-wznowienia): bieżący stan, dowód, właściciel i następny krok. To punkt wejścia do pracy, bez czytania kroniki. Progi pamięci są w [wymaganiach jakościowych](SPEC.md#wymagania-jakościowe), wyniki dotyczą konkretnych wersji wskazanych w tabeli stanu.
 3. Dla dotkniętego obszaru: [SPEC](SPEC.md), [DESIGN](DESIGN.md), [ACCEPTANCE](ACCEPTANCE.feature), [TRACE](TRACE.md) (generowany), [MANUAL-UI](MANUAL-UI.md) (odbiór ręczny) oraz [wzorzec wyglądu](ui-reference/UI-REFERENCE.md). Nie kopiuj tutaj zakresów ID ani liczby zaliczonych testów.
-4. [SLOWNIK](SLOWNIK.md): wspólne nazwy obszarów; [RETROSPEKTYWA](RETROSPEKTYWA.md): doświadczenia historyczne. Propozycje i makiety czytaj według odsyłaczy dla aktualnego zadania.
+4. [SLOWNIK](SLOWNIK.md): wspólne nazwy obszarów; [RETROSPEKTYWA](RETROSPEKTYWA.md): doświadczenia historyczne; [PRIMER-WERYFIKACJA](PRIMER-WERYFIKACJA.md): śledzenie powiązań, pokrycie i testowanie mutacyjne — czytaj przy pracy nad testami i kontrolami weryfikacji. Propozycje i makiety czytaj według odsyłaczy dla aktualnego zadania.
 
 Zasady pracy:
 - Po polsku, według docs/WSPOLPRACA.md.

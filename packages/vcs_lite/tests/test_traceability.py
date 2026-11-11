@@ -9,6 +9,7 @@ import pytest
 
 from verification import trace_rules as rules
 from verification.corpus import Corpus, expand_refs, load_corpus
+from verification.doc_sources import check_docs
 from verification.trace_graph import req_to_tests
 from verification.trace_matrix import render_matrix
 
@@ -66,7 +67,7 @@ def test_req_vcs_208_tests_reach_a_live_requirement(corpus):
 
 
 def test_req_vcs_207_matrix_is_generated(corpus):
-    warnings = [] if TDD_STARTED else rules.check_205(corpus)
+    warnings = ([] if TDD_STARTED else rules.check_205(corpus)) + check_docs(DOCS).warnings   # DES-VCS-085
     text = render_matrix(corpus, warnings)
     target = DOCS / "TRACE.md"
     if not target.exists() or target.read_text(encoding="utf-8") != text:
@@ -226,7 +227,8 @@ def test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204(tmp_path):
 # ---------- architecture of the checker (DES-VCS-082) ----------
 
 VERIFICATION = TESTS / "verification"
-EXPECTED_MODULES = {"corpus.py", "trace_graph.py", "trace_rules.py", "trace_matrix.py", "oracle_rules.py"}
+EXPECTED_MODULES = {"corpus.py", "trace_graph.py", "trace_rules.py", "trace_matrix.py", "oracle_rules.py",
+                    "doc_links.py", "doc_sources.py"}
 FORBIDDEN_ROOTS = ("vcs_lite", "coverage")   # the product is read as text and AST, never imported
 ADAPTER_IMPORTS = {"coverage_data.py": {"coverage"}}   # the one adapter allowed to know the coverage format
 

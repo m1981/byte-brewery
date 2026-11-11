@@ -1,0 +1,208 @@
+.FF......F.......F.F..FFFFFF                                             [100%]
+=================================== FAILURES ===================================
+________________ test_req_vcs_209_checker_reports_missing_file _________________
+
+    def test_req_vcs_209_checker_reports_missing_file():
+        report = _check(_start("[a](A.md) i [b](B.md)") | {"A.md": "# A\n"})
+>       assert report.errors == [f"{START}: REQ-VCS-209: odsyłacz „B.md” wskazuje nieistniejący plik"]
+E       AssertionError: assert [] == ['PROMPT-STAR...niejący plik']
+E         
+E         Right contains one more item: 'PROMPT-STARTOWY.md: REQ-VCS-209: odsyłacz „B.md” wskazuje nieistniejący plik'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:43: AssertionError
+_______________ test_req_vcs_209_checker_reports_missing_anchor ________________
+
+    def test_req_vcs_209_checker_reports_missing_anchor():
+        report = _check(_start("[a](A.md#jest) [b](A.md#brak) [c](#start) [d](#nie-ma)") | {"A.md": "# A\n\n## Jest\n"})
+>       assert report.errors == [f"{START}: REQ-VCS-209: kotwica „#nie-ma” nie ma nagłówka",
+                                 f"{START}: REQ-VCS-209: kotwica „A.md#brak” nie ma nagłówka"]
+E       AssertionError: assert [] == ['PROMPT-STAR... ma nagłówka']
+E         
+E         Right contains 2 more items, first extra item: 'PROMPT-STARTOWY.md: REQ-VCS-209: kotwica „#nie-ma” nie ma nagłówka'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:48: AssertionError
+_______________ test_des_vcs_085_repeated_heading_gets_a_number ________________
+
+    def test_des_vcs_085_repeated_heading_gets_a_number():
+        a = "# A\n\n## Wynik\n\n## Wynik\n"
+        assert _check(_start("[a](A.md#wynik) [b](A.md#wynik-1)") | {"A.md": a}).errors == []
+>       assert _check(_start("[c](A.md#wynik-2)") | {"A.md": a}).errors == [f"{START}: REQ-VCS-209: kotwica „A.md#wynik-2” nie ma nagłówka"]
+E       AssertionError: assert [] == ['PROMPT-STAR... ma nagłówka']
+E         
+E         Right contains one more item: 'PROMPT-STARTOWY.md: REQ-VCS-209: kotwica „A.md#wynik-2” nie ma nagłówka'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:67: AssertionError
+_____ test_des_vcs_085_target_outside_docs_must_exist_but_is_not_followed ______
+
+    def test_des_vcs_085_target_outside_docs_must_exist_but_is_not_followed():
+        report = _check(_start("[a](../src/jest.py) [b](../src/brak.py) [c](sub/../../tests/t.md)"), outside=("../src/jest.py", "../tests/t.md"))
+>       assert report.errors == [f"{START}: REQ-VCS-209: odsyłacz „../src/brak.py” wskazuje nieistniejący plik"]
+E       AssertionError: assert [] == ['PROMPT-STAR...niejący plik']
+E         
+E         Right contains one more item: 'PROMPT-STARTOWY.md: REQ-VCS-209: odsyłacz „../src/brak.py” wskazuje nieistniejący plik'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:92: AssertionError
+______________ test_req_vcs_209_checker_reports_unreachable_file _______________
+
+    def test_req_vcs_209_checker_reports_unreachable_file():
+        report = _check(_start("[a](A.md)") | {"A.md": "# A\n", "B.md": "# B\n"}, binaries=("img/c.png",))
+>       assert report.errors == ["B.md: REQ-VCS-209: plik nieosiągalny od PROMPT-STARTOWY.md",
+                                 "img/c.png: REQ-VCS-209: plik nieosiągalny od PROMPT-STARTOWY.md"]
+E       AssertionError: assert [] == ['B.md: REQ-V...-STARTOWY.md']
+E         
+E         Right contains 2 more items, first extra item: 'B.md: REQ-VCS-209: plik nieosiągalny od PROMPT-STARTOWY.md'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:104: AssertionError
+____________ test_req_vcs_209_exception_without_reason_is_an_error _____________
+
+    def test_req_vcs_209_exception_without_reason_is_an_error():
+        report = _check(_start("") | {"B.md": "# B\n"}, exceptions={"B.md": " "})
+>       assert report.errors == ["B.md: REQ-VCS-209: wyjątek bez powodu"]
+E       AssertionError: assert [] == ['B.md: REQ-V...k bez powodu']
+E         
+E         Right contains one more item: 'B.md: REQ-VCS-209: wyjątek bez powodu'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:120: AssertionError
+_ test_des_vcs_085_needless_exception_is_a_warning[A.md-A.md: REQ-VCS-209: wyj\u0105tek zb\u0119dny, plik jest osi\u0105galny] _
+
+path = 'A.md'
+warning = 'A.md: REQ-VCS-209: wyjątek zbędny, plik jest osiągalny'
+
+    @pytest.mark.parametrize("path, warning", [
+        ("A.md", "A.md: REQ-VCS-209: wyjątek zbędny, plik jest osiągalny"),
+        ("BRAK.md", "BRAK.md: REQ-VCS-209: wyjątek dla nieistniejącego pliku"),
+    ])
+    def test_des_vcs_085_needless_exception_is_a_warning(path, warning):
+        report = _check(_start("[a](A.md)") | {"A.md": "# A\n"}, exceptions={path: "Powód."})
+>       assert report == DocReport([], [warning])
+E       AssertionError: assert DocReport(err..., warnings=[]) == DocReport(err...t osiągalny'])
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing attributes:
+E         ['warnings']
+E         
+E         Drill down into differing attribute warnings:
+E           warnings: [] != ['A.md: REQ-VCS-209: wyjątek zbędny, plik jest osiągalny']
+E           Right contains one more item: 'A.md: REQ-VCS-209: wyjątek zbędny, plik jest osiągalny'
+E           Use -v to get more diff
+
+tests/test_doc_links.py:129: AssertionError
+_ test_des_vcs_085_needless_exception_is_a_warning[BRAK.md-BRAK.md: REQ-VCS-209: wyj\u0105tek dla nieistniej\u0105cego pliku] _
+
+path = 'BRAK.md'
+warning = 'BRAK.md: REQ-VCS-209: wyjątek dla nieistniejącego pliku'
+
+    @pytest.mark.parametrize("path, warning", [
+        ("A.md", "A.md: REQ-VCS-209: wyjątek zbędny, plik jest osiągalny"),
+        ("BRAK.md", "BRAK.md: REQ-VCS-209: wyjątek dla nieistniejącego pliku"),
+    ])
+    def test_des_vcs_085_needless_exception_is_a_warning(path, warning):
+        report = _check(_start("[a](A.md)") | {"A.md": "# A\n"}, exceptions={path: "Powód."})
+>       assert report == DocReport([], [warning])
+E       AssertionError: assert DocReport(err..., warnings=[]) == DocReport(err...ącego pliku'])
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing attributes:
+E         ['warnings']
+E         
+E         Drill down into differing attribute warnings:
+E           warnings: [] != ['BRAK.md: REQ-VCS-209: wyjątek dla nieistniejącego pliku']
+E           Right contains one more item: 'BRAK.md: REQ-VCS-209: wyjątek dla nieistniejącego pliku'
+E           Use -v to get more diff
+
+tests/test_doc_links.py:129: AssertionError
+__________ test_des_vcs_085_exceptions_are_read_from_the_design_table __________
+
+    def test_des_vcs_085_exceptions_are_read_from_the_design_table():
+        design = ("# D\n\n#### Wyjątki osiągalności dokumentów\n\n| Ścieżka | Powód |\n|---|---|\n"
+                  "| `ui-mockups/a.html` | Archiwum. |\n| b.md |  |\n\nTekst po tabeli.\n\n| x.md | Inna tabela. |\n")
+>       assert exceptions_from(design) == {"ui-mockups/a.html": "Archiwum.", "b.md": ""}
+E       AssertionError: assert {} == {'b.md': '', ...: 'Archiwum.'}
+E         
+E         Right contains 2 more items:
+E         {'b.md': '', 'ui-mockups/a.html': 'Archiwum.'}
+E         Use -v to get more diff
+
+tests/test_doc_links.py:135: AssertionError
+________________ test_des_vcs_085_warnings_appear_in_the_matrix ________________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-65/test_des_vcs_085_warnings_appe0')
+
+    def test_des_vcs_085_warnings_appear_in_the_matrix(tmp_path):
+        for d in ("docs", "src/vcs_lite", "tests"):
+            (tmp_path / d).mkdir(parents=True)
+        for name in ("SPEC.md", "DESIGN.md", "ACCEPTANCE.feature"):
+            (tmp_path / "docs" / name).write_text("", encoding="utf-8")
+        warnings = _check(_start("[a](A.md)") | {"A.md": "# A\n"}, exceptions={"A.md": "Powód."}).warnings
+        matrix = render_matrix(load_corpus(tmp_path / "docs", tmp_path / "src" / "vcs_lite", tmp_path / "tests"), warnings)
+>       assert "## Ostrzeżenia\n\n- A.md: REQ-VCS-209: wyjątek zbędny, plik jest osiągalny\n" in matrix
+E       AssertionError: assert '## Ostrzeżenia\n\n- A.md: REQ-VCS-209: wyjątek zbędny, plik jest osiągalny\n' in '# vcs-lite — macierz śledzenia powiązań\n\nPlik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edyt...|---|\n| — | — | — |\n\n## Wstecz: moduł → ID\n\n| Moduł | Trace |\n|---|---|\n| — | — |\n\n## Ostrzeżenia\n\n- brak\n'
+
+tests/test_doc_links.py:145: AssertionError
+___________ test_des_vcs_085_file_list_comes_from_index_or_directory ___________
+
+repo = <conftest.Repo object at 0x1097d4bf0>
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-65/test_des_vcs_085_file_list_com0')
+
+    def test_des_vcs_085_file_list_comes_from_index_or_directory(repo, tmp_path):
+        repo.write("docs/A.md", "# A\n")
+        repo.write("docs/ui/b.png", "png")
+        repo.git("add", "docs")
+        repo.write("docs/szkic.md", "# nieśledzony\n")
+>       assert doc_files(repo.path / "docs", env=GIT_ENV) == {"A.md", "ui/b.png"}
+E       AssertionError: assert set() == {'A.md', 'ui/b.png'}
+E         
+E         Extra items in the right set:
+E         'A.md'
+E         'ui/b.png'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:155: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_doc_links.py::test_req_vcs_209_checker_reports_missing_file
+FAILED tests/test_doc_links.py::test_req_vcs_209_checker_reports_missing_anchor
+FAILED tests/test_doc_links.py::test_des_vcs_085_repeated_heading_gets_a_number
+FAILED tests/test_doc_links.py::test_des_vcs_085_target_outside_docs_must_exist_but_is_not_followed
+FAILED tests/test_doc_links.py::test_req_vcs_209_checker_reports_unreachable_file
+FAILED tests/test_doc_links.py::test_req_vcs_209_exception_without_reason_is_an_error
+FAILED tests/test_doc_links.py::test_des_vcs_085_needless_exception_is_a_warning[A.md-A.md: REQ-VCS-209: wyj\u0105tek zb\u0119dny, plik jest osi\u0105galny]
+FAILED tests/test_doc_links.py::test_des_vcs_085_needless_exception_is_a_warning[BRAK.md-BRAK.md: REQ-VCS-209: wyj\u0105tek dla nieistniej\u0105cego pliku]
+FAILED tests/test_doc_links.py::test_des_vcs_085_exceptions_are_read_from_the_design_table
+FAILED tests/test_doc_links.py::test_des_vcs_085_warnings_appear_in_the_matrix
+FAILED tests/test_doc_links.py::test_des_vcs_085_file_list_comes_from_index_or_directory
+11 failed, 17 passed in 0.07s
+
+
+=== Druga runda: odsyłacze poza repozytorium (wykryte na kopii indeksu) ===
+
+...........................F.                                            [100%]
+=================================== FAILURES ===================================
+________ test_des_vcs_085_targets_beyond_the_repository_are_not_checked ________
+
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-75/test_des_vcs_085_targets_beyon0')
+
+    def test_des_vcs_085_targets_beyond_the_repository_are_not_checked(tmp_path):
+        """Inside the repository a target must exist; beyond it, like a URL, it is not part of the commit and is skipped."""
+        docs = tmp_path / "repo" / "packages" / "vcs_lite" / "docs"
+        docs.mkdir(parents=True)
+        (tmp_path / "repo" / "README.md").write_text("# R\n", encoding="utf-8")
+        (docs / "DESIGN.md").write_text("# D\n", encoding="utf-8")
+        (docs / START).write_text("[d](DESIGN.md) [r](../../../README.md) [x](../../../BRAK.md) [o](../../../../inne/zrodlo.txt)\n",
+                                  encoding="utf-8")
+>       assert check_docs(docs).errors == [f"{START}: REQ-VCS-209: odsyłacz „../../../BRAK.md” wskazuje nieistniejący plik"]
+E       AssertionError: assert ['PROMPT-STAR...niejący plik'] == ['PROMPT-STAR...niejący plik']
+E         
+E         At index 0 diff: 'PROMPT-STARTOWY.md: REQ-VCS-209: odsyłacz „../../../../inne/zrodlo.txt” wskazuje nieistniejący plik' != 'PROMPT-STARTOWY.md: REQ-VCS-209: odsyłacz „../../../BRAK.md” wskazuje nieistniejący plik'
+E         Left contains one more item: 'PROMPT-STARTOWY.md: REQ-VCS-209: odsyłacz „../../../BRAK.md” wskazuje nieistniejący plik'
+E         Use -v to get more diff
+
+tests/test_doc_links.py:156: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_doc_links.py::test_des_vcs_085_targets_beyond_the_repository_are_not_checked
+1 failed, 28 passed in 0.17s

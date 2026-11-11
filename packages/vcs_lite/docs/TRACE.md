@@ -67,7 +67,7 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | REQ-VCS-206 | DES-VCS-040, DES-VCS-082 | — | VER-VCS-014 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_206_checker_requires_trace_line, test_req_vcs_206_modules_carry_trace | — |
 | REQ-VCS-207 | DES-VCS-040, DES-VCS-082 | — | VER-VCS-014 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_207_matrix_is_generated, test_req_vcs_207_matrix_links_tests_through_referenced_ids | — |
 | REQ-VCS-208 | DES-VCS-081, DES-VCS-082, DES-VCS-083 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_208_checker_accepts_every_kind_of_path, test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204, test_req_vcs_208_checker_reports_design_without_requirement, test_req_vcs_208_checker_reports_id_reaching_only_superseded_requirements, test_req_vcs_208_checker_reports_test_of_superseded_requirement, test_req_vcs_208_checker_reports_test_of_withdrawn_design, test_req_vcs_208_tests_reach_a_live_requirement | — |
-| REQ-VCS-209 | DES-VCS-081, DES-VCS-082, DES-VCS-085 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage | — |
+| REQ-VCS-209 | DES-VCS-081, DES-VCS-082, DES-VCS-085 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_des_vcs_085_anchor_follows_github_rule, test_des_vcs_085_exceptions_are_read_from_the_design_table, test_des_vcs_085_external_schemes_are_skipped, test_des_vcs_085_file_list_comes_from_index_or_directory, test_des_vcs_085_html_anchor_is_id_or_name, test_des_vcs_085_links_in_code_are_ignored, test_des_vcs_085_needless_exception_is_a_warning, test_des_vcs_085_non_text_files_are_leaves, test_des_vcs_085_percent_encoded_target_is_decoded, test_des_vcs_085_relative_links_resolve_from_the_linking_file, test_des_vcs_085_repeated_heading_gets_a_number, test_des_vcs_085_target_outside_docs_must_exist_but_is_not_followed, test_des_vcs_085_targets_beyond_the_repository_are_not_checked, test_des_vcs_085_warnings_appear_in_the_matrix, test_req_vcs_209_checker_reports_missing_anchor, test_req_vcs_209_checker_reports_missing_file, test_req_vcs_209_checker_reports_unreachable_file, test_req_vcs_209_docs_are_reachable_and_links_resolve, test_req_vcs_209_exception_with_reason_accepts_unreachable_file, test_req_vcs_209_exception_without_reason_is_an_error | — |
 | REQ-VCS-210 | DES-VCS-081, DES-VCS-082, DES-VCS-086, DES-VCS-087 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage | — |
 | REQ-VCS-211 | DES-VCS-081, DES-VCS-082, DES-VCS-084 | — | VER-VCS-026 | test_des_vcs_082_checker_reports_forbidden_imports, test_des_vcs_082_verification_modules_import_neither_product_nor_coverage, test_req_vcs_211_checker_accepts_direct_oracles, test_req_vcs_211_checker_accepts_oracle_in_helper_chain, test_req_vcs_211_checker_reports_helper_chain_without_oracle, test_req_vcs_211_checker_reports_only_test_functions, test_req_vcs_211_checker_reports_test_without_oracle, test_req_vcs_211_tests_have_an_oracle | — |
 
@@ -667,6 +667,20 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_des_vcs_078_two_way_native_scroll_and_stable_gutter` | test_scrollbars.py | DES-VCS-078 |
 | `test_des_vcs_082_checker_reports_forbidden_imports` | test_traceability.py | DES-VCS-082 |
 | `test_des_vcs_082_verification_modules_import_neither_product_nor_coverage` | test_traceability.py | DES-VCS-082 |
+| `test_des_vcs_085_anchor_follows_github_rule` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_exceptions_are_read_from_the_design_table` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_external_schemes_are_skipped` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_file_list_comes_from_index_or_directory` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_html_anchor_is_id_or_name` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_links_in_code_are_ignored` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_needless_exception_is_a_warning` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_non_text_files_are_leaves` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_percent_encoded_target_is_decoded` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_relative_links_resolve_from_the_linking_file` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_repeated_heading_gets_a_number` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_target_outside_docs_must_exist_but_is_not_followed` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_targets_beyond_the_repository_are_not_checked` | test_doc_links.py | DES-VCS-085 |
+| `test_des_vcs_085_warnings_appear_in_the_matrix` | test_doc_links.py | DES-VCS-085 |
 | `test_req_vcs_002_branch_upstream_and_ahead_behind_headers` | test_status.py | REQ-VCS-002 |
 | `test_req_vcs_002_list_shows_branch_and_number_of_changed_files` | test_model.py | REQ-VCS-002 |
 | `test_req_vcs_002_sidebar_line_shows_branch_and_ahead_behind_with_upstream` | test_model.py | REQ-VCS-002 |
@@ -871,6 +885,12 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | `test_req_vcs_208_checker_reports_test_of_superseded_requirement` | test_traceability.py | REQ-VCS-208 |
 | `test_req_vcs_208_checker_reports_test_of_withdrawn_design` | test_traceability.py | REQ-VCS-208 |
 | `test_req_vcs_208_tests_reach_a_live_requirement` | test_traceability.py | REQ-VCS-208 |
+| `test_req_vcs_209_checker_reports_missing_anchor` | test_doc_links.py | REQ-VCS-209 |
+| `test_req_vcs_209_checker_reports_missing_file` | test_doc_links.py | REQ-VCS-209 |
+| `test_req_vcs_209_checker_reports_unreachable_file` | test_doc_links.py | REQ-VCS-209 |
+| `test_req_vcs_209_docs_are_reachable_and_links_resolve` | test_doc_links.py | REQ-VCS-209 |
+| `test_req_vcs_209_exception_with_reason_accepts_unreachable_file` | test_doc_links.py | REQ-VCS-209 |
+| `test_req_vcs_209_exception_without_reason_is_an_error` | test_doc_links.py | REQ-VCS-209 |
 | `test_req_vcs_211_checker_accepts_direct_oracles` | test_oracle_rules.py | REQ-VCS-211 |
 | `test_req_vcs_211_checker_accepts_oracle_in_helper_chain` | test_oracle_rules.py | REQ-VCS-211 |
 | `test_req_vcs_211_checker_reports_helper_chain_without_oracle` | test_oracle_rules.py | REQ-VCS-211 |

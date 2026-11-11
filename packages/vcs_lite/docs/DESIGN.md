@@ -180,13 +180,14 @@ flowchart TB
         TG["test_coverage_gaps.py"]
         TR["test_coverage_review.py"]
     end
-    subgraph VER["tests/verification — czyste funkcje, bez vcs_lite i bez coverage"]
+    subgraph VER["tests/verification — bez vcs_lite i bez coverage; odczyt tylko w corpus i doc_sources"]
         CO["corpus<br/>wczytanie korpusu"]
         GR["trace_graph<br/>relacje ID"]
         RU["trace_rules<br/>REQ-VCS-200–208"]
         MA["trace_matrix<br/>TRACE.md"]
         OR["oracle_rules<br/>REQ-VCS-211"]
         DL["doc_links<br/>REQ-VCS-209"]
+        DS["doc_sources<br/>odczyt docs/ i indeksu git"]
         CG["coverage_gaps<br/>REQ-VCS-210"]
     end
     subgraph EDGE["brzeg — efekty uboczne"]
@@ -195,7 +196,8 @@ flowchart TB
     end
     TT --> CO & GR & RU & MA
     TO --> CO & OR
-    TD --> DL
+    TD --> DS --> DL
+    TT --> DS
     TG --> CG
     TR --> TOOL
     RU --> GR --> CO
@@ -207,10 +209,10 @@ flowchart TB
 
 | ID | Projekt | Powiązanie |
 |---|---|---|
-| DES-VCS-082 | Moduły i reguła zależności według diagramu. `tests/traceability.py` dzieli się na `corpus` (wczytanie dokumentów, testów i modułów), `trace_graph` (relacje: `covered_reqs`, `req_to_tests`, `module_ids` i pokrewne), `trace_rules` (sprawdzenia REQ-VCS-200–208) i `trace_matrix` (tekst `TRACE.md`) w pakiecie `tests/verification/`; `test_traceability.py` zostaje w miejscu, bo tę ścieżkę wskazują WSPOLPRACA i REQ-VCS-207. Decyzja agenta: czwarty moduł `trace_graph`, bo relacji używają zarówno reguły, jak i macierz; bez niego jedna z nich zależałaby od drugiej. Reguła zależności: moduły `tests/verification/` nie importują `vcs_lite` (kod produktu czytają jako tekst i AST, bez wykonywania) ani `coverage`; wyjątkiem jest adapter `coverage_data`. Zapis plików i uruchamianie procesów tylko w testach i w `tools/coverage_review.py`. | REQ-VCS-208–211, DEC-VCS-139 |
+| DES-VCS-082 | Moduły i reguła zależności według diagramu. `tests/traceability.py` dzieli się na `corpus` (wczytanie dokumentów, testów i modułów), `trace_graph` (relacje: `covered_reqs`, `req_to_tests`, `module_ids` i pokrewne), `trace_rules` (sprawdzenia REQ-VCS-200–208) i `trace_matrix` (tekst `TRACE.md`) w pakiecie `tests/verification/`; `test_traceability.py` zostaje w miejscu, bo tę ścieżkę wskazują WSPOLPRACA i REQ-VCS-207. Decyzja agenta: czwarty moduł `trace_graph`, bo relacji używają zarówno reguły, jak i macierz; bez niego jedna z nich zależałaby od drugiej. Reguła zależności: moduły `tests/verification/` nie importują `vcs_lite` (kod produktu czytają jako tekst i AST, bez wykonywania) ani `coverage`; wyjątkiem jest adapter `coverage_data`. Zapis plików i uruchamianie procesów tylko w testach i w `tools/coverage_review.py`; wyjątek: adapter odczytu `doc_sources` wywołuje `git ls-files`, które tylko czyta indeks (decyzja agenta 2026-11-12, jak odczyt plików w `corpus`). | REQ-VCS-208–211, DEC-VCS-139 |
 | DES-VCS-083 | REQ-VCS-208 w `trace_rules.check_208(corpus) -> list[str]`. Dla każdego testu z ID: zgłoszenie, gdy ID testu jest ZASTĄPIONE albo WYCOFANE, albo gdy zbiór REQ osiągalnych z ID nie zawiera żadnego REQ obowiązującego. Osiągalne REQ jak w `covered_reqs` (samo REQ, tagi AT, REQ wymienione w definicji ID, REQ wymieniające ID), z tym że definicja DES WYCOFANE nie daje drogi. Test o nazwie bez ID albo z ID niezdefiniowanym pozostaje w REQ-VCS-204 i nie jest zgłaszany drugi raz. | REQ-VCS-208 |
 | DES-VCS-084 | REQ-VCS-211 w `oracle_rules.tests_without_oracle(sources: Mapping[str, str]) -> list[str]`, gdzie klucz to ścieżka pliku w `tests/`, a wartość jego tekst. Funkcja ma wyrocznię, gdy jej ciało zawiera `assert`, wywołanie `raises`, `warns` albo `fail` (także jako `pytest.raises` i w `with`), albo wywołanie funkcji o nazwie, która ma wyrocznię. Zbiór funkcji z wyrocznią liczony jest do punktu stałego po wszystkich funkcjach z `tests/` (testy, `conftest.py`, `world.py`, moduły pomocnicze). Decyzja agenta: dopasowanie po nazwie, nie po imporcie; możliwe fałszywe uznanie przy dwóch funkcjach o tej samej nazwie jest akceptowane, bo reguła ma wyłapywać testy bez żadnego sprawdzenia. Zgłaszane są tylko testy w rozumieniu pytest: funkcje `test_…` w plikach `test_*.py` (także w podkatalogach); funkcje pomocnicze z innych plików, nawet o nazwie `test_…`, tylko użyczają wyroczni. | REQ-VCS-211 |
-| DES-VCS-085 | REQ-VCS-209 w `doc_links.check(files, texts, start, exceptions) -> DocReport(errors, warnings)`. `files`: ścieżki względem `docs/`, w kopii roboczej z `git ls-files docs`, a poza repozytorium (kopia indeksu) wszystkie pliki katalogu. `texts`: treść plików `.md` i `.html`. Odsyłacze: markdown `[tekst](cel)` i atrybuty `href`/`src` w HTML, poza blokami kodu i fragmentami w odwrotnych apostrofach; pomijane schematy `http`, `https`, `mailto`, `data`. Cel dekodowany z `%`; cel poza `docs/` musi istnieć, ale nie jest dalej przeglądany. Kotwica w pliku `.md`: identyfikator nagłówka według reguły GitHub (małe litery, usunięte znaki inne niż litery, cyfry, spacja, `-` i `_`, spacje na `-`, powtórzenia z przyrostkiem `-1`, `-2`); w `.html`: atrybut `id` lub `name`. Osiągalność: przejście po odsyłaczach od `PROMPT-STARTOWY.md` przez pliki `.md` i `.html`; inne pliki są liśćmi. Błędy: zepsuty odsyłacz, zepsuta kotwica, plik nieosiągalny bez wyjątku. Ostrzeżenia (do sekcji „Ostrzeżenia” w `TRACE.md`): wyjątek dla pliku osiągalnego albo nieistniejącego. Wyjątki: tabela „Wyjątki osiągalności dokumentów” poniżej. | REQ-VCS-209 |
+| DES-VCS-085 | REQ-VCS-209 w `doc_links.check(files, texts, start, exceptions, outside_exists) -> DocReport(errors, warnings)`; odczyt w adapterze `doc_sources` (`doc_files`, `read_texts`, `check_docs`). `files`: ścieżki względem `docs/`, w kopii roboczej z `git ls-files`, a poza repozytorium (kopia indeksu) wszystkie pliki katalogu. `texts`: treść plików `.md` i `.html`. Odsyłacze: markdown `[tekst](cel)` i atrybuty `href`/`src` w obu rodzajach plików; w Markdown poza blokami kodu i fragmentami w odwrotnych apostrofach, w HTML poza `<script>`. Pomijany każdy cel ze schematem (`http:`, `https:`, `mailto:`, `data:` i inne). Cel dekodowany z `%`, bez części `?…`; cel poza `docs/`, ale w repozytorium, musi istnieć i nie jest dalej przeglądany; cel poza repozytorium nie należy do commita, więc jak adres zewnętrzny nie jest sprawdzany (decyzja agenta 2026-11-12: w wyeksportowanej kopii indeksu wynik byłby inny niż w kopii roboczej). O dopuszczalności celu decyduje adapter (`outside_ok`). Plik z zepsutą kotwicą jest osiągalny, a błędem jest sama kotwica. Kotwica w pliku `.md`: identyfikator nagłówka według reguły GitHub (małe litery, usunięte znaki inne niż litery, cyfry, spacja, `-` i `_`, spacje na `-`, powtórzenia z przyrostkiem `-1`, `-2`; tekst fragmentów kodu zostaje, nagłówki w blokach kodu się nie liczą); w obu rodzajach plików także atrybut `id` lub `name`. Osiągalność: przejście po odsyłaczach od `PROMPT-STARTOWY.md` przez pliki `.md` i `.html`; inne pliki są liśćmi. Błędy: zepsuty odsyłacz, zepsuta kotwica, plik nieosiągalny bez wyjątku. Ostrzeżenia (do sekcji „Ostrzeżenia” w `TRACE.md`): wyjątek dla pliku osiągalnego albo nieistniejącego. Wyjątki: tabela „Wyjątki osiągalności dokumentów” poniżej. Ostrzeżenia trafiają do `TRACE.md` przez `test_req_vcs_207_matrix_is_generated`. Decyzja agenta 2026-11-12: przykładowe odnośniki w makiecie E-03 (`a.md`, `a2.md`, `b.md`, `b2.md`) wskazują `https://example.invalid/…`, bo pokazują zmianę celu odnośnika, a nie pliki repo; wygląd bez zmian. | REQ-VCS-209 |
 | DES-VCS-086 | REQ-VCS-210 w `coverage_gaps.analyse(coverage, sources, register) -> GapReport`. Funkcja to definicja `def` z kwalifikowaną nazwą (`Klasa.metoda`, `funkcja.wewnętrzna`) i zbiorem linii instrukcji ciała: bez docstringu i bez ciał zagnieżdżonych definicji (sam nagłówek zagnieżdżonego `def`/`class` należy do funkcji zewnętrznej). Funkcja niewykonana: żadna linia instrukcji nie jest w zbiorze wykonanych linii. Wyłączone: funkcje abstrakcyjne, czyli ciało złożone tylko z docstringu, `pass`, `...` lub `raise NotImplementedError` (porty Protocol). Odwołania do nazwy: wystąpienia całego słowa w tekstach `src/`, `tests/` i `tools/` poza linią własnej definicji. Rozstrzygnięcie według tabeli decyzyjnej T-VCS-02. `# pragma: no cover` nie wyłącza funkcji z analizy, bo analiza używa własnych zakresów z AST. | REQ-VCS-210 |
 | DES-VCS-087 | REQ-VCS-210: przebieg `tools/coverage_review.py --root <packages/vcs_lite kopii> --out <katalog poza kopią> --version <opis wersji>` według diagramu sekwencji. Konfiguracja `[tool.coverage.run]` w `pyproject.toml`: `branch = true`, `source_pkgs = ["vcs_lite"]`; bez `parallel` i `patch`, bo procesy potomne nie są mierzone (DEC-VCS-140); plik danych w katalogu wyjściowym. Pytest: `-p no:cacheprovider -q tests`, `PYTHONPATH=src`, pełny log do pliku. Funkcje wykonywane tylko w procesie potomnym (np. `vcs_lite/ui/main.py:main`) są w analizie niewykonane i wymagają wpisu ANALIZA z dowodem albo testu w procesie. Okno w pomiarze pamięci i w testach wydajności działa w osobnym procesie, więc zostaje bez instrumentacji. Kody wyjścia: 0 suita zaliczona i brak blokad, 1 suita niezaliczona (raport powstaje, ale luki nie są rozstrzygane), 3 suita zaliczona i są blokady; 2 zostaje dla błędów wywołania (`argparse`). Raport `raport.md`: wersja, zakres, czas przebiegu, blokady, kandydaci na kod martwy, luki zarejestrowane, wpisy nieaktualne, a dla każdego modułu liczba instrukcji, linii niewykonanych i gałęzi częściowych. | REQ-VCS-210, REQ-VCS-100, REQ-VCS-105, DEC-VCS-140 |
 
@@ -275,7 +277,7 @@ stateDiagram-v2
 | Ścieżka | Powód |
 |---|---|
 
-Lista jest pusta: sześć dzisiejszych plików bez odsyłacza dostaje odsyłacze w etapie 4. Nowy wyjątek wymaga powodu; wyjątek dla pliku już osiągalnego jest ostrzeżeniem.
+Lista jest pusta: w etapie 4 każdy plik `docs/` dostał odsyłacz tam, gdzie był już wymieniony z nazwy. Nowy wyjątek wymaga powodu; wyjątek dla pliku osiągalnego albo nieistniejącego jest ostrzeżeniem.
 
 #### Plan testów (VER-VCS-026)
 
@@ -297,7 +299,7 @@ Techniki projektowania testów:
 
 | Test | Wejście | Oczekiwany wynik |
 |---|---|---|
-| test porównawczy: stary `tests/traceability.py` z HEAD i nowe moduły na tym samym korpusie | prawdziwe repo po podziale | identyczne wyniki `check_200`–`check_206`, `req_to_tests`, korpus i tekst macierzy (z ostrzeżeniem i bez); wszystkie dotychczasowe testy REQ-VCS-200–207 przechodzą bez zmiany asercji. Decyzja agenta: dowód DEC-VCS-139 jako porównanie kodu na tym samym korpusie, bo nowe testy architektury same zmieniają `TRACE.md`; [wynik](experiments/trace-split-20261112/golden.log) |
+| test porównawczy: stary `tests/traceability.py` z HEAD i nowe moduły na tym samym korpusie | prawdziwe repo po podziale | identyczne wyniki `check_200`–`check_206`, `req_to_tests`, korpus i tekst macierzy (z ostrzeżeniem i bez); wszystkie dotychczasowe testy REQ-VCS-200–207 przechodzą bez zmiany asercji. Decyzja agenta: dowód DEC-VCS-139 jako porównanie kodu na tym samym korpusie, bo nowe testy architektury same zmieniają `TRACE.md`; [wynik](experiments/trace-split-20261112/golden.log), [skrypt](experiments/trace-split-20261112/golden.py), [czerwony log](experiments/trace-split-20261112/red.log) |
 | `test_des_vcs_082_verification_modules_import_neither_product_nor_coverage` | AST modułów `tests/verification/` | brak importu `vcs_lite` i `coverage` poza `coverage_data`; oblewa na przykładowym module z takim importem |
 
 **Etap 3 — REQ-VCS-208** (`tests/test_traceability.py`)
@@ -330,18 +332,22 @@ Techniki projektowania testów:
 | `test_req_vcs_209_checker_reports_missing_file` | odsyłacz do nieistniejącego pliku | błąd z plikiem źródłowym i celem |
 | `test_req_vcs_209_checker_reports_missing_anchor` | kotwica bez nagłówka | błąd |
 | `test_des_vcs_085_anchor_follows_github_rule` (parametryzowany) | nagłówki z półpauzą i myślnikiem (`--`), polskimi literami, nawiasami, kropką, powtórzeniem (`-1`) | kotwica uznana |
+| `test_des_vcs_085_repeated_heading_gets_a_number` | dwa nagłówki „Wynik” | `wynik` i `wynik-1` uznane, `wynik-2` błędem |
 | `test_des_vcs_085_html_anchor_is_id_or_name` | `id=` i `name=` w `.html` | kotwica uznana |
 | `test_des_vcs_085_links_in_code_are_ignored` | odsyłacz w bloku kodu i w odwrotnych apostrofach | brak błędu |
 | `test_des_vcs_085_external_schemes_are_skipped` | `http`, `https`, `mailto`, `data` | brak błędu |
 | `test_des_vcs_085_percent_encoded_target_is_decoded` | `%20` w ścieżce | cel znaleziony |
 | `test_des_vcs_085_target_outside_docs_must_exist_but_is_not_followed` | `../src/x.py` istniejący i nieistniejący; odsyłacze w pliku spoza `docs/` | błąd tylko dla nieistniejącego; plik spoza `docs/` nie poszerza osiągalności |
+| `test_des_vcs_085_relative_links_resolve_from_the_linking_file` | odsyłacze z pliku w podkatalogu, także `../` z kotwicą | brak błędu |
 | `test_req_vcs_209_checker_reports_unreachable_file` | plik bez odsyłacza | błąd |
 | `test_des_vcs_085_non_text_files_are_leaves` | obraz osiągalny przez `src=` | osiągalny, nieprzeglądany |
 | `test_req_vcs_209_exception_with_reason_accepts_unreachable_file` | wyjątek z powodem | brak błędu |
 | `test_req_vcs_209_exception_without_reason_is_an_error` | wyjątek z pustym powodem | błąd |
 | `test_des_vcs_085_needless_exception_is_a_warning` (parametryzowany) | wyjątek dla pliku osiągalnego; dla pliku nieistniejącego | ostrzeżenie, nie błąd |
+| `test_des_vcs_085_exceptions_are_read_from_the_design_table` | sekcja z tabelą, wiersz z pustym powodem, tabela poza sekcją | tylko wiersze tabeli z sekcji, odwrotne apostrofy usunięte |
 | `test_des_vcs_085_warnings_appear_in_the_matrix` | ostrzeżenie dokumentu | wiersz w sekcji „Ostrzeżenia” `TRACE.md` |
 | `test_des_vcs_085_file_list_comes_from_index_or_directory` | repo git z plikiem nieśledzonym; katalog bez `.git` | w repo plik nieśledzony pominięty; bez repo wszystkie pliki |
+| `test_des_vcs_085_targets_beyond_the_repository_are_not_checked` | odsyłacze do pliku w repozytorium, brakującego w repozytorium i poza repozytorium | błąd tylko dla brakującego w repozytorium |
 | `test_req_vcs_209_docs_are_reachable_and_links_resolve` | prawdziwe repo | brak błędów |
 
 **Etap 5 — REQ-VCS-210, analiza** (`tests/test_coverage_gaps.py`)

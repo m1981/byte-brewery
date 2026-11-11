@@ -10,8 +10,8 @@ Wiążąca [makieta P20](../ui-mockups/p20-paski-przewijania.html), DEC-VCS-130,
 
 Wzorzec wybrany przez użytkownika 2026-10-21 (DEC-VCS-045). Obowiązuje zamiast szkicu ASCII E-01 w SPEC.md. Źródła, w kolejności ważności:
 
-1. `E-01.html`: makieta, z której pochodzą wszystkie wartości poniżej (CSS w nagłówku pliku). `E-01-stany.html`: stany spoza makiety, zaakceptowane P2–P10 (DEC-VCS-049), źródło sekcji 8. `E-01-lista.html`: lista plików w stylu PyCharma (DEC-VCS-052–057), źródło sekcji 9; `E-01-scalanie.html`: merge w toku P11 (DEC-VCS-068, DEC-VCS-069); `E-01-podpowiedzi.html`: podpowiedzi i długie ścieżki P12 (DEC-VCS-071); `E-01-staged.html`: pusta grupa STAGED P13 (DEC-VCS-076); `E-01-widok.html`: przełącznik „Widok” P14 (DEC-VCS-092); `E-01-projekt.html`: drzewo PROJEKT (DEC-VCS-089); `E-04-szukaj.html`: okno „Szukaj w plikach”, układ A (DEC-VCS-097), źródło sekcji 10; `E-05-diff.html`: diff lewo–prawo w przeglądarce (DEC-VCS-107), źródło sekcji 11; `E-03-md-diff.html`: wyrenderowany diff Markdown, wariant A bez przekreśleń (DEC-VCS-078); `E-03-podkreslenia.html`: zmienione słowa podkreśleniem, wariant U2 (DEC-VCS-087; zastępuje tło słów z E-03); **zastępuje listę plików z `E-01.html` i kwadraty z P1**.
-2. `E-01.png`: zrzut makiety wykonany przez użytkownika (1135 × 712 px); pokazuje, jak wartości wyglądają razem.
+1. [`E-01.html`](E-01.html): makieta, z której pochodzą wszystkie wartości poniżej (CSS w nagłówku pliku). [`E-01-stany.html`](E-01-stany.html): stany spoza makiety, zaakceptowane P2–P10 (DEC-VCS-049), źródło sekcji 8. [`E-01-lista.html`](E-01-lista.html): lista plików w stylu PyCharma (DEC-VCS-052–057), źródło sekcji 9; [`E-01-scalanie.html`](E-01-scalanie.html): merge w toku P11 (DEC-VCS-068, DEC-VCS-069); [`E-01-podpowiedzi.html`](E-01-podpowiedzi.html): podpowiedzi i długie ścieżki P12 (DEC-VCS-071); [`E-01-staged.html`](E-01-staged.html): pusta grupa STAGED P13 (DEC-VCS-076); [`E-01-widok.html`](E-01-widok.html): przełącznik „Widok” P14 (DEC-VCS-092); [`E-01-projekt.html`](E-01-projekt.html): drzewo PROJEKT (DEC-VCS-089); [`E-04-szukaj.html`](E-04-szukaj.html): okno „Szukaj w plikach”, układ A (DEC-VCS-097), źródło sekcji 10; [`E-05-diff.html`](E-05-diff.html): diff lewo–prawo w przeglądarce (DEC-VCS-107), źródło sekcji 11; [`E-03-md-diff.html`](E-03-md-diff.html): wyrenderowany diff Markdown, wariant A bez przekreśleń (DEC-VCS-078); [`E-03-podkreslenia.html`](E-03-podkreslenia.html): zmienione słowa podkreśleniem, wariant U2 (DEC-VCS-087; zastępuje tło słów z E-03); **zastępuje listę plików z [`E-01.html`](E-01.html) i kwadraty z P1**.
+2. [`E-01.png`](E-01.png): zrzut makiety wykonany przez użytkownika (1135 × 712 px); pokazuje, jak wartości wyglądają razem.
 3. Ten dokument: każda wartość wypisana jawnie, z odwzorowaniem w Tk 8.6 i listą przybliżeń.
 
 Zasada: nic z makiety nie jest pomijane. Każde odstępstwo w implementacji ma wpis w sekcji „Przybliżenia w Tk” albo „Do ustalenia”. Jednostki: piksele CSS (1 px CSS = 1 punkt ekranu macOS, czyli tyle samo, co jednostka w Tk na macOS).
@@ -178,7 +178,7 @@ Pole wiadomości z tekstem zastępczym „Opis zmian…   ⌘↩ commit · ⌘�
 
 ## 8. Stany spoza makiety E-01 (P1 DEC-VCS-050, P2–P10 DEC-VCS-049)
 
-Źródło: `E-01-stany.html`. Nowe wartości: kropka „w toku”, pasek postępu, znak pustego stanu `#b9bac0`; reszta to tokeny z sekcji 1.
+Źródło: [`E-01-stany.html`](E-01-stany.html). Nowe wartości: kropka „w toku”, pasek postępu, znak pustego stanu `#b9bac0`; reszta to tokeny z sekcji 1.
 
 ### P1 Pliki w konflikcie
 Grupa CONFLICTS jako pierwsza na liście; nagłówek grupy w `conf` (reszta jak nagłówek grupy). Wiersz: nazwa pliku w kolorze `conf` (kwadrat „!” zastąpiony przez DEC-VCS-053), podpowiedź „rozwiąż w edytorze · spacja oznacz jako rozwiązany” („spacja” w stylu `kbd`). Spacja z plikiem zawierającym znaczniki: pasek błędu P3 z tytułem „Oznaczenie jako rozwiązany nie powiodło się” i treścią „<plik>: plik nadal zawiera znaczniki konfliktu (linia N).” (REQ-VCS-024).
@@ -234,7 +234,7 @@ Natywne `tkinter.messagebox.askyesno`. Tytuł: „Gałąź <gałąź> nie ma ups
 Chip „⎇ odłączony HEAD · <7 znaków commita>”. Pull nieaktywny, podpowiedź „Odłączony HEAD: brak gałęzi do pull”. Commit & Push nieaktywny, podpowiedź „Odłączony HEAD: brak gałęzi do wypchnięcia”. Commit aktywny.
 
 ### P11 Merge w toku (DEC-VCS-068, DEC-VCS-069)
-Źródło: `E-01-scalanie.html`. Dotyczy repo, w którym istnieje `MERGE_HEAD` (REQ-VCS-027).
+Źródło: [`E-01-scalanie.html`](E-01-scalanie.html). Dotyczy repo, w którym istnieje `MERGE_HEAD` (REQ-VCS-027).
 - chip „merge gotowy do commita” w pasku narzędzi, gdy merge trwa i nie ma konfliktów: tło `accent-soft`, tekst `accent`, grubość 600, wymiary jak chip gałęzi, w miejscu chipa P2; przy konfliktach zostaje chip P2;
 - pasek boczny: stan SCALANIE z §4; druga linia z dopiskiem „· merge” przy każdym trwającym merge, także w stanie KONFLIKT;
 - pusty stan, gdy lista plików jest pusta: znak „⑂” w `#b9bac0`, nagłówek „Merge gotowy do commita”, opis „Konflikty w <repo> są rozwiązane, a wynik jest taki sam jak ostatni commit. Wpisz wiadomość i zatwierdź, żeby zakończyć merge.”;
@@ -247,7 +247,7 @@ Chip „⎇ odłączony HEAD · <7 znaków commita>”. Pull nieaktywny, podpowi
 
 ## 9. Lista plików w stylu PyCharma (DEC-VCS-052–057)
 
-Źródło: `E-01-lista.html`. Zastępuje kwadraty statusu, wiersze 28 pt i ścieżkę „katalog/**nazwa**” z wcześniejszych sekcji.
+Źródło: [`E-01-lista.html`](E-01-lista.html). Zastępuje kwadraty statusu, wiersze 28 pt i ścieżkę „katalog/**nazwa**” z wcześniejszych sekcji.
 
 ### Kolory nazw plików
 
@@ -271,14 +271,14 @@ Chip „⎇ odłączony HEAD · <7 znaków commita>”. Pull nieaktywny, podpowi
 | nagłówek grupy | wysokość 24 = 6 (góra) + 15 + 3 (dół); od lewej 16 |
 | wiersz pliku i węzła folderu | wysokość 24; tekst wyśrodkowany w pionie |
 | widok płaski | nazwa pliku od 28; za nią folder nadrzędny (12, `dim`) po odstępie 8 |
-| pusta grupa STAGED (P13b) | gdy repo ma jakiekolwiek zmiany, nagłówek „STAGED 0” zostaje na swoim miejscu, a pod nim jeden wiersz 24 pt od 28: „pusto · spacja na pliku dodaje go do commita” (12, `dim`; „spacja” w stylu `kbd`); wiersza nie da się zaznaczyć ani najechać, strzałki i ⌘A go pomijają; repo bez zmian i merge bez plików bez zmian (P5, P11a) (DEC-VCS-076, `E-01-staged.html`) |
-| długi tekst (P12) | folder albo „← stara” skracane w środku („…”), żeby zostało 16 pt przed podpowiedzią, a bez niej przed prawą krawędzią wiersza (16 od prawej); nazwa pliku, która nie mieści się sama, dostaje „…” na końcu, a folder znika (DEC-VCS-071, `E-01-podpowiedzi.html`) |
+| pusta grupa STAGED (P13b) | gdy repo ma jakiekolwiek zmiany, nagłówek „STAGED 0” zostaje na swoim miejscu, a pod nim jeden wiersz 24 pt od 28: „pusto · spacja na pliku dodaje go do commita” (12, `dim`; „spacja” w stylu `kbd`); wiersza nie da się zaznaczyć ani najechać, strzałki i ⌘A go pomijają; repo bez zmian i merge bez plików bez zmian (P5, P11a) (DEC-VCS-076, [`E-01-staged.html`](E-01-staged.html)) |
+| długi tekst (P12) | folder albo „← stara” skracane w środku („…”), żeby zostało 16 pt przed podpowiedzią, a bez niej przed prawą krawędzią wiersza (16 od prawej); nazwa pliku, która nie mieści się sama, dostaje „…” na końcu, a folder znika (DEC-VCS-071, [`E-01-podpowiedzi.html`](E-01-podpowiedzi.html)) |
 | widok folderów | strzałka 28 (szerokość 12; „▾” rozwinięty, „▸” zwinięty, `dim`); ikona 46 (16 × 13, `folder-icon`); nazwa folderu 68; pliki w folderze od 68, pliki z katalogu głównego od 46; bez folderu za nazwą |
 | zmiana nazwy | „nowa” w kolorze `file-ren`, za nią „← stara” (12, `dim`) po odstępie 8 |
 | węzeł folderu | pełna ścieżka katalogu; liczba plików po odstępie 8; najpierw węzły alfabetycznie, potem pliki z katalogu głównego |
 | przycisk folderu | „+” w CHANGES i UNVERSIONED, „−” w STAGED, brak w CONFLICTS; pole 20 × 20, promień 5, 16 od prawej; widoczny na węźle pod kursorem i zaznaczonym; tło `folder-act-hover` |
-| przełącznik „Widok” | kapsułka Zmiany, Foldery, Projekt w pasku narzędzi, przed Pull (P14, `E-01-widok.html`, DEC-VCS-092); zastępuje pole „Pokaż foldery” |
-| drzewo PROJEKT | w widoku Projekt pod grupami zmian: nagłówek „PROJEKT N plików”, zagnieżdżone foldery co 18 pt (strzałka, ikona, nazwa), domyślnie zwinięte; zwinięty folder ze zmianami: „N zmian” 12 pt w `mod`; pliki niezmienione w `ink`, zmienione w kolorach statusu; podpowiedź na niezmienionym: „dwuklik czytaj” (`.md`) albo „dwuklik otwórz” (`E-01-projekt.html`, DEC-VCS-089) |
+| przełącznik „Widok” | kapsułka Zmiany, Foldery, Projekt w pasku narzędzi, przed Pull (P14, [`E-01-widok.html`](E-01-widok.html), DEC-VCS-092); zastępuje pole „Pokaż foldery” |
+| drzewo PROJEKT | w widoku Projekt pod grupami zmian: nagłówek „PROJEKT N plików”, zagnieżdżone foldery co 18 pt (strzałka, ikona, nazwa), domyślnie zwinięte; zwinięty folder ze zmianami: „N zmian” 12 pt w `mod`; pliki niezmienione w `ink`, zmienione w kolorach statusu; podpowiedź na niezmienionym: „dwuklik czytaj” (`.md`) albo „dwuklik otwórz” ([`E-01-projekt.html`](E-01-projekt.html), DEC-VCS-089) |
 
 ### Zachowanie
 
@@ -289,7 +289,7 @@ Chip „⎇ odłączony HEAD · <7 znaków commita>”. Pull nieaktywny, podpowi
 
 ## 10. Okno „Szukaj w plikach” E-04 (DEC-VCS-097)
 
-Źródło: `E-04-szukaj.html`, układ A (P15a) i stany P15c. Układ B (P15b) odrzucony.
+Źródło: [`E-04-szukaj.html`](E-04-szukaj.html), układ A (P15a) i stany P15c. Układ B (P15b) odrzucony.
 
 ### Nowe kolory
 
@@ -317,11 +317,11 @@ Chip „⎇ odłączony HEAD · <7 znaków commita>”. Pull nieaktywny, podpowi
 
 ## 11. Diff lewo–prawo w przeglądarce E-05 (DEC-VCS-107)
 
-Źródło: `E-05-diff.html` (P16a, P16b, P16c) z tabelą wartości. Strona dzieli z diffem Markdown pasek, kartę, paletę jasną i ciemną (DEC-VCS-082) i motyw z menu Widok → „Motyw stron w przeglądarce”. Nowe tokeny strony: `--gutter` dla numerów linii i `--filler` dla zakreskowanej drugiej strony; wartości w makiecie i w `core/pagekit.py` (to kolory strony w przeglądarce, nie okna Tk). Kod 13 pt o stałej szerokości, wysokość linii 1,55, numery 12 pt w kolumnie 52 pt; 3 linie kontekstu; długie linie zawijane (DEC-VCS-108).
+Źródło: [`E-05-diff.html`](E-05-diff.html) (P16a, P16b, P16c) z tabelą wartości. Strona dzieli z diffem Markdown pasek, kartę, paletę jasną i ciemną (DEC-VCS-082) i motyw z menu Widok → „Motyw stron w przeglądarce”. Nowe tokeny strony: `--gutter` dla numerów linii i `--filler` dla zakreskowanej drugiej strony; wartości w makiecie i w `core/pagekit.py` (to kolory strony w przeglądarce, nie okna Tk). Kod 13 pt o stałej szerokości, wysokość linii 1,55, numery 12 pt w kolumnie 52 pt; 3 linie kontekstu; długie linie zawijane (DEC-VCS-108).
 
 ## 12. Panel „Historia” E-06 (DEC-VCS-118, DEC-VCS-119)
 
-Źródło: `E-06-historia.html` (układ, okno z panelem, stany). Reguły zachowania: H-01–H-49 w `PROPOZYCJA-historia.md`.
+Źródło: [`E-06-historia.html`](E-06-historia.html) (układ, okno z panelem, stany). Reguły zachowania: H-01–H-49 w `PROPOZYCJA-historia.md`.
 
 ### Nowe kolory
 

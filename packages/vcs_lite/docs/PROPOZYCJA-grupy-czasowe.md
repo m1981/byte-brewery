@@ -71,7 +71,7 @@ Rozwinąć P17 o **delikatne separatory czasu wewnątrz obecnych grup Git**, dom
 
 Próg 5 min to kandydat do próby użytkowej, nie wynik optymalizacji: próbka nie ma oznaczonych prawdziwych sesji. Żeby uniknąć wielogodzinnych grup połączonych łańcuchem krótkich przerw, proponowany dodatkowy limit rozpiętości wynosi 15 min, liczony od najnowszego pliku grupy. Separator niczego nie stage'uje ani nie zmienia wyboru plików. Obliczenia przy dotychczasowym odświeżeniu; bez ciągłego obserwatora.
 
-Dlaczego: pomaga przeglądać serie zapisów, zachowując rozróżnienie Staged / Changes / Unversioned. Jeśli nie: wdrożyć samo zaakceptowane P17. Interaktywny podgląd wyników porównuje progi i podział statusów; nie zastępuje makiety finalnego wyglądu separatorów. Makieta P18 w stylu P17 jest przygotowana. Po akceptacji wyglądu: REQ/DES/AT i TDD.
+Dlaczego: pomaga przeglądać serie zapisów, zachowując rozróżnienie Staged / Changes / Unversioned. Jeśli nie: wdrożyć samo zaakceptowane P17. [Interaktywny podgląd wyników](experiments/time-groups-20261026/time-groups.html) porównuje progi i podział statusów; nie zastępuje makiety finalnego wyglądu separatorów. Makieta P18 w stylu P17 jest przygotowana. Po akceptacji wyglądu: REQ/DES/AT i TDD.
 
 Ograniczenia do uwzględnienia w specyfikacji: `mtime` przechowuje tylko ostatni zapis, kolejna edycja przenosi cały plik; checkout, kopiowanie i narzędzia mogą zmieniać lub zachować dawne czasy; Staged używa czasu pliku roboczego, nie czasu stage. Usunięte pliki zwykle nie mają `mtime`. Pełna kolumna +/− opisuje bieżący diff, a nie zmiany w danej serii zapisów.
 
