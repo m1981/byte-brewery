@@ -165,6 +165,121 @@ Zależności idą do środka: `ui` zna `app.search`, `app.search` zna tylko port
 
 DES-VCS-036–039 wchodzą do v1. Od DEC-VCS-102 porównanie odbywa się w przeglądarce, a Beyond Compare nie jest używany; strona jest tylko do odczytu (DEC-VCS-104).
 
+### Kontrola weryfikacji (REQ-VCS-208–211)
+
+Projekt dla [Kontroli weryfikacji](SPEC.md#kontrola-weryfikacji--przyjęte-2026-11-11). Zasada nadrzędna DES-VCS-081: logika jako czyste funkcje na prostych danych, wejście i wyjście tylko na brzegu. Każda reguła ma kontrakt (wejście, wyjście, format komunikatu), który testy sprawdzają wprost. Zgłoszenie ma postać `<miejsce>: <ID reguły>: <opis>`, np. `test_x.py::test_des_vcs_027_y: REQ-VCS-208: DES-VCS-027 jest WYCOFANE`; listy zgłoszeń są posortowane, więc wynik jest powtarzalny.
+
+#### Komponenty i zależności
+
+```mermaid
+flowchart TB
+    subgraph PY["pytest — każdy przebieg, poniżej 1 s"]
+        TT["test_traceability.py"]
+        TO["test_oracle_rules.py"]
+        TD["test_doc_links.py"]
+        TG["test_coverage_gaps.py"]
+        TR["test_coverage_review.py"]
+    end
+    subgraph VER["tests/verification — czyste funkcje, bez vcs_lite i bez coverage"]
+        CO["corpus<br/>wczytanie korpusu"]
+        GR["trace_graph<br/>relacje ID"]
+        RU["trace_rules<br/>REQ-VCS-200–208"]
+        MA["trace_matrix<br/>TRACE.md"]
+        OR["oracle_rules<br/>REQ-VCS-211"]
+        DL["doc_links<br/>REQ-VCS-209"]
+        CG["coverage_gaps<br/>REQ-VCS-210"]
+    end
+    subgraph EDGE["brzeg — efekty uboczne"]
+        TOOL["tools/coverage_review.py<br/>przebieg, raport, kod wyjścia"]
+        CD["coverage_data<br/>adapter pliku .coverage"]
+    end
+    TT --> CO & GR & RU & MA
+    TO --> CO & OR
+    TD --> DL
+    TG --> CG
+    TR --> TOOL
+    RU --> GR --> CO
+    MA --> GR
+    OR --> CO
+    TOOL --> CD & CG
+    CD --> LIB[("biblioteka coverage")]
+```
+
+| ID | Projekt | Powiązanie |
+|---|---|---|
+| DES-VCS-082 | Moduły i reguła zależności według diagramu. `tests/traceability.py` dzieli się na `corpus` (wczytanie dokumentów, testów i modułów), `trace_graph` (relacje: `covered_reqs`, `req_to_tests`, `module_ids` i pokrewne), `trace_rules` (sprawdzenia REQ-VCS-200–208) i `trace_matrix` (tekst `TRACE.md`) w pakiecie `tests/verification/`; `test_traceability.py` zostaje w miejscu, bo tę ścieżkę wskazują WSPOLPRACA i REQ-VCS-207. Decyzja agenta: czwarty moduł `trace_graph`, bo relacji używają zarówno reguły, jak i macierz; bez niego jedna z nich zależałaby od drugiej. Reguła zależności: moduły `tests/verification/` nie importują `vcs_lite` (kod produktu czytają jako tekst i AST, bez wykonywania) ani `coverage`; wyjątkiem jest adapter `coverage_data`. Zapis plików i uruchamianie procesów tylko w testach i w `tools/coverage_review.py`. | REQ-VCS-208–211, DEC-VCS-139 |
+| DES-VCS-083 | REQ-VCS-208 w `trace_rules.check_208(corpus) -> list[str]`. Dla każdego testu z ID: zgłoszenie, gdy ID testu jest ZASTĄPIONE albo WYCOFANE, albo gdy zbiór REQ osiągalnych z ID nie zawiera żadnego REQ obowiązującego. Osiągalne REQ jak w `covered_reqs` (samo REQ, tagi AT, REQ wymienione w definicji ID, REQ wymieniające ID), z tym że definicja DES WYCOFANE nie daje drogi. Test o nazwie bez ID albo z ID niezdefiniowanym pozostaje w REQ-VCS-204 i nie jest zgłaszany drugi raz. | REQ-VCS-208 |
+| DES-VCS-084 | REQ-VCS-211 w `oracle_rules.tests_without_oracle(sources: Mapping[str, str]) -> list[str]`, gdzie klucz to ścieżka pliku w `tests/`, a wartość jego tekst. Funkcja ma wyrocznię, gdy jej ciało zawiera `assert`, wywołanie `raises`, `warns` albo `fail` (także jako `pytest.raises` i w `with`), albo wywołanie funkcji o nazwie, która ma wyrocznię. Zbiór funkcji z wyrocznią liczony jest do punktu stałego po wszystkich funkcjach z `tests/` (testy, `conftest.py`, `world.py`, moduły pomocnicze). Decyzja agenta: dopasowanie po nazwie, nie po imporcie; możliwe fałszywe uznanie przy dwóch funkcjach o tej samej nazwie jest akceptowane, bo reguła ma wyłapywać testy bez żadnego sprawdzenia. Zgłaszane są tylko funkcje `test_…`. | REQ-VCS-211 |
+| DES-VCS-085 | REQ-VCS-209 w `doc_links.check(files, texts, start, exceptions) -> DocReport(errors, warnings)`. `files`: ścieżki względem `docs/`, w kopii roboczej z `git ls-files docs`, a poza repozytorium (kopia indeksu) wszystkie pliki katalogu. `texts`: treść plików `.md` i `.html`. Odsyłacze: markdown `[tekst](cel)` i atrybuty `href`/`src` w HTML, poza blokami kodu i fragmentami w odwrotnych apostrofach; pomijane schematy `http`, `https`, `mailto`, `data`. Cel dekodowany z `%`; cel poza `docs/` musi istnieć, ale nie jest dalej przeglądany. Kotwica w pliku `.md`: identyfikator nagłówka według reguły GitHub (małe litery, usunięte znaki inne niż litery, cyfry, spacja, `-` i `_`, spacje na `-`, powtórzenia z przyrostkiem `-1`, `-2`); w `.html`: atrybut `id` lub `name`. Osiągalność: przejście po odsyłaczach od `PROMPT-STARTOWY.md` przez pliki `.md` i `.html`; inne pliki są liśćmi. Błędy: zepsuty odsyłacz, zepsuta kotwica, plik nieosiągalny bez wyjątku. Ostrzeżenia (do sekcji „Ostrzeżenia” w `TRACE.md`): wyjątek dla pliku osiągalnego albo nieistniejącego. Wyjątki: tabela „Wyjątki osiągalności dokumentów” poniżej. | REQ-VCS-209 |
+| DES-VCS-086 | REQ-VCS-210 w `coverage_gaps.analyse(coverage, sources, register) -> GapReport`. Funkcja to definicja `def` z kwalifikowaną nazwą (`Klasa.metoda`, `funkcja.wewnętrzna`) i zbiorem linii instrukcji ciała: bez docstringu i bez ciał zagnieżdżonych definicji (sam nagłówek zagnieżdżonego `def`/`class` należy do funkcji zewnętrznej). Funkcja niewykonana: żadna linia instrukcji nie jest w zbiorze wykonanych linii. Wyłączone: funkcje abstrakcyjne, czyli ciało złożone tylko z docstringu, `pass`, `...` lub `raise NotImplementedError` (porty Protocol). Odwołania do nazwy: wystąpienia całego słowa w tekstach `src/`, `tests/` i `tools/` poza linią własnej definicji. Rozstrzygnięcie według tabeli decyzyjnej T-VCS-02. `# pragma: no cover` nie wyłącza funkcji z analizy, bo analiza używa własnych zakresów z AST. | REQ-VCS-210 |
+| DES-VCS-087 | REQ-VCS-210: przebieg `tools/coverage_review.py --root <packages/vcs_lite kopii> --out <katalog poza kopią> --version <opis wersji>` według diagramu sekwencji. Konfiguracja `[tool.coverage.run]` w `pyproject.toml`: `branch = true`, `parallel = true`, `patch = ["subprocess"]`, `source_pkgs = ["vcs_lite"]`; plik danych w katalogu wyjściowym. Pytest: `-p no:cacheprovider -q tests`, `PYTHONPATH=src`, pełny log do pliku. Okno mierzone przez `tests/measure_footprint.py` dostaje środowisko bez zmiennych `COVERAGE_*` (osobna funkcja budująca środowisko), więc pomiar pamięci zostaje bez instrumentacji. Kody wyjścia: 0 suita zaliczona i brak blokad, 1 suita niezaliczona (raport powstaje, ale luki nie są rozstrzygane), 3 suita zaliczona i są blokady; 2 zostaje dla błędów wywołania (`argparse`). Raport `raport.md`: wersja, zakres, czas przebiegu, blokady, kandydaci na kod martwy, luki zarejestrowane, wpisy nieaktualne, a dla każdego modułu liczba instrukcji, linii niewykonanych i gałęzi częściowych. | REQ-VCS-210, REQ-VCS-100, REQ-VCS-105 |
+
+#### Przebieg pomiaru pokrycia
+
+```mermaid
+sequenceDiagram
+    actor A as Agent
+    participant R as coverage_review
+    participant P as pytest pod coverage
+    participant C as procesy potomne
+    participant D as coverage_data
+    participant G as coverage_gaps
+    A->>R: --root kopii indeksu, --out, --version
+    R->>P: coverage run -m pytest tests (PYTHONPATH=src)
+    P->>C: mdpage, textpage, main z COVERAGE_PROCESS_CONFIG
+    Note over P,C: okno pomiaru pamięci startuje bez COVERAGE_*
+    C-->>R: pliki danych procesów (parallel)
+    P-->>R: kod wyjścia i pełny log
+    R->>R: coverage combine
+    R->>D: plik danych
+    D-->>R: wykonane linie, linie niewykonane i gałęzie częściowe per moduł
+    R->>G: dane pokrycia, teksty src/tests/tools, rejestr POKRYCIE.md
+    G-->>R: GapReport
+    R-->>A: raport.md, log, kod wyjścia 0, 1 albo 3
+```
+
+#### T-VCS-02 — rozstrzygnięcie funkcji w analizie luk
+
+Kolejność wierszy jest kolejnością sprawdzania; pierwszy pasujący rozstrzyga.
+
+| Warunek | Wpis w `POKRYCIE.md` | Wynik | Blokuje |
+|---|---|---|---|
+| wpis dla symbolu, którego nie ma w kodzie | dowolny | wpis nieaktualny | nie |
+| wpis z nieznaną kategorią, pustym uzasadnieniem lub dowodem, albo drugi wpis tego samego symbolu | dowolny | błąd rejestru | tak |
+| funkcja abstrakcyjna | — | pominięta | nie |
+| funkcja wykonana | brak | w porządku | nie |
+| funkcja wykonana | jest | wpis nieaktualny | nie |
+| funkcja niewykonana | ANALIZA lub DEZAKTYWOWANY | luka zarejestrowana | nie |
+| funkcja niewykonana, bez odwołań do nazwy | brak | kandydat na kod martwy | tak |
+| funkcja niewykonana, z odwołaniami | brak | luka bez rozstrzygnięcia | tak |
+
+Rejestr `docs/POKRYCIE.md`: tabela `| Symbol | Kategoria | Uzasadnienie | Dowód |`. Symbol to ścieżka modułu względem `src/` i kwalifikowana nazwa, np. `vcs_lite/ui/main.py:main`; klucz po nazwie, nie po linii, więc wpis przeżywa przesunięcia kodu. Dowód to odsyłacz do kroku MANUAL-UI, DES albo DEC. Kategorie trwałe tylko dwie; brak testu, brak w wymaganiach i kod martwy rozstrzyga się w przyroście, nie w rejestrze.
+
+#### Cykl życia luki
+
+```mermaid
+stateDiagram-v2
+    [*] --> Wykryta: funkcja niewykonana bez wpisu
+    state "Brak w wymaganiach" as Spec
+    state "Usunięta" as Usunieta
+    Wykryta --> Pokryta: dopisany test
+    Wykryta --> Usunieta: kod martwy usunięty
+    Wykryta --> Zarejestrowana: wpis ANALIZA lub DEZAKTYWOWANY
+    Wykryta --> Spec: decyzja użytkownika (CCIR)
+    Spec --> Pokryta: REQ, DES, test, kod
+    Zarejestrowana --> Nieaktualna: funkcja wykonana albo usunięta
+    Nieaktualna --> [*]: wpis usunięty z rejestru
+    Pokryta --> [*]
+    Usunieta --> [*]
+```
+
+#### Wyjątki osiągalności dokumentów
+
+| Ścieżka | Powód |
+|---|---|
+
+Lista jest pusta: sześć dzisiejszych plików bez odsyłacza dostaje odsyłacze w etapie 4. Nowy wyjątek wymaga powodu; wyjątek dla pliku już osiągalnego jest ostrzeżeniem.
+
 ## Uruchamianie
 
 | ID | Decyzja | REQ |
@@ -187,7 +302,7 @@ DES-VCS-036–039 wchodzą do v1. Od DEC-VCS-102 porównanie odbywa się w przeg
 | DES-VCS-035 | Test REQ-VCS-101: licznik wywołań w `gitcli` i sprawdzenie, że przez 10 s bezczynności bez fokusu nie było żadnego. | REQ-VCS-101 |
 | DES-VCS-047 | Dziennik wywołań gita: przy ustawionej zmiennej `VCS_LITE_GIT_LOG=<plik>` `GitCli.run` przed uruchomieniem gita dopisuje linię JSON `{"t": <time.monotonic()>, "pid": …, "cmd": "<podpolecenie gita>"}`, bez ścieżek i treści. Zapis przez `os.open(O_APPEND|O_CREAT|O_WRONLY)` jednym `os.write`, więc wątki się nie przeplatają. Bez zmiennej nie powstaje żaden plik. Proces potomny pomiaru zapisuje w dzienniku linię `ready`; test sprawdza brak wywołań gita między nią a końcem okna bezczynności. W kroku 13 `MANUAL-UI.md` agent uruchamia okno z tą zmienną i czyta dziennik. | REQ-VCS-101, DEC-VCS-063, DEC-VCS-067 |
 | DES-VCS-040 | Program sprawdzający śledzenie powiązań: `tests/traceability.py` (wczytanie dokumentów, testów i modułów, reguły, macierz) oraz `tests/test_traceability.py` (jeden test na regułę i testy samego programu). Zakresy z półpauzą są rozwijane; definicją jest wiersz tabeli zaczynający się od ID, nagłówek zaczynający się od ID albo tag `@AT_VCS_nnn`. Decyzje i wymagania oznaczone WYCOFANE lub ZASTĄPIONE nie liczą się jako pokrycie. Przełącznik `TDD_STARTED` w `test_traceability.py` włącza oblewanie za brak testów AT (DEC-VCS-037). Macierz trafia do `docs/TRACE.md`. | REQ-VCS-200–207, DEC-VCS-036, DEC-VCS-037 |
-| DES-VCS-081 | Kontrola weryfikacji w czterech zagadnieniach, każde z jednym powodem do zmiany: wczytanie korpusu, reguły (śledzenie ID, wyrocznia testów), spójność dokumentów, analiza luk pokrycia. Reguły i analiza to czyste funkcje; format `.coverage` zna jeden adapter; efekty uboczne tylko w `tools/coverage_review.py`; wyjątki dokumentów i rozstrzygnięcia luk w dokumentach, nie w kodzie. | REQ-VCS-208–211, DEC-VCS-137–139 |
+| DES-VCS-081 | Kontrola weryfikacji w czterech zagadnieniach, każde z jednym powodem do zmiany: wczytanie korpusu, reguły (śledzenie ID, wyrocznia testów), spójność dokumentów, analiza luk pokrycia. Reguły i analiza to czyste funkcje; format `.coverage` zna jeden adapter; efekty uboczne tylko w `tools/coverage_review.py`; wyjątki dokumentów i rozstrzygnięcia luk w dokumentach, nie w kodzie. Szczegóły: [Kontrola weryfikacji](#kontrola-weryfikacji-req-vcs-208211), DES-VCS-082–087. | REQ-VCS-208–211, DEC-VCS-137–139 |
 
 ## Kolejność realizacji
 
