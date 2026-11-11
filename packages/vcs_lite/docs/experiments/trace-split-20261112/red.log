@@ -1,0 +1,36 @@
+......................FF                                                 [100%]
+=================================== FAILURES ===================================
+______________ test_des_vcs_082_checker_reports_forbidden_imports ______________
+
+    def test_des_vcs_082_checker_reports_forbidden_imports():
+        sources = {
+            "a.py": "import vcs_lite.core.status\n",
+            "b.py": "from coverage import Coverage\n",
+            "coverage_data.py": "import coverage\n",
+            "c.py": "import ast\nfrom . import corpus\nfrom pathlib import Path\n",
+        }
+>       assert forbidden_imports(sources) == [
+            "verification/a.py: DES-VCS-082: importuje vcs_lite",
+            "verification/b.py: DES-VCS-082: importuje coverage",
+        ]
+E       AssertionError: assert [] == ['verificatio...uje coverage']
+E         
+E         Right contains 2 more items, first extra item: 'verification/a.py: DES-VCS-082: importuje vcs_lite'
+E         Use -v to get more diff
+
+tests/test_traceability.py:188: AssertionError
+__ test_des_vcs_082_verification_modules_import_neither_product_nor_coverage ___
+
+    def test_des_vcs_082_verification_modules_import_neither_product_nor_coverage():
+        sources = {p.name: p.read_text(encoding="utf-8") for p in VERIFICATION.glob("*.py")}
+>       assert SPLIT_MODULES <= sources.keys(), f"brak modułów: {sorted(SPLIT_MODULES - sources.keys())}"
+E       AssertionError: brak modułów: ['corpus.py', 'trace_graph.py', 'trace_matrix.py', 'trace_rules.py']
+E       assert {'corpus.py', 'trace_graph.py', 'trace_matrix.py', 'trace_rules.py'} <= dict_keys([])
+E        +  where dict_keys([]) = <built-in method keys of dict object at 0x109a89140>()
+E        +    where <built-in method keys of dict object at 0x109a89140> = {}.keys
+
+tests/test_traceability.py:196: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_traceability.py::test_des_vcs_082_checker_reports_forbidden_imports
+FAILED tests/test_traceability.py::test_des_vcs_082_verification_modules_import_neither_product_nor_coverage
+2 failed, 22 passed in 0.53s

@@ -1,0 +1,11 @@
+check_200: identyczne (0 zgłoszeń)
+check_201: identyczne (0 zgłoszeń)
+check_202: identyczne (0 zgłoszeń)
+check_203: identyczne (0 zgłoszeń)
+check_204: identyczne (0 zgłoszeń)
+check_205: identyczne (0 zgłoszeń)
+check_206: identyczne (0 zgłoszeń)
+render_matrix(warnings=[]): identyczne (151780 znaków)
+render_matrix(warnings=['ostrzeżenie próbne']): identyczne (151794 znaków)
+req_to_tests: identyczne
+korpus (definicje, odwołania, skróty, scenariusze, testy, moduły): identyczny
