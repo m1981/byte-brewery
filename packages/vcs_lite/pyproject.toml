@@ -20,3 +20,8 @@ packages = ["src/vcs_lite"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "tests"]
+
+[tool.coverage.run]
+# REQ-VCS-210, DES-VCS-087: branches of the pytest process only; subprocesses are not measured (DEC-VCS-140).
+branch = true
+source_pkgs = ["vcs_lite"]

@@ -228,9 +228,8 @@ def test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204(tmp_path):
 
 VERIFICATION = TESTS / "verification"
 EXPECTED_MODULES = {"corpus.py", "trace_graph.py", "trace_rules.py", "trace_matrix.py", "oracle_rules.py",
-                    "doc_links.py", "doc_sources.py"}
-FORBIDDEN_ROOTS = ("vcs_lite", "coverage")   # the product is read as text and AST, never imported
-ADAPTER_IMPORTS = {"coverage_data.py": {"coverage"}}   # the one adapter allowed to know the coverage format
+                    "doc_links.py", "doc_sources.py", "coverage_gaps.py", "coverage_data.py"}
+FORBIDDEN_ROOTS = ("vcs_lite", "coverage")   # the product is read as text and AST; coverage only as a JSON report
 
 
 def _imported_roots(tree: ast.AST) -> list[str]:
@@ -249,7 +248,7 @@ def forbidden_imports(sources: dict[str, str]) -> list[str]:
     return [f"verification/{name}: DES-VCS-082: importuje {root}"
             for name, text in sorted(sources.items())
             for root in _imported_roots(ast.parse(text))
-            if root in FORBIDDEN_ROOTS and root not in ADAPTER_IMPORTS.get(name, set())]
+            if root in FORBIDDEN_ROOTS]
 
 
 def test_des_vcs_082_checker_reports_forbidden_imports():
@@ -262,6 +261,7 @@ def test_des_vcs_082_checker_reports_forbidden_imports():
     assert forbidden_imports(sources) == [
         "verification/a.py: DES-VCS-082: importuje vcs_lite",
         "verification/b.py: DES-VCS-082: importuje coverage",
+        "verification/coverage_data.py: DES-VCS-082: importuje coverage",   # the adapter reads the JSON report instead
     ]
 
 
