@@ -66,6 +66,10 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | REQ-VCS-205 | DES-VCS-040 | — | VER-VCS-014 | test_req_vcs_205_checker_reports_confirmed_scenario_without_test, test_req_vcs_205_confirmed_scenarios_have_tests | — |
 | REQ-VCS-206 | DES-VCS-040 | — | VER-VCS-014 | test_req_vcs_206_checker_requires_trace_line, test_req_vcs_206_modules_carry_trace | — |
 | REQ-VCS-207 | DES-VCS-040 | — | VER-VCS-014 | test_req_vcs_207_matrix_is_generated, test_req_vcs_207_matrix_links_tests_through_referenced_ids | — |
+| REQ-VCS-208 | DES-VCS-081 | — | VER-VCS-026 | — | — |
+| REQ-VCS-209 | DES-VCS-081 | — | VER-VCS-026 | — | — |
+| REQ-VCS-210 | DES-VCS-081 | — | VER-VCS-026 | — | — |
+| REQ-VCS-211 | DES-VCS-081 | — | VER-VCS-026 | — | — |
 
 ## Wstecz: scenariusz → wymagania
 
@@ -226,6 +230,7 @@ Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować 
 | DES-VCS-078 | REQ-VCS-045 |
 | DES-VCS-079 | REQ-VCS-040 |
 | DES-VCS-080 | REQ-VCS-046 |
+| DES-VCS-081 | REQ-VCS-208, REQ-VCS-209, REQ-VCS-210, REQ-VCS-211 |
 
 ## Wstecz: test → ID
 

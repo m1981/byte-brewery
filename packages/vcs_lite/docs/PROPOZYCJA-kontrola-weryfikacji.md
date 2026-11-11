@@ -1,6 +1,6 @@
 # Propozycja: stała kontrola śledzenia, dokumentów i pokrycia (Q-VCS-069)
 
-Status: PROPOZYCJA, 2026-11-11. Odpowiedź na prośbę użytkownika o D3 z przeglądu pokrycia: „d3 zaproponuj jak to zrobic kompleksowo following SRP, separation of concern i rekomendowanych praktyk iznynierskich”. Pojęcia i źródła: [PRIMER-WERYFIKACJA](PRIMER-WERYFIKACJA.md). Wyniki przeglądu, z którego wyrasta propozycja: DEC-VCS-135, DEC-VCS-136.
+Status: PRZYJĘTE 2026-11-11 („d1-d3 tak”, DEC-VCS-137–139); obowiązujący zapis: [SPEC](SPEC.md#kontrola-weryfikacji--przyjęte-2026-11-11). Wersja z 2026-11-11. Odpowiedź na prośbę użytkownika o D3 z przeglądu pokrycia: „d3 zaproponuj jak to zrobic kompleksowo following SRP, separation of concern i rekomendowanych praktyk iznynierskich”. Pojęcia i źródła: [PRIMER-WERYFIKACJA](PRIMER-WERYFIKACJA.md). Wyniki przeglądu, z którego wyrasta propozycja: DEC-VCS-135, DEC-VCS-136.
 
 ## Cel
 

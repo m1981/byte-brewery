@@ -575,7 +575,7 @@ Testy noszą w nazwie identyfikator REQ, np. `test_req_vcs_005_stage_whole_file`
 | Q-VCS-066 | Wygląd separatorów czasu: [P18](ui-mockups/P18-grupy-czasowe.html). Użytkownik po zrzucie: „Same sekcje z ta linia sa super ale Jakos duzo szumu tutaj” i propozycja „x min ago, x h ago”. Nowa [makieta P19](ui-mockups/p19-etykiety-czasu.html): trzy warianty — Czas względny (rekomendacja), W nagłówku, Same linie. We wszystkich usunięte liczniki plików z separatorów; pełny zakres i licznik w dymku. Czas względny od najnowszego zapisu grupy. Szczegóły i konsekwencje w PROPOZYCJA-grupy-czasowe.md. | ROZSTRZYGNIĘTE: „super wykonaj”, DEC-VCS-127. Wybrany rekomendowany wariant Czas względny; agent wdraża P17 + P19. | DEC-VCS-125, DEC-VCS-126 |
 | Q-VCS-067 | Paski przewijania we wszystkich panelach. | ROZSTRZYGNIĘTE 2026-10-27: poprawiona makieta P20 przyjęta („jest pieknie tereaz, wykonaj”), DEC-VCS-130. Agent: wdrożenie i testy; użytkownik: zrzut gotowego okna. | REQ-VCS-045 |
 | Q-VCS-068 | Nowe funkcje z menu kontekstowych PyCharma (lista zmian, commit w historii, pliki commita); zrzuty i porównanie z vcs-lite: [pomysly/README.md](pomysly/README.md). Prośba użytkownika 2026-11-11: „dodaj zrzuty jako do analizy nowych fukcji jakie mam w glowie”. Czeka na wskazanie przez użytkownika, które funkcje i w jakiej kolejności; operacje zmieniające repo wymagają decyzji o backlogu v2 (DEC-VCS-011, REQ-VCS-017). | OTWARTE | REQ-VCS-017, DEC-VCS-011 |
-| Q-VCS-069 | Stała kontrola śledzenia, dokumentów i pokrycia (D3 przeglądu 2026-11-11, po DEC-VCS-135 i DEC-VCS-136): [PROPOZYCJA-kontrola-weryfikacji.md](PROPOZYCJA-kontrola-weryfikacji.md). Prośba użytkownika 2026-11-11: „d3 zaproponuj jak to zrobic kompleksowo following SRP, separation of concern i rekomendowanych praktyk iznynierskich”. Czeka na decyzję użytkownika o zakresie, bramce pokrycia i podziale `tests/traceability.py`. | OTWARTE | DEC-VCS-135, DEC-VCS-136 |
+| Q-VCS-069 | Stała kontrola śledzenia, dokumentów i pokrycia (D3 przeglądu 2026-11-11, po DEC-VCS-135 i DEC-VCS-136): [PROPOZYCJA-kontrola-weryfikacji.md](PROPOZYCJA-kontrola-weryfikacji.md). Prośba użytkownika 2026-11-11: „d3 zaproponuj jak to zrobic kompleksowo following SRP, separation of concern i rekomendowanych praktyk iznynierskich”. Czeka na decyzję użytkownika o zakresie, bramce pokrycia i podziale `tests/traceability.py`. | ROZSTRZYGNIĘTE 2026-11-11: „d1-d3 tak”, DEC-VCS-137–139; [przyjęte](#kontrola-weryfikacji--przyjęte-2026-11-11). | DEC-VCS-135, DEC-VCS-136 |
 | Q-VCS-013 | Czy szkic wiadomości commita (REQ-VCS-022) ma przetrwać zamknięcie narzędzia, czy wystarczy, że przetrwa przełączanie repo w trakcie pracy? | ROZSTRZYGNIĘTE 2026-10-21: wystarczy przełączanie repo, DEC-VCS-020. | REQ-VCS-022 |
 
 ### Warianty interfejsu jednego repo (Q-VCS-009)
@@ -607,8 +607,9 @@ Rozpoznanie z 2026-10-21 na tym Macu, PyCharm 2025.3.4 (build 253.32098.74).
 | Pamięć — REQ-VCS-100 i REQ-VCS-105 w [wymaganiach jakościowych](#wymagania-jakościowe). Scenariusze mają odrębne progi; zmiana DEC-VCS-134 dotyczy podstawowego. | Podstawowy scenariusz zaliczony na bazie `c19208d`: [wynik z próbkami i wersją](experiments/sdlc-stage4-20261029/existing-tests.json). Scenariusz 3000 plików ma wcześniejszy wynik w historii wdrożenia; etap 4 go nie powtarzał. Żaden pomiar nie gwarantuje wszystkich warunków użycia. | Agent: powtórzyć właściwy pomiar przy zmianie wpływającej na pamięć/wydajność. Nie powtarzać dla samej dokumentacji. |
 | Notatnik — REQ-VCS-046, DES-VCS-080, AT-VCS-070; [przyjęte reguły P21](#notatnik-p21--przyjęte-2026-10-28). | Wdrożony; [próby etapu 4](experiments/sdlc-stage4-20261029/probes.json) potwierdzają sprawdzone ścieżki. PIL-U-006 zamknięte: trwałe regresje niezależnego restartu, autozapisu i zamknięcia; [dowody](experiments/notes-lifecycle-20261029/verification.json). Próba ręczna 30 w [MANUAL-UI](MANUAL-UI.md) przyjęta 2026-11-11 („widzialem notatni P21 i akceptuje”). | Agent: utrzymać regresje przy zmianach notatek. |
 | Liczby zmian — REQ-VCS-040, REQ-VCS-043, przyjęte doprecyzowania B/E/F; [znaczenie liczb](SLOWNIK.md#liczby-zmian). | Kompaktowe kolory wdrożone. Konflikt naprawiony w `33a8bb7`, [44 testy na kopii indeksu](experiments/conflict-label-20261029/index-tests.log). PIL-U-004 zamknięte: zakres w REQ-VCS-040, regresje sum i przekazania do E; [dowody](experiments/commit-totals-20261029/verification.json). Próba ręczna 29 w [MANUAL-UI](MANUAL-UI.md) nie jest pełnym odbiorem B/E/F. | Agent: utrzymać regresje przy zmianach liczników; działania pilotażu zakończone. Użytkownik: późniejszy odbiór przygotowanej próby B/E/F. |
+| Kontrola weryfikacji — REQ-VCS-208–211, DEC-VCS-137–139; [przyjęte](#kontrola-weryfikacji--przyjęte-2026-11-11). | Etap 1 (specyfikacja), runda 1: problem, kontekst, wymagania. | Agent: runda 2 — projekt DES-VCS-081 z diagramami; runda 3 — plan testów VER-VCS-026; potem etap 2 (podział `tests/traceability.py`). |
 
-Nowe tematy: [Q-VCS-069](#rejestr-pytań) — propozycja stałej kontroli weryfikacji, właściciel użytkownik (decyzja); [Q-VCS-068](#rejestr-pytań), pomysły z menu PyCharma w [pomysly/README.md](pomysly/README.md); właściciel użytkownik — wskazać funkcje do analizy.
+Nowe tematy: [Q-VCS-068](#rejestr-pytań), pomysły z menu PyCharma w [pomysly/README.md](pomysly/README.md); właściciel użytkownik — wskazać funkcje do analizy.
 
 Pozostałe działania procesu, ich kolejność i kryteria: [bieżący rejestr pilotażu](PRZEGLAD-SDLC-REJESTR.md#ustalenia-i-działania). Nie dopisuj tu dziennika każdego testu. Aktualizuj tylko zmieniony stan, dowód i kolejny krok; szczegóły historyczne pozostają poniżej lub w rejestrze.
 
@@ -675,3 +676,40 @@ Następne kroki:
 **Historyczny wynik wdrożenia, przed zmianą progu DEC-VCS-134.** Aktualny stan i dowód: [Punkt wznowienia](#punkt-wznowienia).
 
 Wdrożenie P21: NotesPanel, NoteStore, zapis atomowy UTF-8, szkice per repo i ochrona zamknięcia przy błędzie zapisu; wyrównanie C/F i kompaktowe liczby w B. Testy notatek najpierw oblały (brak modułu), następnie przeszły. Kopia indeksu: **692 passed, 1 failed**; porażka AT-VCS-016: 77,5 MiB przy limicie 60 MiB, ponowienie pomiaru 74,7 MiB. Limit niezmieniony, brak rozstrzygnięcia przyczyny; zgodnie z DEC-VCS-077 bez dalszego badania niestabilności tego pomiaru. Test 3000 plików i pozostałe testy przeszły. Logi `/private/tmp/vcs-notes-full.log`, `/private/tmp/vcs-notes-memory-repeat.log`. Następna czynność użytkownika: próba ręczna 30 i zrzut P21.
+
+## Kontrola weryfikacji — przyjęte 2026-11-11
+
+Stała kontrola śledzenia, dokumentów i pokrycia (Q-VCS-069). Uzasadnienie i zakres: [propozycja](PROPOZYCJA-kontrola-weryfikacji.md); pojęcia: [primer](PRIMER-WERYFIKACJA.md). Techniki zapisu: opis problemu według szablonu dokumentu wizji RUP, diagram kontekstu, wymagania w składni EARS („Gdy …” — zdarzenie, „Jeśli …, to …” — sytuacja niepożądana). Projekt: DES-VCS-081 w [DESIGN](DESIGN.md).
+
+### Problem
+
+| | |
+|---|---|
+| **Problem** | Kontrola śledzenia (REQ-VCS-200–207) sprawdza, czy powiązania ID istnieją, a nie czy są prawdziwe. Nie widzi kodu niewykonanego w testach, testów poza macierzą, dokumentów bez odsyłacza ani testów bez wyroczni. |
+| **Dotyczy** | użytkownika, który decyduje na podstawie TRACE; agenta, który wznawia pracę z dokumentów; kodu i testów vcs-lite. |
+| **Skutek** | Przegląd 2026-11-11 znalazł ręcznie: funkcję martwą (DEC-VCS-135), trzy DES bez REQ z 22 testami poza macierzą, nieaktualny opis układu (DEC-VCS-136) i 6 dokumentów bez odsyłacza. Żadna kontrola nie zgłosiła tego sama. |
+| **Udane rozwiązanie** | Te same klasy luk zgłaszane przy każdym przyroście, każda z kategorią i rozstrzygnięciem, bez progów procentowych. Dla samej dokumentacji koszt poniżej sekundy; dla kodu tylko narzut pomiaru na pełnej suicie, która i tak jest uruchamiana. |
+
+### Kontekst: gdzie działają kontrole
+
+```mermaid
+flowchart LR
+    D["Decyzja DEC"] --> S["Specyfikacja<br/>REQ / DES / AT"] --> T["Test oblewa"] --> K["Kod"] --> V{"Weryfikacja<br/>kopii indeksu"}
+    V -->|"zawsze, poniżej 1 s"| P["pytest<br/>śledzenie ID: REQ-VCS-200–208<br/>dokumenty: REQ-VCS-209<br/>wyrocznia: REQ-VCS-211"]
+    V -->|"tylko zmiana src/"| C["coverage_review<br/>luki pokrycia: REQ-VCS-210<br/>rejestr POKRYCIE.md"]
+    P --> M["Commit przyrostu"]
+    C --> M
+```
+
+### Decyzje, wymagania, weryfikacja
+
+| ID | Treść | Powiązanie |
+|---|---|---|
+| DEC-VCS-137 | Przyjąć zakres i kolejność etapów 1–6 z propozycji Q-VCS-069: REQ-VCS-208–211, rejestr `docs/POKRYCIE.md`, odsyłacz do primera w PROMPT-STARTOWY w etapie 4. Testowanie mutacyjne i nieużywane tokeny `ui/theme.py` poza zakresem. | Użytkownik 2026-11-11: „d1-d3 tak”. |
+| DEC-VCS-138 | Bramka pokrycia: przy zmianie `src/` commit blokuje tylko funkcja nigdy niewykonana w pełnej suicie i bez wpisu w rejestrze; pozostałe luki w raporcie, bez progu procentowego. Krok pomiaru trafia do WSPOLPRACA w etapie 6. | Ta sama wypowiedź. |
+| DEC-VCS-139 | Podzielić `tests/traceability.py` na wczytanie korpusu, reguły i macierz, bez zmiany zachowania; dowód: `TRACE.md` identyczny bajt w bajt przed i po. | Ta sama wypowiedź. |
+| REQ-VCS-208 | Jeśli nazwa testu wskazuje ID, od którego nie prowadzi droga do żadnego REQ (wprost, przez tag AT ani przez powiązanie DES, VER, T lub S), to sprawdzenie śledzenia oblewa i podaje test oraz ID. | DEC-VCS-137, DES-VCS-081, VER-VCS-026 |
+| REQ-VCS-209 | Każdy plik w `docs/` jest osiągalny odsyłaczami od `PROMPT-STARTOWY.md` albo ma wpis na liście wyjątków z powodem. Jeśli odsyłacz względny wskazuje nieistniejący plik albo kotwica nieistniejący nagłówek, to sprawdzenie dokumentów oblewa i podaje plik oraz odsyłacz. | DEC-VCS-137, DES-VCS-081, VER-VCS-026 |
+| REQ-VCS-210 | Gdy przyrost zmienia `src/`, pełna suita na kopii indeksu działa z pomiarem pokrycia gałęzi, także w procesach potomnych. Jeśli funkcja w `src/vcs_lite/` nie wykonała się ani razu i nie ma wpisu w `docs/POKRYCIE.md` (kategoria ANALIZA albo DEZAKTYWOWANY, uzasadnienie, dowód), to przebieg oblewa. Raport oznacza funkcję niewykonaną bez odwołań do nazwy jako kandydata na kod martwy, wpis bez luki jako nieaktualny, a częściowe luki podaje bez progu. Pomiar pamięci (REQ-VCS-100, REQ-VCS-105) działa bez instrumentacji. | DEC-VCS-137, DEC-VCS-138, DES-VCS-081, VER-VCS-026 |
+| REQ-VCS-211 | Jeśli test nie ma asercji, `pytest.raises` ani wywołania funkcji pomocniczej z asercją, to sprawdzenie jakości testów oblewa i podaje test. | DEC-VCS-137, DES-VCS-081, VER-VCS-026 |
+| VER-VCS-026 | Testy reguł REQ-VCS-208, REQ-VCS-209 i REQ-VCS-211 na małych przykładach i na prawdziwym repo; testy analizy luk REQ-VCS-210 na danych bez `coverage`; przebieg `tools/coverage_review.py` na kopii indeksu z raportem i logiem; pomiar narzutu. Każdy test reguły najpierw oblewa na przykładzie. | REQ-VCS-208–211 |
