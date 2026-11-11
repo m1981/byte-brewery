@@ -157,7 +157,7 @@ SPACE = {
     "group_side": 16, "group_count_gap": 8,
     "row_height": 24, "row_side": 16, "hint_gap": 16,
     "change_heading": 28, "time_group_height": 24, "line_counts_width": 116,
-    "line_count_width": 54, "line_count_gap": 8, "inline_hint_min_width": 650,
+    "line_count_width": 54, "inline_hint_min_width": 650,
     "indent_flat": 28, "indent_chevron": 28, "chevron_width": 12, "indent_icon": 46, "indent_child": 68,
     "folder_icon": (16, 13), "suffix_gap": 8,
     "folder_act": 20, "folder_act_radius": 5,
