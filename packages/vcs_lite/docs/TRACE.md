@@ -1,6 +1,6 @@
 # vcs-lite — macierz śledzenia powiązań
 
-Plik generowany przez `tests/test_traceability.py` (REQ-VCS-207). Nie edytować ręcznie.
+Plik generowany przez `tools/write_trace.py` (REQ-VCS-207); `tests/test_traceability.py` sprawdza jego aktualność. Nie edytować ręcznie.
 
 ## Wymaganie → projekt, scenariusze, weryfikacja, testy, kod
 

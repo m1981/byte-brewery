@@ -203,6 +203,7 @@ def test_req_vcs_207_generator_writes_the_matrix_and_is_idempotent(tmp_path, mon
     assert trace.is_file(), "generator nie zapisał docs/TRACE.md"
     assert trace.read_bytes() == expected_matrix(tmp_path).encode("utf-8")
     assert "| REQ-VCS-001 |" in trace.read_text(encoding="utf-8")
+    assert "Plik generowany przez `tools/write_trace.py`" in trace.read_text(encoding="utf-8").splitlines()[2]
     assert trace_mismatch(tmp_path) is None
     first = _state(trace)
     monkeypatch.chdir(tmp_path)   # run from the package folder, without --root
