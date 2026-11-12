@@ -1,11 +1,14 @@
-"""REQ-VCS-210: the coverage review tool with a fake runner — commands, exit codes, report (DES-VCS-087)."""
+"""REQ-VCS-210: the coverage review tool with a fake runner — commands, exit codes, report (DES-VCS-087), pinning (DES-VCS-088)."""
 
 from __future__ import annotations
 
 import importlib.util
 import json
+import platform
 import sys
+from importlib import metadata
 from pathlib import Path
+from types import SimpleNamespace
 
 import coverage
 import pytest
@@ -20,6 +23,8 @@ spec.loader.exec_module(coverage_review)
 
 MODULE_TEXT = '"""Doc."""\n\ndef used():\n    return 1\n\ndef unused():\n    return 2\n'
 HEADER = "| Symbol | Kategoria | Uzasadnienie | Dowód |\n|---|---|---|---|\n"
+TREE = "0123456789abcdef0123456789abcdef01234567"   # what `git write-tree` printed before the export
+SUMMARY = "5 passed in 1.23s"
 
 
 @pytest.fixture
@@ -49,27 +54,30 @@ class FakeRun:
     """Stands in for the processes: records each call, answers pytest with a code, writes the JSON report on request.
 
     `json_code` is the exit code of `coverage json`; `json_written=False` makes it leave no report file;
-    `json_text` replaces the written report.
+    `json_text` replaces the written report. `pytest_log` is what pytest wrote, ending with its summary line.
     """
 
     def __init__(self, pytest_code: int, executed: list[int], json_code: int = 0, json_written: bool = True,
-                 json_text: str | None = None):
+                 json_text: str | None = None, pytest_log: str = f"....\n{SUMMARY}\n"):
         self.pytest_code, self.executed, self.calls = pytest_code, executed, []
         self.json_code, self.json_written, self.json_text = json_code, json_written, json_text
+        self.pytest_log = pytest_log
 
     def __call__(self, cmd, cwd, env, log):
         self.calls.append((cmd, cwd, env, log))
-        log.write_text("log\n", encoding="utf-8")
         if "pytest" in cmd:
+            log.write_text(self.pytest_log, encoding="utf-8")
             return self.pytest_code
+        log.write_text("log\n", encoding="utf-8")
         if self.json_written:
             text = _json_report(self.executed) if self.json_text is None else self.json_text
             Path(cmd[cmd.index("-o") + 1]).write_text(text, encoding="utf-8")
         return self.json_code
 
 
-def _main(root: Path, out: Path, run: FakeRun) -> int:
-    return coverage_review.main(["--root", str(root), "--out", str(out), "--version", "abc123"], run=run, clock=iter([10.0, 22.5]).__next__)
+def _main(root: Path, out: Path, run: FakeRun, tree: str = TREE) -> int:
+    return coverage_review.main(["--root", str(root), "--out", str(out), "--version", "abc123", "--tree", tree], run=run,
+                                clock=iter([10.0, 22.5]).__next__)
 
 
 def _outcome(root: Path, out: Path, run: FakeRun) -> int | str:
@@ -95,9 +103,9 @@ def test_des_vcs_087_exit_codes(root, tmp_path, pytest_code, executed, json_code
 
 def test_des_vcs_087_invalid_arguments_exit_2(root, tmp_path):
     with pytest.raises(SystemExit) as no_root:
-        coverage_review.main(["--out", str(tmp_path / "out"), "--version", "v"], run=FakeRun(0, []))
+        coverage_review.main(["--out", str(tmp_path / "out"), "--version", "v", "--tree", TREE], run=FakeRun(0, []))
     with pytest.raises(SystemExit) as out_inside:
-        coverage_review.main(["--root", str(root), "--out", str(root / "out"), "--version", "v"], run=FakeRun(0, []))
+        coverage_review.main(["--root", str(root), "--out", str(root / "out"), "--version", "v", "--tree", TREE], run=FakeRun(0, []))
     assert (no_root.value.code, out_inside.value.code) == (2, 2)
 
 
@@ -163,7 +171,8 @@ def test_des_vcs_087_report_sections_are_complete_and_sorted():
                 Finding("vcs_lite/a.py:bad", Result.REGISTER_ERROR, "pusty dowód"))
     coverage = {"vcs_lite/b.py": FileCoverage(frozenset({1}), frozenset({2, 3}), 3, 1),
                 "vcs_lite/a.py": FileCoverage(frozenset({1, 2}), frozenset(), 2, 0)}
-    text = coverage_review.render_report(GapReport(findings), coverage, version="abc123", scope="pełna suita", seconds=12.5)
+    text = coverage_review.render(coverage_review.report_lines(GapReport(findings), coverage), version="abc123",
+                                  scope="pełna suita", seconds=12.5)
     headings = ["# Raport pokrycia — REQ-VCS-210", "## Błędy rejestru (blokują)", "## Luki bez rozstrzygnięcia (blokują)",
                 "## Kandydaci na kod martwy (blokują)", "## Luki zarejestrowane", "## Wpisy nieaktualne", "## Moduły"]
     assert [h for h in headings if h not in text] == []
@@ -205,3 +214,100 @@ def test_des_vcs_087_unreadable_json_report_is_a_measurement_failure(root, tmp_p
     text = (out / "raport.md").read_text(encoding="utf-8")
     assert "- Awaria pomiaru: nieczytelny coverage.json: " in text and problem in text
     assert "coverage-json.log" in text and "## Moduły" not in text
+
+
+# DES-VCS-088 (DEC-VCS-142): the result is pinned to the index tree, the tools and the pytest summary.
+
+VARIANTS = {   # exit code: the fake run and the number of passed tests its pytest summary gives
+    0: (dict(pytest_code=0, executed=ALL_LINES, pytest_log="....\n5 passed in 1.23s\n"), 5),
+    1: (dict(pytest_code=1, executed=ALL_LINES, pytest_log="F...\n1 failed, 4 passed in 1.23s\n"), 4),
+    3: (dict(pytest_code=0, executed=[1, 3, 4, 6], pytest_log="....\n5 passed, 1 warning in 1.23s\n"), 5),
+    4: (dict(pytest_code=0, executed=ALL_LINES, json_code=1, pytest_log="....\n5 passed in 1.23s (0:00:01)\n"), 5),
+}
+
+
+def _exit_code(call) -> int | str:
+    """The exit code of a call that may end with SystemExit (argparse), or the exception it let through."""
+    try:
+        return call()
+    except SystemExit as stop:
+        return stop.code
+    except Exception as error:  # noqa: BLE001 - a crash is reported as a wrong outcome
+        return repr(error)
+
+
+@pytest.mark.parametrize("code", sorted(VARIANTS))
+def test_des_vcs_088_report_pins_tree_tools_and_pytest_summary(root, tmp_path, code):
+    fake, passed = VARIANTS[code]
+    out = tmp_path / "out"
+    assert _outcome(root, out, FakeRun(**fake)) == code
+    text = (out / "raport.md").read_text(encoding="utf-8")
+    summary = fake["pytest_log"].splitlines()[-1]
+    expected = [f"- Drzewo indeksu: {TREE}", f"- Python: {platform.python_version()}",
+                f"- pytest: {metadata.version('pytest')}", f"- coverage: {metadata.version('coverage')}",
+                f"- Podsumowanie pytest: {summary}",
+                f"- Trailer: `Verified: coverage_review={code} tests={passed} tree={TREE}`"]
+    assert [line for line in expected if line not in text.splitlines()] == []
+
+
+@pytest.mark.parametrize("code", sorted(VARIANTS))
+def test_des_vcs_088_trailer_for_every_exit_code(root, tmp_path, code):
+    fake, passed = VARIANTS[code]
+    out = tmp_path / "out"
+    assert _outcome(root, out, FakeRun(**fake)) == code
+    trailer = out / "trailer.txt"
+    assert trailer.is_file(), sorted(p.name for p in out.iterdir())
+    assert trailer.read_text(encoding="utf-8") == f"Verified: coverage_review={code} tests={passed} tree={TREE}\n"
+
+
+@pytest.mark.parametrize("pytest_log", [
+    "",                                                                                   # nothing was written
+    "....\nTraceback (most recent call last):\n  File \"x.py\", line 1\nKeyboardInterrupt\n",   # the run was cut off
+])
+def test_des_vcs_088_unreadable_pytest_summary_gives_question_mark(root, tmp_path, pytest_log):
+    out = tmp_path / "out"
+    assert _outcome(root, out, FakeRun(0, ALL_LINES, pytest_log=pytest_log)) == 0   # the count does not decide the code
+    trailer = out / "trailer.txt"
+    assert trailer.is_file(), sorted(p.name for p in out.iterdir())
+    assert trailer.read_text(encoding="utf-8") == f"Verified: coverage_review=0 tests=? tree={TREE}\n"
+    lines = (out / "raport.md").read_text(encoding="utf-8").splitlines()
+    assert [line for line in lines if line.startswith("- Podsumowanie pytest: nie odczytano")] != [], lines
+
+
+@pytest.mark.parametrize("log_text, summary, passed", [
+    ("....\n859 passed in 92.29s\n", "859 passed in 92.29s", 859),
+    ("859 passed, 2 warnings in 92.29s (0:01:32)\n", "859 passed, 2 warnings in 92.29s (0:01:32)", 859),
+    ("===== 3 passed in 0.10s =====\n", "3 passed in 0.10s", 3),
+    ("1 failed, 4 passed, 1 skipped in 1.00s\n", "1 failed, 4 passed, 1 skipped in 1.00s", 4),
+    ("3 passed, 1 xpassed in 1.00s\n", "3 passed, 1 xpassed in 1.00s", 3),
+    ("2 failed in 1s\n", "2 failed in 1s", 0),
+    ("1 error in 0.50s\n", "1 error in 0.50s", 0),
+    ("no tests ran in 0.01s\n", "no tests ran in 0.01s", 0),
+    ("1 passed in 0.10s\n\n\n", "1 passed in 0.10s", 1),
+    ("5 passed in 1.00s\nTraceback (most recent call last):\n", None, None),
+    ("passed in 1.00s\n", None, None),
+    ("", None, None),
+])
+def test_des_vcs_088_pytest_summary_line(log_text, summary, passed):
+    assert coverage_review.pytest_summary(log_text) == (summary, passed)
+
+
+@pytest.mark.parametrize("tree", ["", "abc", "a" * 39, "a" * 41, "a" * 63, "A" * 40, "g" * 40, " " + "a" * 40])
+def test_des_vcs_088_tree_must_be_an_object_name(root, tmp_path, tree):
+    out, run = tmp_path / "out", FakeRun(0, ALL_LINES)
+    assert (_exit_code(lambda: _main(root, out, run, tree=tree)), run.calls, out.exists()) == (2, [], False)
+    for valid in ("a" * 40, "b" * 64):
+        assert _exit_code(lambda: _main(root, tmp_path / valid[:4], FakeRun(0, ALL_LINES), tree=valid)) == 0
+
+
+def test_des_vcs_088_missing_tool_version_is_reported_not_raised(root, tmp_path, monkeypatch):
+    def version(name):
+        if name == "coverage":
+            raise metadata.PackageNotFoundError(name)
+        return metadata.version(name)
+    monkeypatch.setattr(coverage_review, "metadata",
+                        SimpleNamespace(version=version, PackageNotFoundError=metadata.PackageNotFoundError))
+    out = tmp_path / "out"
+    assert _outcome(root, out, FakeRun(0, ALL_LINES)) == 0
+    lines = (out / "raport.md").read_text(encoding="utf-8").splitlines()
+    assert "- coverage: brak" in lines and f"- pytest: {metadata.version('pytest')}" in lines
