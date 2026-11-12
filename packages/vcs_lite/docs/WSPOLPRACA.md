@@ -31,6 +31,7 @@ Wspólny język rozmów, makiet i kodu: [SLOWNIK.md](SLOWNIK.md). Dla paneli uż
 - Język polski.
 - **Commit i push:** od 2026-10-26 obowiązuje polecenie użytkownika „rob commity po kazdym logicznym przyroscie”. Agent wykonuje commit po logicznym przyroście bez ponownego pytania. Push wykonuje użytkownik albo agent na wyraźne polecenie; zgoda na commit nie obejmuje pushowania. Ta reguła zastępuje dawną zasadę „commity i pushe robi użytkownik”.
 - Dodawaj i commituj tylko jawnie wskazane ścieżki (`git add <ścieżki>`, `git commit -- <ścieżki>`), nigdy cały katalog. Zachowuj niezwiązane zmiany użytkownika w indeksie i kopii roboczej. Przed commitem sprawdź przygotowaną wersję: `git checkout-index --all --prefix=<katalog tymczasowy>/`, dobrane testy w tej kopii, [kontrola TRACE przed/po](#kontrola-aktualności-trace-na-kopii-indeksu) i pełny log wyniku. Dla samej dokumentacji wystarczy kontrola odnośników/treści i istniejące testy śledzenia, bez pełnej suity produktu.
+- **Pokrycie przy zmianie `src/`** (REQ-VCS-210, DEC-VCS-138, od 2026-11-12): pełną suitę na kopii indeksu uruchamia [przegląd pokrycia](#przegląd-pokrycia-na-kopii-indeksu) zamiast zwykłego pytest. Kod 3 blokuje commit; lukę rozstrzyga się w tym samym przyroście. Przyrost bez zmiany `src/` (dokumenty, same testy) nie wymaga przeglądu.
 - Nowe wymagania: najpierw commit specyfikacji, potem kod z testami i wygenerowanym TRACE. Naprawa zachowania już wymaganego korzysta z istniejących ID.
 - TDD, nazwy testów od ID, linia `Trace:` w modułach.
 - Zrzuty robi użytkownik; agent uruchamia okno i porównuje zrzut ze wzorcem.
@@ -64,3 +65,32 @@ sys.exit(result.returncode or (0 if current else 1))
 Jeśli kontrola odrzuci aktualność, nie commituj na podstawie naprawionej kopii. W kopii roboczej wygeneruj TRACE jawnie: `python -m pytest -p no:cacheprovider -q tests/test_traceability.py -k test_req_vcs_207_matrix_is_generated`. Sprawdź różnicę, dodaj wyłącznie `docs/TRACE.md` oraz właściwe pliki przyrostu do indeksu, wyeksportuj **nową** kopię i ponów kontrolę. Jeśli pytest zgłosił inne błędy, usuń ich przyczynę przed ponowną weryfikacją. Generator pozostaje dostępny osobno; nie wolno uznać jego sukcesu za dowód aktualności wejścia.
 
 To kontrola wersji zapisanej i powiązań, nie dowód poprawności zachowania produktu. Dobierz osobno testy zmienionego zachowania. Nie trzeba powtarzać pełnej suity tylko z powodu aktualizacji TRACE.
+
+## Przegląd pokrycia na kopii indeksu
+
+Dla przyrostu, który zmienia `src/` (REQ-VCS-210, DEC-VCS-138). Projekt: DES-VCS-086, DES-VCS-087, tabela [T-VCS-02](DESIGN.md#t-vcs-02--rozstrzygnięcie-funkcji-w-analizie-luk); pojęcia: [primer, rozdział 3](PRIMER-WERYFIKACJA.md#3-analiza-pokrycia-strukturalnego-structural-coverage-analysis).
+
+1. Po `git checkout-index --all --prefix=<kopia>/` uruchom skrypt **z tej samej kopii** (importuje jej `tests/verification`), Pythonem z `.venv` repo głównego, z katalogiem wyników poza kopią:
+
+   ```bash
+   python <kopia>/packages/vcs_lite/tools/coverage_review.py --root <kopia>/packages/vcs_lite --out <katalog wyników> --version "<commit bazowy + opis przyrostu>"
+   ```
+
+   Skrypt: [tools/coverage_review.py](../tools/coverage_review.py). Wyniki: `pytest.log` (pełny log suity), `coverage.json`, `raport.md`. Ten przebieg zastępuje zwykłą pełną suitę; kontrola TRACE wyżej zostaje osobnym krokiem.
+2. Przeczytaj `pytest.log` w całości i `raport.md`. Kod wyjścia:
+
+   | Kod | Znaczenie | Działanie |
+   |---|---|---|
+   | 0 | suita zaliczona, brak blokad | można commitować |
+   | 1 | suita niezaliczona | napraw przyczynę według `pytest.log`; luk nie rozstrzygano |
+   | 2 | błędne wywołanie, np. `--out` wewnątrz kopii | popraw polecenie |
+   | 3 | suita zaliczona, są blokady | rozstrzygnij każdą pozycję niżej, dodaj zmiany do indeksu, wyeksportuj **nową** kopię i powtórz |
+
+3. Rozstrzygnięcie pozycji raportu:
+   - **luka bez rozstrzygnięcia:** dopisz test (obsługę zdarzeń wywołuj wprost, system zastępuj atrapą) i sprawdź, że oblewa po zepsuciu funkcji; wpis ANALIZA tylko wtedy, gdy zachowanie wymaga prawdziwego systemu, z dowodem (krok MANUAL-UI, nazwany test, DES);
+   - **kandydat na kod martwy:** usuń kod, a gdy to dostęp dynamiczny, dopisz test, który go wykonuje;
+   - **błąd rejestru, wpis nieaktualny:** popraw albo usuń wiersz w [rejestrze](POKRYCIE.md);
+   - brak w wymaganiach albo zmiana zaakceptowanego zachowania to sprawa do użytkownika (CCIR), nie wpis w rejestrze.
+4. W wiadomości do użytkownika podaj kod wyjścia, liczbę testów, blokady i ich rozstrzygnięcie. Raport kopiuj do `docs/experiments/` tylko przy zamknięciu etapu albo zmianie rejestru.
+
+Pomiar obejmuje tylko proces pytest (DEC-VCS-140); pomiar pamięci i testy wydajności działają w osobnych procesach, więc instrumentacja ich nie zmienia.
