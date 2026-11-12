@@ -31,7 +31,7 @@ Wspólny język rozmów, makiet i kodu: [SLOWNIK.md](SLOWNIK.md). Dla paneli uż
 - Język polski.
 - **Commit i push:** od 2026-10-26 obowiązuje polecenie użytkownika „rob commity po kazdym logicznym przyroscie”. Agent wykonuje commit po logicznym przyroście bez ponownego pytania. Push wykonuje użytkownik albo agent na wyraźne polecenie; zgoda na commit nie obejmuje pushowania. Ta reguła zastępuje dawną zasadę „commity i pushe robi użytkownik”.
 - Dodawaj i commituj tylko jawnie wskazane ścieżki (`git add <ścieżki>`, `git commit -- <ścieżki>`), nigdy cały katalog. Zachowuj niezwiązane zmiany użytkownika w indeksie i kopii roboczej. Przed commitem sprawdź przygotowaną wersję: `git checkout-index --all --prefix=<katalog tymczasowy>/`, dobrane testy w tej kopii, [kontrola TRACE przed/po](#kontrola-aktualności-trace-na-kopii-indeksu) i pełny log wyniku. Dla samej dokumentacji wystarczy kontrola odnośników/treści i istniejące testy śledzenia, bez pełnej suity produktu.
-- **Pokrycie przy zmianie `src/`** (REQ-VCS-210, DEC-VCS-138, od 2026-11-12): pełną suitę na kopii indeksu uruchamia [przegląd pokrycia](#przegląd-pokrycia-na-kopii-indeksu) zamiast zwykłego pytest. Kod 3 blokuje commit; lukę rozstrzyga się w tym samym przyroście. Przyrost bez zmiany `src/` (dokumenty, same testy) nie wymaga przeglądu.
+- **Pokrycie przy zmianie `src/` lub `tests/`** (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141, od 2026-11-12): pełną suitę na kopii indeksu uruchamia [przegląd pokrycia](#przegląd-pokrycia-na-kopii-indeksu) zamiast zwykłego pytest. Kod 3 blokuje commit; lukę rozstrzyga się w tym samym przyroście. Przyrost, który zmienia tylko dokumentację (`docs/`), nie wymaga przeglądu; zmiana samych testów wymaga, bo usunięty test może zostawić funkcję niewykonaną.
 - Nowe wymagania: najpierw commit specyfikacji, potem kod z testami i wygenerowanym TRACE. Naprawa zachowania już wymaganego korzysta z istniejących ID.
 - TDD, nazwy testów od ID, linia `Trace:` w modułach.
 - Zrzuty robi użytkownik; agent uruchamia okno i porównuje zrzut ze wzorcem.
@@ -68,7 +68,7 @@ To kontrola wersji zapisanej i powiązań, nie dowód poprawności zachowania pr
 
 ## Przegląd pokrycia na kopii indeksu
 
-Dla przyrostu, który zmienia `src/` (REQ-VCS-210, DEC-VCS-138). Projekt: DES-VCS-086, DES-VCS-087, tabela [T-VCS-02](DESIGN.md#t-vcs-02--rozstrzygnięcie-funkcji-w-analizie-luk); pojęcia: [primer, rozdział 3](PRIMER-WERYFIKACJA.md#3-analiza-pokrycia-strukturalnego-structural-coverage-analysis).
+Dla przyrostu, który zmienia `src/` lub `tests/` (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141). Projekt: DES-VCS-086, DES-VCS-087, tabela [T-VCS-02](DESIGN.md#t-vcs-02--rozstrzygnięcie-funkcji-w-analizie-luk); pojęcia: [primer, rozdział 3](PRIMER-WERYFIKACJA.md#3-analiza-pokrycia-strukturalnego-structural-coverage-analysis).
 
 1. Po `git checkout-index --all --prefix=<kopia>/` uruchom skrypt **z tej samej kopii** (importuje jej `tests/verification`), Pythonem z `.venv` repo głównego, z katalogiem wyników poza kopią:
 
