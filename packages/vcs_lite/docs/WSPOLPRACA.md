@@ -52,20 +52,21 @@ To kontrola wersji zapisanej i powiązań, nie dowód poprawności zachowania pr
 
 Dla przyrostu, który zmienia `src/` lub `tests/` (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141). Projekt: DES-VCS-086, DES-VCS-087, tabela [T-VCS-02](DESIGN.md#t-vcs-02--rozstrzygnięcie-funkcji-w-analizie-luk); pojęcia: [primer, rozdział 3](PRIMER-WERYFIKACJA.md#3-analiza-pokrycia-strukturalnego-structural-coverage-analysis).
 
-1. Po `git checkout-index --all --prefix=<kopia>/` uruchom skrypt **z tej samej kopii** (importuje jej `tests/verification`), Pythonem z `.venv` repo głównego, z katalogiem wyników poza kopią; katalog wyników ma nie istnieć albo być pusty (narzędzie nie odczyta wyników poprzedniego przebiegu i niczego nie usuwa):
+1. Przed `git add` sprawdź, że indeks nie zawiera cudzych zmian (`git diff --cached --name-only` pusty); jeśli zawiera, zatrzymaj się i zapytaj użytkownika — skrót drzewa indeksu ma być drzewem commita (decyzja agenta 2026-11-12, DEC-VCS-142). Po dodaniu plików przyrostu w korzeniu repozytorium zapisz `TREE=$(git write-tree)` (nie zmienia indeksu ani gałęzi), potem `git checkout-index --all --prefix=<kopia>/` i uruchom skrypt **z tej samej kopii** (importuje jej `tests/verification`), Pythonem z `.venv` repo głównego, z katalogiem wyników poza kopią; katalog wyników ma nie istnieć albo być pusty (narzędzie nie odczyta wyników poprzedniego przebiegu i niczego nie usuwa):
 
    ```bash
-   python <kopia>/packages/vcs_lite/tools/coverage_review.py --root <kopia>/packages/vcs_lite --out <katalog wyników> --version "<commit bazowy + opis przyrostu>"
+   python <kopia>/packages/vcs_lite/tools/coverage_review.py --root <kopia>/packages/vcs_lite --out <katalog wyników> \
+       --version "<commit bazowy + opis przyrostu>" --tree "$TREE"
    ```
 
-   Skrypt: [tools/coverage_review.py](../tools/coverage_review.py). Wyniki: `pytest.log` (pełny log suity), `coverage-json.log`, `coverage.json`, `raport.md`. Ten przebieg zastępuje zwykłą pełną suitę; kontrola TRACE wyżej zostaje osobnym krokiem.
+   Skrypt: [tools/coverage_review.py](../tools/coverage_review.py). Wyniki: `pytest.log` (pełny log suity), `coverage-json.log`, `coverage.json`, `raport.md` (z drzewem indeksu, wersjami narzędzi i podsumowaniem pytest), `trailer.txt` (DES-VCS-088). Ten przebieg zastępuje zwykłą pełną suitę i zawiera test aktualności TRACE.
 2. Przeczytaj `pytest.log` w całości i `raport.md`. Kod wyjścia:
 
    | Kod | Znaczenie | Działanie |
    |---|---|---|
    | 0 | suita zaliczona, brak blokad | można commitować |
    | 1 | suita niezaliczona | napraw przyczynę według `pytest.log`; luk nie rozstrzygano |
-   | 2 | błędne wywołanie, np. `--out` wewnątrz kopii albo niepusty | popraw polecenie; dla niepustego `--out` wskaż nowy katalog |
+   | 2 | błędne wywołanie, np. `--out` wewnątrz kopii albo niepusty, `--tree` niebędący skrótem drzewa | popraw polecenie; dla niepustego `--out` wskaż nowy katalog |
    | 3 | suita zaliczona, są blokady | rozstrzygnij każdą pozycję niżej, dodaj zmiany do indeksu, wyeksportuj **nową** kopię i powtórz |
    | 4 | awaria pomiaru: `coverage json` z kodem ≠ 0, bez `coverage.json` albo z plikiem nieczytelnym | nie commituj; usuń przyczynę według `raport.md` i `coverage-json.log`, powtórz z nowym `--out`; luk nie rozstrzygano |
 
@@ -74,6 +75,7 @@ Dla przyrostu, który zmienia `src/` lub `tests/` (REQ-VCS-210, DEC-VCS-138, DEC
    - **kandydat na kod martwy:** usuń kod, a gdy to dostęp dynamiczny, dopisz test, który go wykonuje;
    - **błąd rejestru, wpis nieaktualny:** popraw albo usuń wiersz w [rejestrze](POKRYCIE.md);
    - brak w wymaganiach albo zmiana zaakceptowanego zachowania to sprawa do użytkownika (CCIR), nie wpis w rejestrze.
-4. W wiadomości do użytkownika podaj kod wyjścia, liczbę testów, blokady i ich rozstrzygnięcie. Raport kopiuj do `docs/experiments/` tylko przy zamknięciu etapu albo zmianie rejestru.
+4. **Commit z dowodem (DEC-VCS-142):** linię z `trailer.txt` (`Verified: coverage_review=0 tests=<n> tree=<skrót>`) wpisz w ostatnim akapicie wiadomości commita, razem z `Co-Authored-By`, bez pustej linii między nimi — git czyta trailery tylko z ostatniego akapitu. Po commicie w korzeniu repozytorium uruchom `python packages/vcs_lite/tools/check_verified.py --range HEAD^..HEAD` ([skrypt](../tools/check_verified.py)); oczekiwany kod 0, czyli trailer z kodem 0 i drzewem równym drzewu commita. Commity samej dokumentacji nie mają trailera i są pomijane. Pierwszy commit z trailerem: `a4c7b17`; audyt całego okresu: `--range a4c7b17^..HEAD`.
+5. W wiadomości do użytkownika podaj kod wyjścia, liczbę testów, blokady i ich rozstrzygnięcie. Raport kopiuj do `docs/experiments/` tylko przy zamknięciu etapu albo zmianie rejestru.
 
 Pomiar obejmuje tylko proces pytest (DEC-VCS-140); pomiar pamięci i testy wydajności działają w osobnych procesach, więc instrumentacja ich nie zmienia.
