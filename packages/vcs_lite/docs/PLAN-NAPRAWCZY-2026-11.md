@@ -113,9 +113,9 @@ Jedno źródło stanu planu. Aktualizuje agent główny po sprawdzeniu każdego 
 | Krok | Fala | Ustalenia | Co | Wykonawca | TDD | Status | Commit | Dowód |
 |---|---|---|---|---|---|---|---|---|
 | F0.1 | 0 | PW-03, PW-04, PW-07, PW-10 | Decyzje D1–D3; REQ-VCS-207 zmieniony przed kodem | użytkownik, agent główny | nie | zrobione | commit z tym rejestrem | DEC-VCS-144–146 |
-| F1.1 | 1 | PW-02 | `coverage_review` fail-closed: pusty albo czyszczony `--out`, sprawdzany kod `coverage json`, osobny kod wyjścia dla awarii pomiaru | subagent | tak: testy negatywne z atrapą najpierw czerwone | w toku | — | — |
-| F1.2 | 1 | PW-11, PW-02 | `coverage` jako jawna zależność dev (bez instalacji: wersja 7.13.0 już jest w `.venv`), test adaptera bez `importorskip` | subagent (z F1.1) | nie: konfiguracja, sprawdzana testem | w toku | — | — |
-| F1.3 | 1 | PW-17 | Korpus z zasianymi błędami: każda reguła REQ-VCS-200–211 zgłasza swój błąd | subagent | charakteryzujący: każdy przypadek sprawdzony wyłączeniem reguły | czeka na F1.1 | — | — |
+| F1.1 | 1 | PW-02 | `coverage_review` fail-closed: pusty albo czyszczony `--out`, sprawdzany kod `coverage json`, osobny kod wyjścia dla awarii pomiaru | subagent | tak: testy negatywne z atrapą najpierw czerwone | zrobione 2026-11-12 | commit z tym wierszem | kod 4 „awaria pomiaru” (także nieczytelny raport), `--out` nowy albo pusty; czerwone: 5 + 5 asercji; mutanty 5/5 zabite; przegląd pokrycia na kopii indeksu: kod 0 |
+| F1.2 | 1 | PW-11, PW-02 | `coverage` jako jawna zależność dev (bez instalacji: wersja 7.13.0 już jest w `.venv`), test adaptera bez `importorskip` | subagent (z F1.1) | nie: konfiguracja, sprawdzana testem | zrobione 2026-11-12 | commit z tym wierszem | `coverage>=7.13.0` w grupie dev, `uv lock --offline` bez instalacji; test adaptera bez `importorskip` |
+| F1.3 | 1 | PW-17 | Korpus z zasianymi błędami: każda reguła REQ-VCS-200–211 zgłasza swój błąd | subagent | charakteryzujący: każdy przypadek sprawdzony wyłączeniem reguły | następny | — | — |
 | F2.1 | 2 | PW-10 | Test TRACE tylko porównuje; osobne polecenie generatora (DEC-VCS-145) | subagent | tak: „nieaktualny TRACE oblewa” najpierw czerwony | czeka | — | — |
 | F2.2 | 2 | PW-01, PW-11 | Raport: skrót drzewa indeksu (argument), wersje Pythona, pytest i coverage, podsumowanie pytest | subagent | tak | czeka | — | — |
 | F2.3 | 2 | PW-01 | Trailer `Verified:` i polecenie sprawdzające zgodność skrótu drzewa z commitem | subagent | tak: na repo tymczasowym | czeka | — | — |

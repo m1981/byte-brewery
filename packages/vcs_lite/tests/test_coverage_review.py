@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+import coverage
 import pytest
 
 from verification.coverage_data import FileCoverage, read_json_report
@@ -34,37 +35,60 @@ def root(tmp_path) -> Path:
     return r
 
 
-class FakeRun:
-    """Stands in for the processes: records each call, answers pytest with a code, writes the JSON report on request."""
+ALL_LINES = [1, 3, 4, 6, 7]
 
-    def __init__(self, pytest_code: int, executed: list[int]):
+
+def _json_report(executed: list[int]) -> str:
+    missing = sorted(set(ALL_LINES) - set(executed))
+    return json.dumps({"files": {"src/vcs_lite/m.py": {
+        "executed_lines": executed, "missing_lines": missing,
+        "summary": {"num_statements": 5, "num_partial_branches": 0}}}})
+
+
+class FakeRun:
+    """Stands in for the processes: records each call, answers pytest with a code, writes the JSON report on request.
+
+    `json_code` is the exit code of `coverage json`; `json_written=False` makes it leave no report file;
+    `json_text` replaces the written report.
+    """
+
+    def __init__(self, pytest_code: int, executed: list[int], json_code: int = 0, json_written: bool = True,
+                 json_text: str | None = None):
         self.pytest_code, self.executed, self.calls = pytest_code, executed, []
+        self.json_code, self.json_written, self.json_text = json_code, json_written, json_text
 
     def __call__(self, cmd, cwd, env, log):
         self.calls.append((cmd, cwd, env, log))
         log.write_text("log\n", encoding="utf-8")
         if "pytest" in cmd:
             return self.pytest_code
-        out = Path(cmd[cmd.index("-o") + 1])
-        missing = sorted({1, 3, 4, 6, 7} - set(self.executed))
-        out.write_text(json.dumps({"files": {"src/vcs_lite/m.py": {
-            "executed_lines": self.executed, "missing_lines": missing,
-            "summary": {"num_statements": 5, "num_partial_branches": 0}}}}), encoding="utf-8")
-        return 0
+        if self.json_written:
+            text = _json_report(self.executed) if self.json_text is None else self.json_text
+            Path(cmd[cmd.index("-o") + 1]).write_text(text, encoding="utf-8")
+        return self.json_code
 
 
 def _main(root: Path, out: Path, run: FakeRun) -> int:
     return coverage_review.main(["--root", str(root), "--out", str(out), "--version", "abc123"], run=run, clock=iter([10.0, 22.5]).__next__)
 
 
-@pytest.mark.parametrize("pytest_code, executed, exit_code, json_requested", [
-    (0, [1, 3, 4, 6, 7], 0, True),     # suite passed, nothing left
-    (1, [1, 3, 4, 6, 7], 1, False),    # suite failed: gaps are not decided
-    (0, [1, 3, 4, 6], 3, True),        # suite passed, unused() is a blocker
+def _outcome(root: Path, out: Path, run: FakeRun) -> int | str:
+    """The exit code, or the exception the tool let through: a crash is not a controlled exit."""
+    try:
+        return _main(root, out, run)
+    except Exception as error:  # noqa: BLE001 - the test reports any crash as a wrong outcome
+        return repr(error)
+
+
+@pytest.mark.parametrize("pytest_code, executed, json_code, exit_code, json_requested", [
+    (0, ALL_LINES, 0, 0, True),        # suite passed, nothing left
+    (1, ALL_LINES, 0, 1, False),       # suite failed: gaps are not decided
+    (0, [1, 3, 4, 6], 0, 3, True),     # suite passed, unused() is a blocker
+    (0, ALL_LINES, 1, 4, True),        # suite passed, `coverage json` failed: measurement failure, gaps are not decided
 ])
-def test_des_vcs_087_exit_codes(root, tmp_path, pytest_code, executed, exit_code, json_requested):
-    run = FakeRun(pytest_code, executed)
-    assert _main(root, tmp_path / "out", run) == exit_code
+def test_des_vcs_087_exit_codes(root, tmp_path, pytest_code, executed, json_code, exit_code, json_requested):
+    run = FakeRun(pytest_code, executed, json_code)
+    assert _outcome(root, tmp_path / "out", run) == exit_code
     assert any("json" in cmd for cmd, *_ in run.calls) == json_requested
     assert (tmp_path / "out" / "raport.md").exists()
 
@@ -77,8 +101,50 @@ def test_des_vcs_087_invalid_arguments_exit_2(root, tmp_path):
     assert (no_root.value.code, out_inside.value.code) == (2, 2)
 
 
+@pytest.mark.parametrize("leftover", ["coverage.json", "sub/", ""])
+def test_des_vcs_087_out_must_be_new_or_empty(root, tmp_path, leftover):
+    out = tmp_path / "out"
+    stale = out / leftover
+    if leftover.endswith("/"):
+        stale.mkdir(parents=True)
+    elif leftover:
+        out.mkdir()
+        stale.write_text(_json_report(ALL_LINES), encoding="utf-8")   # a complete report of an earlier run
+    else:
+        out.write_text("not a folder\n", encoding="utf-8")   # --out is a file
+    run = FakeRun(0, [1, 3, 4, 6])
+    with pytest.raises(SystemExit) as rejected:
+        _main(root, out, run)
+    assert (rejected.value.code, run.calls) == (2, [])
+    if leftover:
+        assert stale.exists() and sorted(p.name for p in out.iterdir()) == [stale.name]   # the tool removes nothing
+    else:
+        assert out.read_text(encoding="utf-8") == "not a folder\n"
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert _main(root, empty, FakeRun(0, ALL_LINES)) == 0
+
+
+def test_des_vcs_087_failed_coverage_json_is_a_measurement_failure(root, tmp_path):
+    out = tmp_path / "out"
+    run = FakeRun(0, ALL_LINES, json_code=1)   # the report file is complete, but the command failed
+    assert _outcome(root, out, run) == 4
+    text = (out / "raport.md").read_text(encoding="utf-8")
+    assert "- Awaria pomiaru: `coverage json` zakończył się kodem 1" in text
+    assert "coverage-json.log" in text and "luk nie rozstrzygano" in text
+    assert "## Moduły" not in text and "- Blokady:" not in text
+
+
+def test_des_vcs_087_missing_json_report_is_a_measurement_failure(root, tmp_path):
+    out = tmp_path / "out"
+    assert _outcome(root, out, FakeRun(0, ALL_LINES, json_written=False)) == 4
+    text = (out / "raport.md").read_text(encoding="utf-8")
+    assert "- Awaria pomiaru: `coverage json` nie zapisał pliku coverage.json" in text
+    assert "coverage-json.log" in text and "## Moduły" not in text
+
+
 def test_des_vcs_087_pytest_command_and_environment(root, tmp_path):
-    run = FakeRun(0, [1, 3, 4, 6, 7])
+    run = FakeRun(0, ALL_LINES)
     out = tmp_path / "out"
     _main(root, out, run)
     assert len(run.calls) == 2, run.calls
@@ -111,7 +177,6 @@ def test_des_vcs_087_report_sections_are_complete_and_sorted():
 
 
 def test_des_vcs_087_adapter_reads_lines_from_a_data_file(tmp_path):
-    coverage = pytest.importorskip("coverage")
     module = tmp_path / "src" / "vcs_lite" / "probe.py"
     module.parent.mkdir(parents=True)
     module.write_text("def f(x):\n    if x:\n        return 1\n    return 2\n\ndef g():\n    return 3\n", encoding="utf-8")
@@ -125,3 +190,18 @@ def test_des_vcs_087_adapter_reads_lines_from_a_data_file(tmp_path):
     cov.json_report(outfile=str(tmp_path / "coverage.json"))
     report = read_json_report((tmp_path / "coverage.json").read_text(encoding="utf-8"))
     assert report == {"vcs_lite/probe.py": FileCoverage(frozenset({1, 2, 3, 6}), frozenset({4, 7}), 6, 1)}
+
+
+@pytest.mark.parametrize("json_text, problem", [
+    ("{\"files\": ", "nie jest poprawnym JSON"),
+    ("{}", "brak klucza 'files'"),
+    (json.dumps({"files": {"src/vcs_lite/m.py": {"executed_lines": [1], "missing_lines": []}}}), "brak klucza 'summary'"),
+    ("[]", "nieoczekiwana struktura"),
+    ('{"files": []}', "nieoczekiwana struktura"),
+])
+def test_des_vcs_087_unreadable_json_report_is_a_measurement_failure(root, tmp_path, json_text, problem):
+    out = tmp_path / "out"
+    assert _outcome(root, out, FakeRun(0, ALL_LINES, json_text=json_text)) == 4
+    text = (out / "raport.md").read_text(encoding="utf-8")
+    assert "- Awaria pomiaru: nieczytelny coverage.json: " in text and problem in text
+    assert "coverage-json.log" in text and "## Moduły" not in text

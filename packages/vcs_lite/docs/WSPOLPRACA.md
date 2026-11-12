@@ -70,21 +70,22 @@ To kontrola wersji zapisanej i powiązań, nie dowód poprawności zachowania pr
 
 Dla przyrostu, który zmienia `src/` lub `tests/` (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141). Projekt: DES-VCS-086, DES-VCS-087, tabela [T-VCS-02](DESIGN.md#t-vcs-02--rozstrzygnięcie-funkcji-w-analizie-luk); pojęcia: [primer, rozdział 3](PRIMER-WERYFIKACJA.md#3-analiza-pokrycia-strukturalnego-structural-coverage-analysis).
 
-1. Po `git checkout-index --all --prefix=<kopia>/` uruchom skrypt **z tej samej kopii** (importuje jej `tests/verification`), Pythonem z `.venv` repo głównego, z katalogiem wyników poza kopią:
+1. Po `git checkout-index --all --prefix=<kopia>/` uruchom skrypt **z tej samej kopii** (importuje jej `tests/verification`), Pythonem z `.venv` repo głównego, z katalogiem wyników poza kopią; katalog wyników ma nie istnieć albo być pusty (narzędzie nie odczyta wyników poprzedniego przebiegu i niczego nie usuwa):
 
    ```bash
    python <kopia>/packages/vcs_lite/tools/coverage_review.py --root <kopia>/packages/vcs_lite --out <katalog wyników> --version "<commit bazowy + opis przyrostu>"
    ```
 
-   Skrypt: [tools/coverage_review.py](../tools/coverage_review.py). Wyniki: `pytest.log` (pełny log suity), `coverage.json`, `raport.md`. Ten przebieg zastępuje zwykłą pełną suitę; kontrola TRACE wyżej zostaje osobnym krokiem.
+   Skrypt: [tools/coverage_review.py](../tools/coverage_review.py). Wyniki: `pytest.log` (pełny log suity), `coverage-json.log`, `coverage.json`, `raport.md`. Ten przebieg zastępuje zwykłą pełną suitę; kontrola TRACE wyżej zostaje osobnym krokiem.
 2. Przeczytaj `pytest.log` w całości i `raport.md`. Kod wyjścia:
 
    | Kod | Znaczenie | Działanie |
    |---|---|---|
    | 0 | suita zaliczona, brak blokad | można commitować |
    | 1 | suita niezaliczona | napraw przyczynę według `pytest.log`; luk nie rozstrzygano |
-   | 2 | błędne wywołanie, np. `--out` wewnątrz kopii | popraw polecenie |
+   | 2 | błędne wywołanie, np. `--out` wewnątrz kopii albo niepusty | popraw polecenie; dla niepustego `--out` wskaż nowy katalog |
    | 3 | suita zaliczona, są blokady | rozstrzygnij każdą pozycję niżej, dodaj zmiany do indeksu, wyeksportuj **nową** kopię i powtórz |
+   | 4 | awaria pomiaru: `coverage json` z kodem ≠ 0, bez `coverage.json` albo z plikiem nieczytelnym | nie commituj; usuń przyczynę według `raport.md` i `coverage-json.log`, powtórz z nowym `--out`; luk nie rozstrzygano |
 
 3. Rozstrzygnięcie pozycji raportu:
    - **luka bez rozstrzygnięcia:** dopisz test (obsługę zdarzeń wywołuj wprost, system zastępuj atrapą) i sprawdź, że oblewa po zepsuciu funkcji; wpis ANALIZA tylko wtedy, gdy zachowanie wymaga prawdziwego systemu, z dowodem (krok MANUAL-UI, nazwany test, DES);

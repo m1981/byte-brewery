@@ -28,6 +28,7 @@ members = ["packages/*"]
 # Modern uv way to handle development/testing dependencies globally
 [dependency-groups]
 dev = [
+    "coverage>=7.13.0",
     "pytest>=9.0.2",
     "pytest-cov>=7.0.0",
     "pytest-watch>=4.2.0",
