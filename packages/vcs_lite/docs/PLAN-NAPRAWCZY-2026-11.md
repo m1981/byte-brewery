@@ -1,6 +1,6 @@
 # Plan naprawczy po przeglądzie SCM i weryfikacji (Q-VCS-070)
 
-Status: PROPOZYCJA 2026-11-12, z przyjętymi DEC-VCS-142 (przypięcie dowodów do wersji) i DEC-VCS-143 (narzędzie bez ścieżki „fail-open”). Źródło ustaleń: [przegląd kalibracji](PRZEGLAD-WERYFIKACJI-2026-11.md), PW-01 do PW-19. Prośba użytkownika: „Przemyśl kompleksowy plan naprawczy na bazie recenzji i dobierz odpowiednie techniki inżynierskie aby je skutecznie zaadresować. Rozpoznaj co wyznacza kontekst dla czego.”
+Status: PRZYJĘTY 2026-11-12: DEC-VCS-142 (przypięcie dowodów do wersji), DEC-VCS-143 (narzędzie bez ścieżki „fail-open”), DEC-VCS-144–146 (fala 0). Postęp: [rejestr](#6-rejestr-postępu). Źródło ustaleń: [przegląd kalibracji](PRZEGLAD-WERYFIKACJI-2026-11.md), PW-01 do PW-19. Prośba użytkownika: „Przemyśl kompleksowy plan naprawczy na bazie recenzji i dobierz odpowiednie techniki inżynierskie aby je skutecznie zaadresować. Rozpoznaj co wyznacza kontekst dla czego.”
 
 ## 1. Przyczyny źródłowe
 
@@ -19,18 +19,18 @@ Kolejność wynika z zależności: element po lewej ustala warunki, w których e
 
 ```mermaid
 flowchart LR
-    POL["Polityka: cele poziomu D/A<br/>i praktyki dodatkowe (PW-13)"] --> EV["Zestaw dowodów<br/>dla rodzaju zmiany"]
-    FC["Narzędzie fail-closed<br/>(PW-02, PW-11)"] --> TRUST["Wynik, któremu<br/>można ufać"]
-    GEN["Kontrola TRACE bez zapisu<br/>(PW-10)"] --> PROC["Prostsza procedura<br/>weryfikacji indeksu"]
-    TRUST --> PIN["Przypięcie wyniku do wersji<br/>(PW-01)"]
-    EV --> PIN
-    PROC --> PIN
-    PIN --> STAT["Ewidencja statusu (PW-08)"]
-    PIN --> REG["Rejestr ANALIZA<br/>z datą i commitem (PW-09)"]
-    PIN --> RUN["Wersja działającej<br/>aplikacji (PW-05)"]
-    DEC["Zapis decyzji<br/>(PW-07, PW-19)"] --> RULE["Reguła: test od ID elementu,<br/>który opisuje zachowanie (PW-03)"]
-    RULE --> MAT["Macierz: pokrycie bezpośrednie<br/>i pośrednie (PW-06)"]
-    RULE --> SAMPLE["Próbka ludzka<br/>i mutanty mechaniczne (PW-04)"]
+    POL["Polityka: cele poziomu D/A<br/>i praktyki dodatkowe (PW-13)"] -->|"określa"| EV["Zestaw dowodów<br/>dla rodzaju zmiany"]
+    FC["Narzędzie fail-closed<br/>(PW-02, PW-11)"] -->|"daje"| TRUST["Wynik, któremu<br/>można ufać"]
+    GEN["Kontrola TRACE bez zapisu<br/>(PW-10)"] -->|"upraszcza"| PROC["Prostsza procedura<br/>weryfikacji indeksu"]
+    TRUST -->|"uzasadnia"| PIN["Przypięcie wyniku do wersji<br/>(PW-01)"]
+    EV -->|"wyznacza zakres"| PIN
+    PROC -->|"wyznacza kształt"| PIN
+    PIN -->|"zasila"| STAT["Ewidencja statusu (PW-08)"]
+    PIN -->|"datuje"| REG["Rejestr ANALIZA<br/>z datą i commitem (PW-09)"]
+    PIN -->|"identyfikuje"| RUN["Wersja działającej<br/>aplikacji (PW-05)"]
+    DEC["Zapis decyzji<br/>(PW-07, PW-19)"] -->|"umożliwia"| RULE["Reguła: test od ID elementu,<br/>który opisuje zachowanie (PW-03)"]
+    RULE -->|"definiuje"| MAT["Macierz: pokrycie bezpośrednie<br/>i pośrednie (PW-06)"]
+    RULE -->|"ukierunkowuje"| SAMPLE["Próbka ludzka<br/>i mutanty mechaniczne (PW-04)"]
 ```
 
 | Element | Wyznacza kontekst dla | Dlaczego |
@@ -105,3 +105,46 @@ Każda fala to osobne przyrosty w zwykłym trybie: decyzja → REQ/DES → test,
 | Plan sam staje się przerostem (PW-12) | fale 1–2 są obowiązkowe (DEC-VCS-142, DEC-VCS-143); fale 3–4 tylko po decyzjach; każdy krok ocenia się kryterium „czy wynik zmienia decyzję” |
 | Trailer bez wymuszenia znów jest deklaracją | polecenie sprawdzające po fakcie; hook gita tylko na wyraźne polecenie (zmiana środowiska użytkownika) |
 | Próbka ludzka obciąża użytkownika | 2–3 testy i 1 wpis na etap, przygotowane przez agenta do oceny „zgadza się / nie” |
+
+## 6. Rejestr postępu
+
+Jedno źródło stanu planu. Aktualizuje agent główny po sprawdzeniu każdego kroku (§7); „zrobione” oznacza commit po weryfikacji kopii indeksu. TDD: „tak” — najpierw test oblewający z właściwego powodu; „charakteryzujący” — testy istniejącego zachowania, sprawdzane próbą mutacyjną; „nie” — tylko dokumenty albo konfiguracja, sprawdzane REQ-VCS-209, testem i wykonaniem opisu.
+
+| Krok | Fala | Ustalenia | Co | Wykonawca | TDD | Status | Commit | Dowód |
+|---|---|---|---|---|---|---|---|---|
+| F0.1 | 0 | PW-03, PW-04, PW-07, PW-10 | Decyzje D1–D3; REQ-VCS-207 zmieniony przed kodem | użytkownik, agent główny | nie | zrobione | commit z tym rejestrem | DEC-VCS-144–146 |
+| F1.1 | 1 | PW-02 | `coverage_review` fail-closed: pusty albo czyszczony `--out`, sprawdzany kod `coverage json`, osobny kod wyjścia dla awarii pomiaru | subagent | tak: testy negatywne z atrapą najpierw czerwone | w toku | — | — |
+| F1.2 | 1 | PW-11, PW-02 | `coverage` jako jawna zależność dev (bez instalacji: wersja 7.13.0 już jest w `.venv`), test adaptera bez `importorskip` | subagent (z F1.1) | nie: konfiguracja, sprawdzana testem | w toku | — | — |
+| F1.3 | 1 | PW-17 | Korpus z zasianymi błędami: każda reguła REQ-VCS-200–211 zgłasza swój błąd | subagent | charakteryzujący: każdy przypadek sprawdzony wyłączeniem reguły | czeka na F1.1 | — | — |
+| F2.1 | 2 | PW-10 | Test TRACE tylko porównuje; osobne polecenie generatora (DEC-VCS-145) | subagent | tak: „nieaktualny TRACE oblewa” najpierw czerwony | czeka | — | — |
+| F2.2 | 2 | PW-01, PW-11 | Raport: skrót drzewa indeksu (argument), wersje Pythona, pytest i coverage, podsumowanie pytest | subagent | tak | czeka | — | — |
+| F2.3 | 2 | PW-01 | Trailer `Verified:` i polecenie sprawdzające zgodność skrótu drzewa z commitem | subagent | tak: na repo tymczasowym | czeka | — | — |
+| F2.4 | 2 | PW-01, PW-08 | WSPOLPRACA w docelowym kształcie; nagłówek Punktu wznowienia ze wskazaniem dowodu | agent główny | nie | czeka | — | — |
+| F3.1 | 3 | PW-03 | Reguła ID testu w WSPOLPRACA; testy najechania na skutek rysowania; `reduce_motion` — element opisujący albo decyzja użytkownika | agent główny + subagent | tak dla testów najechania (mutant w rysowaniu) | czeka | — | — |
+| F3.2 | 3 | PW-06 | TRACE: pokrycie bezpośrednie i pośrednie, REQ tylko z pośrednim do przeglądu (nowe REQ przed kodem) | subagent | tak | czeka | — | — |
+| F3.3 | 3 | PW-04 | Mutanty generowane regułą dla zmienionych funkcji | subagent | tak: na małym module | czeka | — | — |
+| F3.4 | 3 | PW-04 | Pierwsza próbka ludzka (2–3 testy, 1 wpis rejestru) | użytkownik | nie | czeka | — | — |
+| F4.1 | 4 | PW-09 | `POKRYCIE.md`: kolumna „Sprawdzone (data, commit)” i odcisk treści funkcji; wpis podejrzany po zmianie | subagent | tak | czeka | — | — |
+| F4.2 | 4 | PW-12, PW-13 | Plan testów w DESIGN zamrożony; rozróżnienie celów i praktyk dodatkowych | agent główny | nie | czeka | — | — |
+| F4.3 | 4 | PW-14 | Errata primera | agent główny | nie | czeka | — | — |
+| F4.4 | 4 | PW-05 | Wersja działającej aplikacji (po decyzji użytkownika) | subagent | tak | czeka na decyzję | — | — |
+
+## 7. Praca subagentów
+
+Kroki oznaczone „subagent” wykonuje osobny agent z pełną instrukcją; agent główny nie oddaje weryfikacji — sprawdza wynik i robi commit. Kroki idą kolejno, bo każdy przebieg testów może zmienić `TRACE.md` w kopii roboczej.
+
+**Instrukcja dla subagenta zawiera zawsze:**
+
+1. Krok z rejestru, ustalenia PW, decyzje DEC i oczekiwany wynik; DES/REQ, które zmienia lub realizuje.
+2. Lekturę obowiązkową: `docs/PROMPT-STARTOWY.md`, `docs/WSPOLPRACA.md` (reguły wykonania), ten plan (krok), właściwe DES/REQ, moduły i testy.
+3. Zasady: TDD według kolumny TDD; najpierw szkielet zwracający pusty wynik, czerwony log z porażkami na asercjach; nazwy testów od ID; linia `Trace:` w modułach `src/`; pełne logi do wskazanych plików w scratchpadzie, bez ucinania; dokumenty po polsku.
+4. Zakazy: bez `git add`, commitów i pusha; bez zmian poza zakresem kroku i bez dotykania nieśledzonych plików użytkownika; bez instalacji w `.venv`; bez uruchamiania okna i prawdziwej przeglądarki; przy sprawie z listy CCIR zatrzymać się i zgłosić.
+5. Raport zwrotny: zmienione pliki, ścieżki logów czerwonego i zielonego przebiegu, decyzje agenta z uzasadnieniem, otwarte pytania, czego nie zrobiono.
+
+**Agent główny po każdym kroku:**
+
+1. Czyta całą różnicę (`git diff`) i porównuje zakres z krokiem.
+2. Czyta czerwony log: każda porażka to asercja na treści, nie błąd importu.
+3. Dodaje do indeksu wyłącznie pliki kroku, eksportuje kopię i uruchamia na niej przegląd pokrycia (zmiana `src/` lub `tests/`), kontrolę TRACE i kontrolę dokumentów; czyta pełne logi.
+4. Przy testach istniejącego zachowania robi krótką próbę mutacyjną.
+5. Aktualizuje rejestr postępu i robi commit; zgłasza użytkownikowi wynik i sprawy CCIR.
