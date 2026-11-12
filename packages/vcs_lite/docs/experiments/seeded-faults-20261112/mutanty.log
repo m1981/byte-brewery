@@ -1,0 +1,439 @@
+=== MUTANT trace_rules.py:check_200 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-200]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+F......................                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-200] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-200'
+
+    @pytest.mark.parametrize("rule", TRACEABILITY_RULES)
+    def test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-200'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['DEC-VCS-001 zdefiniowane 2 razy: SPEC.md, DESIGN.md']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-200:
+E         
+E       assert [] == ['DEC-VCS-001...d, DESIGN.md']
+E         
+E         Right contains one more item: 'DEC-VCS-001 zdefiniowane 2 razy: SPEC.md, DESIGN.md'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-200]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT trace_rules.py:check_201 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-201]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+.F.....................                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-201] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-201'
+
+    @pytest.mark.parametrize("rule", TRACEABILITY_RULES)
+    def test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-201'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['skrót niedozwolony w SPEC.md: „REQ-VCS-001, 002”', 'odwołanie do niezdefiniowanego DEC-VCS-009 w SPEC.md']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-201:
+E         
+E       assert [] == ['odwołanie d...CS-001, 002”']
+E         
+E         Right contains 2 more items, first extra item: 'odwołanie do niezdefiniowanego DEC-VCS-009 w SPEC.md'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-201]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT trace_rules.py:check_202 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-202]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+..F....................                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-202] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-202'
+
+    @pytest.mark.parametrize("rule", TRACEABILITY_RULES)
+    def test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-202'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['REQ-VCS-003 nie ma AT ani VER', 'REQ-VCS-003 nie ma DES (ani wyjątku „bez DES: <powód>”)']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-202:
+E         
+E       assert [] == ['REQ-VCS-003...S: <powód>”)']
+E         
+E         Right contains 2 more items, first extra item: 'REQ-VCS-003 nie ma AT ani VER'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-202]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT trace_rules.py:check_203 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-203]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+...F...................                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-203] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-203'
+
+    @pytest.mark.parametrize("rule", TRACEABILITY_RULES)
+    def test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-203'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['AT-VCS-002 nie ma tagu REQ', 'VER-VCS-002 nie wskazuje żadnego REQ ani DEC', 'DES-VCS-002 nie wskazuje żadnego REQ ani DEC']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-203:
+E         
+E       assert [] == ['AT-VCS-002 ... REQ ani DEC']
+E         
+E         Right contains 3 more items, first extra item: 'AT-VCS-002 nie ma tagu REQ'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-203]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT trace_rules.py:check_204 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-204]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+....F..................                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-204] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-204'
+
+    @pytest.mark.parametrize("rule", TRACEABILITY_RULES)
+    def test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-204'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['test_extra.py::test_without_id nie zaczyna się od ID (np. test_req_vcs_005_…)', 'test_extra.py::test_des_vcs_099_unknown wskazuje niezdefiniowane DES-VCS-099']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-204:
+E         
+E       assert [] == ['test_extra....q_vcs_005_…)']
+E         
+E         Right contains 2 more items, first extra item: 'test_extra.py::test_des_vcs_099_unknown wskazuje niezdefiniowane DES-VCS-099'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-204]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT trace_rules.py:check_205 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-205]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+.....F.................                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-205] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-205'
+
+    @pytest.mark.parametrize("rule", TRACEABILITY_RULES)
+    def test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-205'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['AT-VCS-003 (@confirmed) nie ma testu test_at_vcs_003_…']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-205:
+E         
+E       assert [] == ['AT-VCS-003 ...at_vcs_003_…']
+E         
+E         Right contains one more item: 'AT-VCS-003 (@confirmed) nie ma testu test_at_vcs_003_…'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-205]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT trace_rules.py:check_206 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-206]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+......F................                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-206] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-206'
+
+    @pytest.mark.parametrize("rule", TRACEABILITY_RULES)
+    def test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-206'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['vcs_lite/bez_trace.py: docstring modułu nie ma linii „Trace: …”', 'vcs_lite/pusty_trace.py: linia „Trace:” nie zawiera żadnego ID', 'vcs_lite/zly_trace.py: Trace wskazuje niezdefiniowane DES-VCS-098']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-206:
+E         
+E       assert [] == ['vcs_lite/be... DES-VCS-098']
+E         
+E         Right contains 3 more items, first extra item: 'vcs_lite/bez_trace.py: docstring modułu nie ma linii „Trace: …”'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule[REQ-VCS-206]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT trace_rules.py:check_208 -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-208]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+..............F........                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-208] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-208'
+
+    @pytest.mark.parametrize("rule", VERIFICATION_RULES)
+    def test_ver_vcs_026_seeded_corpus_trips_each_verification_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-208'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['test_extra.py::test_req_vcs_004_superseded: REQ-VCS-208: REQ-VCS-004 jest ZASTĄPIONE', 'test_extra.py::test_des_vcs_...COFANE', 'test_extra.py::test_des_vcs_004_no_requirement: REQ-VCS-208: DES-VCS-004 nie prowadzi do obowiązującego REQ']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-208:
+E         
+E       assert [] == ['test_extra....t ZASTĄPIONE']
+E         
+E         Right contains 3 more items, first extra item: 'test_extra.py::test_des_vcs_003_withdrawn: REQ-VCS-208: DES-VCS-003 jest WYCOFANE'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-208]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT doc_links.py:check -> return DocReport()
+pytest exit=1; oczekiwana porażka: test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-209]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+...............F.......                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-209] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-209'
+
+    @pytest.mark.parametrize("rule", VERIFICATION_RULES)
+    def test_ver_vcs_026_seeded_corpus_trips_each_verification_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-209'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['SPEC.md: REQ-VCS-209: odsyłacz „BRAK.md” wskazuje nieistniejący plik', 'SPEC.md: REQ-VCS-209: kotwica „DESIGN.md#nie-ma” nie ma nagłówka', 'STARY.md: REQ-VCS-209: plik nieosiągalny od PROMPT-STARTOWY.md']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-209:
+E         
+E       assert [] == ['SPEC.md: RE...-STARTOWY.md']
+E         
+E         Right contains 3 more items, first extra item: 'SPEC.md: REQ-VCS-209: kotwica „DESIGN.md#nie-ma” nie ma nagłówka'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-209]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT coverage_gaps.py:analyse -> return GapReport()
+pytest exit=1; oczekiwana porażka: test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-210]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+................F......                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-210] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-210'
+
+    @pytest.mark.parametrize("rule", VERIFICATION_RULES)
+    def test_ver_vcs_026_seeded_corpus_trips_each_verification_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-210'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['vcs_lite/core.py:zatwierdz: REQ-VCS-210: błąd rejestru: nieznana kategoria „INNA”', 'vcs_lite/core.py:rzadka: REQ-VCS-210: luka bez rozstrzygnięcia', 'vcs_lite/core.py:zapomniana: REQ-VCS-210: kandydat na kod martwy']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-210:
+E         
+E       assert [] == ['vcs_lite/co...goria „INNA”']
+E         
+E         Right contains 3 more items, first extra item: 'vcs_lite/core.py:rzadka: REQ-VCS-210: luka bez rozstrzygnięcia'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-210]
+1 failed, 22 passed in 0.03s
+
+=== MUTANT oracle_rules.py:tests_without_oracle -> return []
+pytest exit=1; oczekiwana porażka: test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-211]; wynik: ZABITY
+inne porażki: brak
+plik przywrócony (cmp z kopią): TAK
+--- pełny wynik pytest ---
+.................F.....                                                  [100%]
+=================================== FAILURES ===================================
+___ test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-211] ___
+
+seeded = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+rule = 'REQ-VCS-211'
+
+    @pytest.mark.parametrize("rule", VERIFICATION_RULES)
+    def test_ver_vcs_026_seeded_corpus_trips_each_verification_rule(seeded, rule):
+>       _reports(rule, seeded, EXPECTED[rule])
+
+tests/test_seeded_faults.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rule = 'REQ-VCS-211'
+project = Project(corpus=Corpus(definitions=defaultdict(<class 'list'>, {'REQ-VCS-001': [Definition(id='REQ-VCS-001', source='SP...21, 22}, 'vcs_lite/bez_trace.py': {1}, 'vcs_lite/pusty_trace.py': {1, 2, 3, 4}, 'vcs_lite/zly_trace.py': {1, 2, 3, 4}})
+expected = ['test_extra.py::test_req_vcs_001_only_runs: REQ-VCS-211: test nie ma wyroczni', 'test_extra.py::test_req_vcs_002_only_logs: REQ-VCS-211: test nie ma wyroczni']
+
+    def _reports(rule: str, project: Project, expected: list[str]) -> None:
+        found = RULES[rule](project)
+>       assert sorted(found) == sorted(expected), f"\n{rule}:\n" + "\n".join(found)
+E       AssertionError: 
+E         REQ-VCS-211:
+E         
+E       assert [] == ['test_extra.... ma wyroczni']
+E         
+E         Right contains 2 more items, first extra item: 'test_extra.py::test_req_vcs_001_only_runs: REQ-VCS-211: test nie ma wyroczni'
+E         Use -v to get more diff
+
+tests/test_seeded_faults.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seeded_faults.py::test_ver_vcs_026_seeded_corpus_trips_each_verification_rule[REQ-VCS-211]
+1 failed, 22 passed in 0.04s
+
+=== PODSUMOWANIE: zabite 11/11, przeżyły 0
+=== KONTROLA KOŃCOWA: wynik testów po przywróceniu wszystkich plików
+pytest exit=0
+.......................                                                  [100%]
+23 passed in 0.02s
+
+cmp coverage_gaps.py: identyczny
+cmp doc_links.py: identyczny
+cmp oracle_rules.py: identyczny
+cmp trace_rules.py: identyczny

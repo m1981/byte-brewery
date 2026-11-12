@@ -409,6 +409,17 @@ Techniki projektowania testów:
 
 **Etap 6 — WSPOLPRACA:** zmiana tylko dokumentu; sprawdzają ją REQ-VCS-209 (odsyłacze i kotwice) i kontrola TRACE.
 
+**Fala 1 planu naprawczego — korpus z zasianymi błędami** (`tests/test_seeded_faults.py`, krok F1.3, PW-17)
+
+Technika: test charakteryzujący z zasianymi błędami (*seeded faults*). Jeden mały sztuczny projekt (SPEC, DESIGN, scenariusze, dokumenty, testy, moduły, rejestr `POKRYCIE.md`, linie wykonane) buduje jeden budowniczy w dwóch wariantach: czystym i z błędami dopisanymi do tych samych plików. Każdy zasiany błąd uruchamia tylko swoją regułę, więc każda reguła ma zgłosić dokładnie swoje błędy, pełnym tekstem. REQ-VCS-207 nie ma błędu do zasiania, bo macierz tylko przedstawia korpus, który oceniają pozostałe reguły (decyzja agenta). Reguły już istniały, więc zamiast czerwonego przebiegu próba mutacyjna: każda reguła po kolei zwraca pusty wynik, a przypadek jej reguły musi oblać na asercji o treści zgłoszeń; 2026-11-12 zabitych 11 z 11 mutantów, bez porażek innych przypadków.
+
+| Test | Wejście | Oczekiwany wynik |
+|---|---|---|
+| `test_ver_vcs_014_seeded_corpus_trips_each_traceability_rule` (parametryzowany po regule REQ-VCS-200–206) | korpus z błędami: DEC zdefiniowane w SPEC i DESIGN; skrót z listą samych numerów i odwołanie do niezdefiniowanego DEC; REQ bez AT, VER i DES; AT bez tagu REQ, VER i DES bez powiązań; test bez ID i test z niezdefiniowanym ID; AT `@confirmed` bez testu; moduł bez linii `Trace:`, z pustą linią i z niezdefiniowanym ID | dokładnie zasiane zgłoszenia danej reguły, pełną treścią |
+| `test_ver_vcs_026_seeded_corpus_trips_each_verification_rule` (parametryzowany po regule REQ-VCS-208–211) | ten sam korpus: testy na REQ ZASTĄPIONE, na DES WYCOFANE i na DES bez drogi do REQ; zepsuty odsyłacz, zepsuta kotwica, plik nieosiągalny; funkcja niewykonana z odwołaniem, bez odwołania i wpis rejestru z nieznaną kategorią; test bez wyroczni i test z pomocnikiem bez wyroczni | jak wyżej |
+| `test_ver_vcs_014_clean_corpus_keeps_each_traceability_rule_silent`, `test_ver_vcs_026_clean_corpus_keeps_each_verification_rule_silent` | korpus czysty: te same pliki bez dopisanych błędów | brak zgłoszeń i ostrzeżeń; dowód, że zgłoszenia w korpusie z błędami nie są szumem |
+| `test_ver_vcs_026_every_rule_has_seeded_faults` | lista reguł korpusu | każda reguła REQ-VCS-200–211 poza REQ-VCS-207 ma co najmniej jeden zasiany błąd |
+
 ## Uruchamianie
 
 | ID | Decyzja | REQ |
