@@ -3,22 +3,18 @@
 from __future__ import annotations
 
 import ast
+import importlib.util
 from pathlib import Path
 
 import pytest
 
 from verification import trace_rules as rules
 from verification.corpus import Corpus, expand_refs, load_corpus
-from verification.doc_sources import check_docs
+from verification.trace_file import TDD_STARTED, expected_matrix, trace_mismatch
 from verification.trace_graph import req_to_tests
-from verification.trace_matrix import render_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS, SRC, TESTS = ROOT / "docs", ROOT / "src" / "vcs_lite", ROOT / "tests"
-
-# DEC-VCS-037: before TDD a confirmed AT without a test is only a warning.
-# Flip to True when TDD starts; from then on a missing test fails.
-TDD_STARTED = True
 
 
 @pytest.fixture(scope="module")
@@ -66,13 +62,10 @@ def test_req_vcs_208_tests_reach_a_live_requirement(corpus):
     _ok(rules.check_208(corpus))
 
 
-def test_req_vcs_207_matrix_is_generated(corpus):
-    warnings = ([] if TDD_STARTED else rules.check_205(corpus)) + check_docs(DOCS).warnings   # DES-VCS-085
-    text = render_matrix(corpus, warnings)
-    target = DOCS / "TRACE.md"
-    if not target.exists() or target.read_text(encoding="utf-8") != text:
-        target.write_text(text, encoding="utf-8")
-    assert "| REQ-VCS-001 |" in target.read_text(encoding="utf-8")
+def test_req_vcs_207_matrix_is_current():
+    """Compares only: a stale or missing docs/TRACE.md fails with the generator command, nothing is written (DEC-VCS-145)."""
+    mismatch = trace_mismatch(ROOT)
+    _ok([mismatch] if mismatch else [])
 
 
 # ---------- the checker on small synthetic documents ----------
@@ -176,6 +169,59 @@ def test_req_vcs_201_checker_resolves_ids_cited_in_the_manual_checklist(tmp_path
     assert "odwołanie do niezdefiniowanego AT-VCS-009 w MANUAL-UI.md" in rules.check_201(c)
 
 
+# ---------- REQ-VCS-207: the matrix is compared by the test and written only by the generator ----------
+
+TOOLS = ROOT / "tools"
+_spec = importlib.util.spec_from_file_location("write_trace", TOOLS / "write_trace.py")
+write_trace = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(write_trace)
+
+
+def _state(path: Path) -> tuple[bytes, int] | None:
+    """Bytes and modification time of a file, None when it is missing: what a check must leave untouched."""
+    return (path.read_bytes(), path.stat().st_mtime_ns) if path.exists() else None
+
+
+@pytest.mark.parametrize("content", [None, "# stara macierz\n"], ids=["missing", "stale"])
+def test_req_vcs_207_stale_or_missing_matrix_fails_without_writing(tmp_path, content):
+    _corpus(tmp_path)
+    trace = tmp_path / "docs" / "TRACE.md"
+    if content is not None:
+        trace.write_text(content, encoding="utf-8")
+    before = _state(trace)
+    mismatch = trace_mismatch(tmp_path)
+    assert mismatch is not None and mismatch.startswith("docs/TRACE.md: REQ-VCS-207: ")
+    assert "python tools/write_trace.py" in mismatch
+    assert ("brak pliku" if content is None else "plik nieaktualny") in mismatch
+    assert _state(trace) == before
+
+
+def test_req_vcs_207_generator_writes_the_matrix_and_is_idempotent(tmp_path, monkeypatch, capsys):
+    _corpus(tmp_path)
+    trace = tmp_path / "docs" / "TRACE.md"
+    assert write_trace.main(["--root", str(tmp_path)]) == 0
+    assert trace.is_file(), "generator nie zapisał docs/TRACE.md"
+    assert trace.read_bytes() == expected_matrix(tmp_path).encode("utf-8")
+    assert "| REQ-VCS-001 |" in trace.read_text(encoding="utf-8")
+    assert trace_mismatch(tmp_path) is None
+    first = _state(trace)
+    monkeypatch.chdir(tmp_path)   # run from the package folder, without --root
+    assert write_trace.main([]) == 0
+    assert _state(trace) == first
+    assert capsys.readouterr().out == "docs/TRACE.md: zapisano\ndocs/TRACE.md: bez zmian\n"
+
+
+@pytest.mark.parametrize("where", ["empty", "absent"])
+def test_des_vcs_040_generator_rejects_invalid_root_with_exit_2(tmp_path, where):
+    root = tmp_path / "root"
+    if where == "empty":
+        root.mkdir()
+    with pytest.raises(SystemExit) as invalid:
+        write_trace.main(["--root", str(root)])
+    assert invalid.value.code == 2
+    assert not (root / "docs").exists()
+
+
 # ---------- REQ-VCS-208: every test reaches a live requirement ----------
 
 SPEC_WITH_TABLE = SPEC.replace("| REQ-VCS-001 | Stage. |", "| REQ-VCS-001 | Stage według T-VCS-01. |") + "## T-VCS-01 — tabela\n\n| a | b |\n"
@@ -227,8 +273,8 @@ def test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204(tmp_path):
 # ---------- architecture of the checker (DES-VCS-082) ----------
 
 VERIFICATION = TESTS / "verification"
-EXPECTED_MODULES = {"corpus.py", "trace_graph.py", "trace_rules.py", "trace_matrix.py", "oracle_rules.py",
-                    "doc_links.py", "doc_sources.py", "coverage_gaps.py", "coverage_data.py"}
+EXPECTED_MODULES = {"corpus.py", "trace_graph.py", "trace_rules.py", "trace_matrix.py", "trace_file.py",
+                    "oracle_rules.py", "doc_links.py", "doc_sources.py", "coverage_gaps.py", "coverage_data.py"}
 FORBIDDEN_ROOTS = ("vcs_lite", "coverage")   # the product is read as text and AST; coverage only as a JSON report
 
 

@@ -1,6 +1,7 @@
 """The text of docs/TRACE.md (REQ-VCS-207): REQ -> design, scenarios, verification, tests, modules and the reverse lists.
 
-Returns text only; the test writes the file. Design: DES-VCS-040, DES-VCS-082.
+Returns text only; trace_file adds the warnings and only tools/write_trace.py writes the file (DEC-VCS-145).
+Design: DES-VCS-040, DES-VCS-082.
 """
 
 from __future__ import annotations
