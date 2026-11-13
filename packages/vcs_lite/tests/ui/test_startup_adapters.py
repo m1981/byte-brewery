@@ -17,7 +17,7 @@ from vcs_lite.ui.keys import DoubleShift
 from vcs_lite.ui.pump import TkPump, tk_later
 
 
-def test_req_vcs_103_settings_default_to_application_support(monkeypatch, tmp_path):
+def test_des_vcs_019_settings_default_to_application_support(monkeypatch, tmp_path):
     monkeypatch.setenv("HOME", str(tmp_path))
     assert main.parse_args([]).settings == tmp_path / "Library" / "Application Support" / "vcs-lite" / "settings.json"
     assert main.parse_args(["--settings", "inne/settings.json"]).settings == Path("inne/settings.json")
@@ -26,6 +26,9 @@ def test_req_vcs_103_settings_default_to_application_support(monkeypatch, tmp_pa
 @pytest.mark.parametrize("answer, still", [("1\n", True), ("0\n", False), ("", False), (OSError("brak"), False),
                                            (subprocess.TimeoutExpired("defaults", 2), False)])
 def test_des_vcs_042_reduce_motion_follows_the_macos_setting(monkeypatch, answer, still):
+    """UI-REFERENCE §8 P4 (adopted by DES-VCS-042): with reduced motion the progress bar is full width, without
+    animation. This reads the macOS setting; what the bar shows with it:
+    `test_des_vcs_042_busy_bar_is_still_and_full_width_with_reduced_motion_and_slides_otherwise`."""
     def defaults(cmd, **_options):
         assert cmd == ["defaults", "read", "com.apple.universalaccess", "reduceMotion"]
         if isinstance(answer, Exception):

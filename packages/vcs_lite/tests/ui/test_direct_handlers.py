@@ -14,9 +14,13 @@ from test_history_panel import ManyCommits
 from test_main_window import root, world  # noqa: F401 - shared fixtures
 from test_search_dialog import shown, type_into  # noqa: F401 - shared fixtures
 from vcs_lite.app.history import HistorySession
+from vcs_lite.ui import theme
+from vcs_lite.ui.history_panel import ROW
 from vcs_lite.ui.main_window import PLACEHOLDER, MainWindow
 from vcs_lite.ui.notes import NotesPanel, NoteStore
 from vcs_lite.ui.widgets import Tooltip
+
+C = theme.COLORS
 
 
 # ---------- history: commit list (DES-VCS-070) ----------
@@ -44,7 +48,7 @@ def test_des_vcs_070_arrow_down_moves_the_commit_selection(commits):
     assert session.selected == 1
 
 
-def test_des_vcs_070_wheel_scrolls_a_long_commit_list(commits):
+def test_req_vcs_045_wheel_scrolls_a_long_commit_list(commits):
     commit_list, _ = commits
     top = commit_list.canvas.canvasy(0)
     commit_list.scroll(-3)
@@ -52,12 +56,36 @@ def test_des_vcs_070_wheel_scrolls_a_long_commit_list(commits):
     assert commit_list.canvas.canvasy(0) > top
 
 
+def commit_backgrounds(commit_list) -> dict[int, str]:
+    """Commit row -> fill of the full-width row background drawn on the canvas (rows without one are left out)."""
+    c = commit_list.canvas
+    found = {}
+    for item in c.find_withtag("all"):     # ids are new after every render, so they are read again each time
+        if c.type(item) == "rectangle":
+            x1, y1, _x2, y2 = c.coords(item)
+            if x1 == 0 and y2 - y1 == ROW:
+                found[int(y1) // ROW] = c.itemcget(item, "fill")
+    return found
+
+
 def test_des_vcs_070_hover_marks_one_commit_and_moves_with_the_pointer(commits):
-    commit_list, _ = commits
-    commit_list._set_hover(2)
-    assert commit_list._hover == 2
-    commit_list._set_hover(3)
-    assert commit_list._hover == 3
+    """UI-REFERENCE §12, commit row: selected `accent_soft`, under the pointer `row_hover`; one row at a time."""
+    commit_list, session = commits
+    canvas = commit_list.canvas
+    assert {"<Motion>", "<Leave>"} <= set(canvas.bind())
+    def move_to(index: int) -> None:                     # what the <Motion> binding does with the event's y
+        commit_list._set_hover(commit_list.index_at(int(index * ROW + ROW / 2 - canvas.canvasy(0))))
+    session.select(0)
+    assert commit_backgrounds(commit_list) == {0: C["accent_soft"]}
+    move_to(2)
+    assert commit_backgrounds(commit_list) == {0: C["accent_soft"], 2: C["row_hover"]}
+    move_to(3)
+    assert commit_backgrounds(commit_list) == {0: C["accent_soft"], 3: C["row_hover"]}
+    move_to(0)                                           # the selected row keeps its own colour
+    assert commit_backgrounds(commit_list) == {0: C["accent_soft"]}
+    move_to(3)
+    commit_list._set_hover(-1)                           # what the <Leave> binding does
+    assert commit_backgrounds(commit_list) == {0: C["accent_soft"]}
 
 
 # ---------- search results (DES-VCS-057) ----------
@@ -79,15 +107,33 @@ def test_des_vcs_057_a_click_selects_the_result_under_the_pointer(results):
     assert results.selected == 1
 
 
+def result_backgrounds(results) -> list[str]:
+    """Fill of each result row's background, in row order, as drawn on the canvas."""
+    c = results.canvas
+    fills = {int(c.coords(item)[1]): c.itemcget(item, "fill")
+             for item in c.find_withtag("row") if c.type(item) == "rectangle"}
+    return [fills[row.top] for row in results.rows()]
+
+
 def test_des_vcs_057_hover_follows_the_pointer_and_leaves(results):
+    """UI-REFERENCE §10, result row: selected `accent_soft`, under the pointer `row_hover`; one row at a time."""
+    assert {"<Motion>", "<Leave>"} <= set(results.canvas.bind())
     rows = results.rows()
-    results.hover(rows[0].top + 5)
-    assert results.hovered == 0
-    results.hover(-1)
-    assert results.hovered == -1
+    assert len(rows) >= 3 and results.selected == 0
+    plain = [C["accent_soft"]] + [C["bg"]] * (len(rows) - 1)
+    assert result_backgrounds(results) == plain
+    results.hover(rows[1].top + 5)                       # what <Motion> does with the event's y
+    assert result_backgrounds(results) == [C["accent_soft"], C["row_hover"]] + [C["bg"]] * (len(rows) - 2)
+    results.hover(rows[2].top + 5)
+    assert result_backgrounds(results) == [C["accent_soft"], C["bg"], C["row_hover"]] + [C["bg"]] * (len(rows) - 3)
+    results.hover(rows[0].top + 5)                       # the selected row keeps its own colour
+    assert result_backgrounds(results) == plain
+    results.hover(rows[2].top + 5)
+    results.hover(-1)                                    # what <Leave> does
+    assert result_backgrounds(results) == plain
 
 
-def test_des_vcs_057_wheel_scrolls_only_a_list_taller_than_its_window(results, monkeypatch):
+def test_req_vcs_045_wheel_scrolls_only_a_result_list_taller_than_its_window(results, monkeypatch):
     """The dialog lives in the hidden window, so its height is set here and the scroll command is recorded."""
     scrolled = []
     monkeypatch.setattr(results.canvas, "yview_scroll", lambda number, what: scrolled.append((number, what)))
