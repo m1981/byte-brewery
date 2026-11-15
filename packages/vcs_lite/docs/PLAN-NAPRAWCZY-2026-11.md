@@ -127,9 +127,9 @@ Jedno źródło stanu planu. Aktualizuje agent główny po sprawdzeniu każdego 
 | F4.1 | 4 | PW-09 | `POKRYCIE.md`: kolumna „Sprawdzone (data, commit)” i odcisk treści funkcji; wpis podejrzany po zmianie | — | — | nie (DEC-VCS-149) | — | wpisy nieaktualne nadal zgłasza T-VCS-02 |
 | F4.2 | 4 | PW-12, PW-13 | Plan testów w DESIGN zamrożony; rozróżnienie celów i praktyk dodatkowych | agent główny | nie | czeka | — | — |
 | F4.3 | 4 | PW-14 | Errata primera | agent główny | nie | czeka | — | — |
-| F5.1 | 5 | PW-04 | Zlecenia `docs/zlecenia/ZL-NNN.md`, osobne drzewo git, narzędzie zakresu i zamrożonych testów (DEC-VCS-151) | agent główny + subagent (Sonnet) | tak dla narzędzia | czeka (po F3.2) | — | wzór: `~/PycharmProjects/mieszkanie/docs/PROCES.md` §8.4–8.5 |
-| F5.2 | 5 | PW-05 | Tag linii bazowej na końcu etapu; lista kontrolna analizy wpływu w WSPOLPRACA (DEC-VCS-152) | agent główny | nie | czeka | — | — |
-| F5.3 | 5 | PW-07, PW-19 | Jeden rejestr spraw i dziennik decyzji; migracja Q, OBS, PW (DEC-VCS-153) | agent główny (Opus), migracja mechaniczna Sonnet | nie: sprawdzana regułami 200–209 | czeka (po F3.2) | — | — |
+| F5.1 | 5 | PW-04 | Zlecenia `docs/zlecenia/ZL-NNN.md`, osobne drzewo git, narzędzie zakresu i zamrożonych testów (DEC-VCS-152) | agent główny + subagent (Sonnet) | tak dla narzędzia | czeka (po F3.2) | — | wzór: `~/PycharmProjects/mieszkanie/docs/PROCES.md` §8.4–8.5 |
+| F5.2 | 5 | PW-05 | Tag linii bazowej na końcu etapu; lista kontrolna analizy wpływu w WSPOLPRACA (DEC-VCS-153) | agent główny | nie | czeka | — | — |
+| F5.3 | 5 | PW-07, PW-19 | Jeden rejestr spraw i dziennik decyzji; migracja Q, OBS, PW (DEC-VCS-154) | agent główny (Opus), migracja mechaniczna Sonnet | nie: sprawdzana regułami 200–209 | czeka (po F3.2) | — | — |
 | F4.4 | 4 | PW-05 | Wersja działającej aplikacji (po decyzji użytkownika) | subagent | tak | czeka na decyzję | — | — |
 
 ## 7. Praca subagentów
