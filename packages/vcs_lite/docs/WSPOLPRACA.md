@@ -70,6 +70,7 @@ flowchart TB
 - **Pokrycie przy zmianie `src/` lub `tests/`** (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141, od 2026-11-12): pełną suitę na kopii indeksu uruchamia [przegląd pokrycia](#przegląd-pokrycia-na-kopii-indeksu) zamiast zwykłego pytest. Kod 3 blokuje commit; lukę rozstrzyga się w tym samym przyroście. Przyrost, który zmienia tylko dokumentację (`docs/`), nie wymaga przeglądu; zmiana samych testów wymaga, bo usunięty test może zostawić funkcję niewykonaną.
 - Nowe wymagania: najpierw commit specyfikacji, potem kod z testami i wygenerowanym TRACE. Naprawa zachowania już wymaganego korzysta z istniejących ID.
 - TDD, nazwy testów od ID, linia `Trace:` w modułach.
+- **ID testu (DEC-VCS-144, DEC-VCS-151):** test nosi ID elementu (REQ, AT albo DES), który opisuje sprawdzane zachowanie tak, że z jego treści da się wyprowadzić oczekiwany wynik; nie ID „najbliższego” elementu ani ogólnego wzorca. Dotyczy zwłaszcza testu zamykającego lukę pokrycia. Gdy żaden element nie opisuje zachowania, test nie powstaje: sprawa trafia do użytkownika (CCIR) z propozycją zdania DES albo REQ, a test dopiero po decyzji. Test sprawdza skutek widoczny dla użytkownika albo wywołującego (np. kolor wiersza na Canvas), nie pole prywatne.
 - Zrzuty robi użytkownik; agent uruchamia okno i porównuje zrzut ze wzorcem.
 
 ## Kontrola aktualności TRACE na kopii indeksu
