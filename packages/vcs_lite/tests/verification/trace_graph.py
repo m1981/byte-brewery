@@ -6,6 +6,7 @@ Shared by the rules and the matrix, so neither depends on the other. Design: DES
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import dataclass, field
 
 from verification.corpus import Corpus, Definition, Scenario, expand_refs, test_id
 
@@ -98,10 +99,29 @@ def covered_reqs(c: Corpus, id_: str) -> set[str]:
     return reqs
 
 
-def req_to_tests(c: Corpus) -> dict[str, set[str]]:
-    out = defaultdict(set)
+@dataclass
+class ReqTests:
+    """Tests of one REQ (REQ-VCS-212): named by the REQ or an AT tagged with it, and named by any other linked ID."""
+
+    direct: set[str] = field(default_factory=set)
+    indirect: set[str] = field(default_factory=set)
+
+
+def _names_req(c: Corpus, id_: str, req: str) -> bool:
+    """The ID is the REQ itself or an AT tagged with it (a direct test, REQ-VCS-212)."""
+    return id_ == req or any(s.at == id_ and req in scenario_reqs(s) for s in c.scenarios)
+
+
+def req_to_tests(c: Corpus) -> dict[str, ReqTests]:
+    out = defaultdict(ReqTests)
     for name, _ in c.tests:
         tid = test_id(name)
         for r in covered_reqs(c, tid) if tid else set():
-            out[r].add(name)
+            (out[r].direct if _names_req(c, tid, r) else out[r].indirect).add(name)
     return out
+
+
+def indirect_only(c: Corpus) -> dict[str, set[str]]:
+    """Live REQs without a direct test but with an indirect one -> those tests (REQ-VCS-212)."""
+    return {r: t.indirect for r, t in req_to_tests(c).items()
+            if is_live_req(c, r) and not t.direct and t.indirect}

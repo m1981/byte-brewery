@@ -11,7 +11,8 @@ import pytest
 from verification import trace_rules as rules
 from verification.corpus import Corpus, expand_refs, load_corpus
 from verification.trace_file import TDD_STARTED, expected_matrix, trace_mismatch
-from verification.trace_graph import req_to_tests
+from verification.trace_graph import indirect_only, req_to_tests
+from verification.trace_matrix import render_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS, SRC, TESTS = ROOT / "docs", ROOT / "src" / "vcs_lite", ROOT / "tests"
@@ -159,7 +160,7 @@ def test_req_vcs_202_checker_reads_status_only_from_description_start(tmp_path):
 def test_req_vcs_207_matrix_links_tests_through_referenced_ids(tmp_path):
     spec = SPEC.replace("| REQ-VCS-001 | Stage. |", "| REQ-VCS-001 | Stage według T-VCS-01. |") + "## T-VCS-01 — tabela\n\n| a | b |\n"
     c = _corpus(tmp_path, spec=spec, tests={"test_s.py": "def test_t_vcs_01_row():\n    pass\n"})
-    assert req_to_tests(c)["REQ-VCS-001"] == {"test_t_vcs_01_row"}
+    assert req_to_tests(c)["REQ-VCS-001"].indirect == {"test_t_vcs_01_row"}
 
 
 def test_req_vcs_201_checker_resolves_ids_cited_in_the_manual_checklist(tmp_path):
@@ -269,6 +270,53 @@ def test_req_vcs_208_checker_leaves_undefined_ids_to_req_vcs_204(tmp_path):
     c = _with_test(tmp_path, "test_des_vcs_099_x")
     assert rules.check_208(c) == []
     assert rules.check_204(c) == ["test_a.py::test_des_vcs_099_x wskazuje niezdefiniowane DES-VCS-099"]
+
+
+# ---------- REQ-VCS-212: direct and indirect tests ----------
+
+SPLIT_TESTS = {"test_a.py": "".join(f"def {n}():\n    pass\n" for n in (
+    "test_req_vcs_001_a",   # the REQ itself: direct
+    "test_at_vcs_001_b",    # @REQ_VCS_001 on the scenario: direct for REQ-VCS-001
+    "test_des_vcs_001_c",   # DES-VCS-001 -> REQ-VCS-001–002: indirect for both
+    "test_ver_vcs_001_d",   # VER-VCS-001 -> REQ-VCS-002: indirect
+    "test_ver_vcs_002_e",   # VER-VCS-002 -> REQ-VCS-003, which is superseded
+))}
+
+
+def _split_corpus(tmp_path) -> Corpus:
+    return _corpus(tmp_path, spec=RETIRED_SPEC, tests=SPLIT_TESTS)
+
+
+def test_req_vcs_212_tests_are_split_into_direct_and_indirect(tmp_path):
+    split = req_to_tests(_split_corpus(tmp_path))
+    assert (split["REQ-VCS-001"].direct, split["REQ-VCS-001"].indirect) == (
+        {"test_req_vcs_001_a", "test_at_vcs_001_b"}, {"test_des_vcs_001_c"})
+    assert (split["REQ-VCS-002"].direct, split["REQ-VCS-002"].indirect) == (
+        set(), {"test_des_vcs_001_c", "test_ver_vcs_001_d"})
+
+
+def test_req_vcs_212_review_lists_live_reqs_with_indirect_tests_only(tmp_path):
+    assert indirect_only(_split_corpus(tmp_path)) == {"REQ-VCS-002": {"test_des_vcs_001_c", "test_ver_vcs_001_d"}}
+
+
+def test_req_vcs_212_matrix_shows_both_columns_and_the_review_section(tmp_path):
+    text = render_matrix(_split_corpus(tmp_path), [])
+    assert "| REQ | DES | AT | VER | Testy bezpośrednie | Testy pośrednie | Moduły |" in text
+    assert "| REQ-VCS-001 | DES-VCS-001 | AT-VCS-001 | — | test_at_vcs_001_b, test_req_vcs_001_a | test_des_vcs_001_c | — |" in text
+    assert "| REQ-VCS-002 | DES-VCS-001 | — | VER-VCS-001 | — | test_des_vcs_001_c, test_ver_vcs_001_d | — |" in text
+    review = text.index("## Do przeglądu: REQ tylko z testami pośrednimi")
+    assert review < text.index("## Ostrzeżenia")
+    assert text[review:].split("\n## ")[0].splitlines()[2:] == [
+        "| REQ | Testy pośrednie |", "|---|---|", "| REQ-VCS-002 | test_des_vcs_001_c, test_ver_vcs_001_d |"]
+
+
+def test_req_vcs_212_review_section_says_none_when_every_req_has_a_direct_test(tmp_path):
+    c = _corpus(tmp_path, tests={"test_a.py": "def test_req_vcs_001_a():\n    pass\ndef test_req_vcs_002_b():\n    pass\n"})
+    assert indirect_only(c) == {}
+    text = render_matrix(c, [])
+    assert "## Do przeglądu: REQ tylko z testami pośrednimi" in text
+    review = text.index("## Do przeglądu: REQ tylko z testami pośrednimi")
+    assert text[review:].split("\n## ")[0].splitlines()[2:] == ["- brak"]
 
 
 # ---------- architecture of the checker (DES-VCS-082) ----------
