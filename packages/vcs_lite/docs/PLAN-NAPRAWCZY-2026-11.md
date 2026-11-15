@@ -122,9 +122,9 @@ Jedno źródło stanu planu. Aktualizuje agent główny po sprawdzeniu każdego 
 | F2.4 | 2 | PW-01, PW-08 | WSPOLPRACA w docelowym kształcie; nagłówek Punktu wznowienia ze wskazaniem dowodu | agent główny | nie | zrobione 2026-11-12 | commit z tym wierszem | WSPOLPRACA: `git write-tree`, `--tree`, trailer w ostatnim akapicie, `check_verified` po commicie, indeks bez cudzych zmian; Punkt wznowienia: stan z trailera, wiersz skrócony do stanu i następnego kroku |
 | F3.1 | 3 | PW-03 | Reguła ID testu w WSPOLPRACA; testy najechania na skutek rysowania; `reduce_motion` — element opisujący albo decyzja użytkownika | agent główny + subagent | tak dla testów najechania (mutant w rysowaniu) | testy zrobione 2026-11-13; reguła w WSPOLPRACA czeka | `589c819` | stare testy przepuściły 9/10 mutantów rysowania, nowe zabiły 10/10; znaleziony błąd paska przy ograniczeniu ruchu (Q-VCS-071); 8 testów bez elementu opisującego — do decyzji (Q-VCS-071) |
 | F3.2 | 3 | PW-06 | TRACE: pokrycie bezpośrednie i pośrednie, REQ tylko z pośrednim do przeglądu (nowe REQ przed kodem) | subagent | tak | czeka | — | — |
-| F3.3 | 3 | PW-04 | Mutanty generowane regułą dla zmienionych funkcji | subagent | tak: na małym module | czeka | — | — |
+| F3.3 | 3 | PW-04 | Mutanty generowane regułą dla zmienionych funkcji | — | — | nie (DEC-VCS-149) | — | ręczna próba mutacyjna przy testach istniejącego zachowania zostaje (§7) |
 | F3.4 | 3 | PW-04 | Pierwsza próbka ludzka (2–3 testy, 1 wpis rejestru) | użytkownik | nie | czeka | — | — |
-| F4.1 | 4 | PW-09 | `POKRYCIE.md`: kolumna „Sprawdzone (data, commit)” i odcisk treści funkcji; wpis podejrzany po zmianie | subagent | tak | czeka | — | — |
+| F4.1 | 4 | PW-09 | `POKRYCIE.md`: kolumna „Sprawdzone (data, commit)” i odcisk treści funkcji; wpis podejrzany po zmianie | — | — | nie (DEC-VCS-149) | — | wpisy nieaktualne nadal zgłasza T-VCS-02 |
 | F4.2 | 4 | PW-12, PW-13 | Plan testów w DESIGN zamrożony; rozróżnienie celów i praktyk dodatkowych | agent główny | nie | czeka | — | — |
 | F4.3 | 4 | PW-14 | Errata primera | agent główny | nie | czeka | — | — |
 | F4.4 | 4 | PW-05 | Wersja działającej aplikacji (po decyzji użytkownika) | subagent | tak | czeka na decyzję | — | — |
@@ -148,3 +148,33 @@ Kroki oznaczone „subagent” wykonuje osobny agent z pełną instrukcją; agen
 3. Dodaje do indeksu wyłącznie pliki kroku, eksportuje kopię i uruchamia na niej przegląd pokrycia (zmiana `src/` lub `tests/`), kontrolę TRACE i kontrolę dokumentów; czyta pełne logi.
 4. Przy testach istniejącego zachowania robi krótką próbę mutacyjną.
 5. Aktualizuje rejestr postępu i robi commit; zgłasza użytkownikowi wynik i sprawy CCIR.
+
+### 7.1 Koszt wykonawców (DEC-VCS-148)
+
+**Gradacja modeli.**
+
+| Klasa zadania | Przykłady | Model |
+|---|---|---|
+| projektowa: nowe REQ/DES, niejednoznaczność, przegląd, ocena ryzyka | F3.2 (nowa reguła macierzy), recenzja | Opus |
+| implementacyjna z gotowym DES i listą testów | narzędzia, reguły, testy według planu | Sonnet |
+| mechaniczna: zmiana nazw, errata, rejestr, uruchomienie skryptu | F4.3, poprawki odsyłaczy | Haiku albo agent główny bez wykonawcy |
+
+Agent główny (weryfikacja, commit, decyzje) zostaje na modelu sesji. Dwie nieudane rundy kontroli w danej klasie podnoszą jej model o jeden poziom.
+
+**Budżet wykonawcy.**
+
+1. Instrukcja do 40 linii: krok, DEC/DES, pliki do zmiany, testy, zakazy; zasady ogólne przez odsyłacz do tego rozdziału, bez powtarzania.
+2. Czytanie zawężone: `grep -n <ID>` i `sed -n <od>,<do>p`; zakaz czytania w całości `SPEC.md`, `DESIGN.md`, `TRACE.md`, `PRZEGLAD-*`, `docs/experiments/` i całych logów (z logu: linie `FAILED`/`E` i ostatnia linia).
+3. Tylko testy dotknięte zmianą; pełną suitę uruchamia agent główny w przeglądzie pokrycia.
+4. Raport do 15 linii: pliki, wynik czerwony/zielony (liczby), mutanty, decyzje, pytania.
+
+**Weryfikacja skuteczności (po naprawach).** W rejestrze §6 każdy krok z wykonawcą dostaje w kolumnie „Dowód” model i liczbę tokenów z powiadomienia o zakończeniu.
+
+| Miara | Punkt odniesienia (F1.1–F3.1, Opus) | Cel |
+|---|---|---|
+| Tokeny wykonawcy na krok | ok. 120–200 tys., średnio ok. 165 tys. | Sonnet ≤ 60 tys., Opus ≤ 100 tys. |
+| Rundy poprawek po kontroli | 0–1 | bez wzrostu (≤ 1) |
+| Bramki jakości | czerwony na asercjach, mutanty, przegląd pokrycia kod 0, `check_verified` kod 0 | bez zmian, wszystkie przy pierwszej kontroli lub po jednej poprawce |
+
+Ocena po trzech krokach w nowym trybie: jeśli cele kosztu są spełnione, a bramki nie — wracamy do wyższego modelu dla tej klasy; jeśli spełnione oba — tryb zostaje.
+

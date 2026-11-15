@@ -11,6 +11,7 @@ Zasady pracy:
 - Commit/push i weryfikacja indeksu: [WSPOLPRACA — Obowiązujące reguły wykonania](WSPOLPRACA.md#obowiązujące-reguły-wykonania).
 - Specyfikacja przed kodem: decyzja (DEC z moim cytatem) → REQ/DES/AT → test, który oblewa z właściwego powodu → kod. Nazwy testów od ID (test_req_vcs_…, test_at_vcs_…, test_des_vcs_…); każdy moduł w src/ ma linię „Trace: …”. Wygląd: najpierw makieta HTML do akceptacji.
 - Testy w ~/PycharmProjects/byte-brewery: .venv/bin/python -m pytest -p no:cacheprovider -q packages/vcs_lite/tests > <scratchpad>/log.txt 2>&1 i czytaj pełny log (nie ucinaj grepem treści błędów). Wynik podawaj z wersją, zakresem i logiem; dobieraj testy do zmiany. Nazwy plików testów muszą być unikalne w całym katalogu tests/.
+- Subagenci według [planu naprawczego §7](PLAN-NAPRAWCZY-2026-11.md#7-praca-subagentów): instrukcja, kontrola, gradacja modeli i budżet tokenów (DEC-VCS-148).
 - Zrzuty robię sam. Po zmianie UI uruchom okno i poproś o zrzut.
 - Aplikacja: /Applications/vcs-lite.app (python tools/make_app.py w packages/vcs_lite; przebudowa tylko przy zmianie logo). Okno do pracy: w byte-brewery `uv run vcs-lite` (moje ustawienia, ~/Library/Application Support/vcs-lite/settings.json; pakiet zainstalowany edytowalnie, więc restart okna wystarcza). Okno do prób: python tools/make_demo.py <pusty folder w scratchpadzie>, potem w packages/vcs_lite: PYTHONPATH=src ../../.venv/bin/python -m vcs_lite.ui.main --settings <folder>/settings.json (w tle).
 
