@@ -92,7 +92,9 @@ Każda fala to osobne przyrosty w zwykłym trybie: decyzja → REQ/DES → test,
 | Dopisek do DEC-VCS-139 po decyzji z fali 0; dosłowne cytaty użytkownika zostają zasadą | PW-07, PW-19 | zapis zmiany przy decyzji |
 | Wersja (commit i znacznik „zmienione lokalnie”) w tytule okna albo w logu przy starcie, po decyzji | PW-05 | identyfikacja ładowanej konfiguracji |
 
-### Fala 5 — zlecenia, linia bazowa i jeden rejestr (DEC-VCS-152–154, po F3.2)
+### Fala 5 — zlecenia, linia bazowa i jeden rejestr (DEC-VCS-152–154, zawężona przez DEC-VCS-156)
+
+Stan po DEC-VCS-156: zlecenia w osobnych drzewach — „nie”; rejestr bez migracji; tag i analiza wpływu przy pierwszej funkcji. Bieżące brzmienie kroków: rejestr postępu §6. Tabela poniżej zachowuje pierwotny zamiar.
 
 Zapożyczenia z procesu projektu mieszkanie (`~/PycharmProjects/mieszkanie/docs/PROCES.md` §3, §4, §8.4–8.5). Wzór służy tylko jako punkt wyjścia: reguły, które przyjmujemy, zapisujemy w dokumentach vcs-lite, żeby zmiana w innym repozytorium ich po cichu nie zmieniała.
 
@@ -131,6 +133,7 @@ Jedno źródło stanu planu. Aktualizuje agent główny po sprawdzeniu każdego 
 | F2.2 | 2 | PW-01, PW-11 | Raport: skrót drzewa indeksu (argument), wersje Pythona, pytest i coverage, podsumowanie pytest | subagent | tak | zrobione 2026-11-12 | commit z tym wierszem (pierwszy z trailerem `Verified`) | DES-VCS-088; `--tree` wymagany, `raport.md` i `trailer.txt` dla kodów 0, 1, 3, 4; czerwone: 28 asercji; mutanty 8/8 |
 | F2.3 | 2 | PW-01 | Trailer `Verified:` i polecenie sprawdzające zgodność skrótu drzewa z commitem | subagent | tak: na repo tymczasowym | zrobione 2026-11-12 | commit z tym wierszem | `tools/check_verified.py` (tylko odczyt gita); czerwone: 14 asercji; mutanty 7/7; na commitach sprzed trailerów — „brak trailera” jako stan wyjściowy |
 | F2.4 | 2 | PW-01, PW-08 | WSPOLPRACA w docelowym kształcie; nagłówek Punktu wznowienia ze wskazaniem dowodu | agent główny | nie | zrobione 2026-11-12 | commit z tym wierszem | WSPOLPRACA: `git write-tree`, `--tree`, trailer w ostatnim akapicie, `check_verified` po commicie, indeks bez cudzych zmian; Punkt wznowienia: stan z trailera, wiersz skrócony do stanu i następnego kroku |
+| F2.5 | 2 | PW-01 (krytyka 2026-11-15) | `coverage_review` sam sprawdza pusty indeks poza przyrostem, zapisuje drzewo i eksportuje kopię; `tools/` w zakresie bramki i `check_verified` (DEC-VCS-156) | agent główny | tak | czeka (następny) | — | — |
 | F3.1 | 3 | PW-03 | Reguła ID testu w WSPOLPRACA; testy najechania na skutek rysowania; `reduce_motion` — element opisujący albo decyzja użytkownika | agent główny + subagent | tak dla testów najechania (mutant w rysowaniu) i paska postępu | zrobione 2026-11-15 | `589c819`, `d2f7ec0`, commit z tym wierszem | stare testy przepuściły 9/10 mutantów rysowania, nowe zabiły 10/10; Q-VCS-071 rozstrzygnięte (DEC-VCS-151): reguła w WSPOLPRACA, DES-VCS-089 (ograniczenie ruchu), DES-VCS-090 (podpowiedź), zdania w DES-VCS-057/060/070, 7 testów przemianowanych; błąd paska postępu przy pierwszej operacji naprawiony (przerysowanie po nadaniu szerokości): test najpierw czerwony (1 px zamiast 972 px), mutant bez przerysowania zabity |
 | F3.2 | 3 | PW-06 | TRACE: pokrycie bezpośrednie i pośrednie, REQ tylko z pośrednim do przeglądu (nowe REQ przed kodem) | agent główny (decyzja agenta 2026-11-15: zmiana na kilkadziesiąt linii, delegacja kosztowałaby więcej niż wykonanie) | tak | zrobione 2026-11-15 | `8386c0b` (REQ-VCS-212), commit z tym wierszem | kolumny „Testy bezpośrednie” i „Testy pośrednie”, sekcja „Do przeglądu”: REQ-VCS-008 i REQ-VCS-103 (61 z 63 obowiązujących REQ ma test bezpośredni) — do próbki F3.4; czerwone: 5 testów na asercjach; mutanty 3/3 |
 | F3.3 | 3 | PW-04 | Mutanty generowane regułą dla zmienionych funkcji | — | — | nie (DEC-VCS-149) | — | ręczna próba mutacyjna przy testach istniejącego zachowania zostaje (§7) |
@@ -138,14 +141,14 @@ Jedno źródło stanu planu. Aktualizuje agent główny po sprawdzeniu każdego 
 | F4.1 | 4 | PW-09 | `POKRYCIE.md`: kolumna „Sprawdzone (data, commit)” i odcisk treści funkcji; wpis podejrzany po zmianie | — | — | nie (DEC-VCS-149) | — | wpisy nieaktualne nadal zgłasza T-VCS-02 |
 | F4.2 | 4 | PW-12, PW-13 | Plan testów w DESIGN zamrożony; rozróżnienie celów i praktyk dodatkowych | agent główny | nie | czeka | — | — |
 | F4.3 | 4 | PW-14 | Errata primera | agent główny | nie | czeka | — | — |
-| F4.4 | 4 | PW-05 | Wersja działającej aplikacji (po decyzji użytkownika) | subagent | tak | czeka na decyzję | — | — |
-| F5.1 | 5 | PW-04 | Zlecenia `docs/zlecenia/ZL-NNN.md`, osobne drzewo git, narzędzie zakresu i zamrożonych testów (DEC-VCS-152) | agent główny + subagent (Sonnet) | tak dla narzędzia | czeka (po F3.2) | — | wzór: `~/PycharmProjects/mieszkanie/docs/PROCES.md` §8.4–8.5 |
-| F5.2 | 5 | PW-05 | Tag linii bazowej na końcu etapu; lista kontrolna analizy wpływu w WSPOLPRACA (DEC-VCS-153) | agent główny | nie | czeka | — | — |
-| F5.3 | 5 | PW-07, PW-19 | Jeden rejestr spraw i dziennik decyzji; migracja Q, OBS, PW (DEC-VCS-154) | agent główny (Opus), migracja mechaniczna Sonnet | nie: sprawdzana regułami 200–209 | czeka (po F3.2) | — | — |
+| F4.4 | 4 | PW-05 | Wersja działającej aplikacji, razem z F5.2 | agent główny | tak | czeka: przy pierwszej funkcji (DEC-VCS-156) | — | — |
+| F5.1 | 5 | PW-04 | Zlecenia `docs/zlecenia/ZL-NNN.md`, osobne drzewo git, narzędzie zakresu (DEC-VCS-152) | — | — | nie (DEC-VCS-156) | — | zamiast tego stała reguła jednej sesji commitującej (DEC-VCS-155); wracamy po incydencie |
+| F5.2 | 5 | PW-05 | Tag linii bazowej na końcu etapu; lista kontrolna analizy wpływu w WSPOLPRACA (DEC-VCS-153); razem z F4.4 | agent główny | nie | czeka: przy pierwszej funkcji (DEC-VCS-156) | — | — |
+| F5.3 | 5 | PW-07, PW-19 | Bez migracji (DEC-VCS-156): stare rejestry Q, OBS, PW zamrożone jako archiwum; jedna tabela „Otwarte” w Punkcie wznowienia; „Historia wznowień” i zamknięte Q do pliku archiwum | agent główny | nie | czeka: po zamknięciu planu | — | — |
 
 ## 7. Praca subagentów
 
-Kroki oznaczone „subagent” wykonuje osobny agent z pełną instrukcją; agent główny nie oddaje weryfikacji — sprawdza wynik i robi commit. Kroki idą kolejno, bo każdy przebieg testów może zmienić `TRACE.md` w kopii roboczej.
+Kroki oznaczone „subagent” wykonuje osobny agent z pełną instrukcją; agent główny nie oddaje weryfikacji — sprawdza wynik i robi commit. Kroki idą kolejno, bo commituje jedna sesja naraz (DEC-VCS-155).
 
 **Instrukcja dla subagenta zawiera zawsze:**
 
