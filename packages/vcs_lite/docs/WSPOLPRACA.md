@@ -6,6 +6,42 @@ Zastępuje regułę promptu startowego „najpierw wypisz pytania”: na starcie
 
 Wspólny język rozmów, makiet i kodu: [SLOWNIK.md](SLOWNIK.md). Dla paneli używamy nazw i oznaczeń A–F zamiast „lewe/prawe okno”.
 
+## Model procesu
+
+Mapa procesu na jednej stronie (DEC-VCS-150): węzeł wskazuje plik, który go opisuje; szczegóły zostają w tych plikach. Linie przerywane to luki śledzone w Q-VCS-070 i kroku F4.4 [planu naprawczego](PLAN-NAPRAWCZY-2026-11.md#6-rejestr-postępu).
+
+```mermaid
+flowchart TB
+    NEED["Potrzeba (NEED)<br/>SPEC.md"] -->|uzasadnia| PROD["Produkt vcs-lite<br/>src/vcs_lite"]
+    REQ["Wymagania REQ / AT<br/>SPEC.md · ACCEPTANCE.feature"] -->|określają wynik| INC["Przyrost = commit<br/>etap · fala planu"]
+    PROD -->|rozwijany przez| INC
+    INC -->|realizowany przez| TASK["Zadanie<br/>Punkt wznowienia · rejestr postępu"]
+    PROC["Proces<br/>WSPOLPRACA · PROMPT-STARTOWY"] -->|organizuje| TASK
+    RULES["Reguły<br/>SLOWNIK · REQ-VCS-200–211 · DES"] -->|określają sposób| TASK
+    USER["Użytkownik<br/>zamiar · decyzje CCIR · próbka"] -->|wyznacza mandat| RUN["Sesja agenta głównego"]
+    RUN -->|zleca w węższym mandacie| SUB["Wykonawca (subagent)<br/>plan §7"]
+    TASK -->|wykonywane w| RUN
+    SRC["Dane źródłowe<br/>zrzuty · UI-REFERENCE · cytaty"] -->|czytane przez| RUN
+    SUB -->|zmienia| WP["Produkty pracy w git<br/>src · tests · docs"]
+    RUN -->|zmienia| WP
+    WP -->|przechodzą| GATE["Bramki<br/>kopia indeksu · przegląd pokrycia · check_verified"]
+    GATE -->|pozostawiają| EV["Dowody<br/>testy · TRACE · raport · Verified"]
+    EV -->|przypięte do wersji| WP
+    EV -->|weryfikują| REQ
+    RUN -->|zgłasza| REG["Rejestr<br/>Q-VCS · OBS · PW"]
+    REG -->|sprawy CCIR| USER
+    USER -->|decyduje z cytatem| DEC["Decyzja DEC<br/>SPEC.md"]
+    RUN -->|decyzja agenta w mandacie| DES["Decyzja agenta<br/>DES"]
+    DEC -->|zamyka| REG
+    EV -->|podstawa| DEC
+    RUN -->|raportuje| VIEW["Raport BLUF<br/>Punkt wznowienia"]
+    VIEW -->|pokazuje| USER
+    TAG["Kamień milowy · tag · wersja w aplikacji"] -.->|brak, PW-05| INC
+    RISK["Rejestr założeń i niezgodności"] -.->|częściowy| REG
+    classDef luka stroke-dasharray:5 3,stroke-width:2px
+    class TAG,RISK luka
+```
+
 ## Zasady
 
 1. **Zamiar użytkownika** to `SPEC.md`, `DESIGN.md`, `ui-reference/` i „Punkt wznowienia”. W ich granicach agent sam ustala szczegóły (nazwy, kształt testów, kolejność drobnych zmian) i zapisuje każdą taką decyzję w dokumentach jako „decyzja agenta”, żeby użytkownik mógł ją później podważyć.
