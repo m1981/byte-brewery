@@ -107,6 +107,23 @@ def test_des_vcs_057_a_click_selects_the_result_under_the_pointer(results):
     assert results.selected == 1
 
 
+def test_des_vcs_057_phrase_field_has_an_accent_ring_only_while_focused(shown):  # noqa: F811
+    """UI-REFERENCE §10, phrase field: outline 1 `control_border`, with focus 2 `accent`. The hidden test window gets
+    no focus events of its own, so the handler is called as its <FocusIn>/<FocusOut> bindings call it."""
+    window, _, _ = shown
+    dialog = window.open_search()
+    assert dialog.phrase_entry.bind("<FocusIn>") and dialog.phrase_entry.bind("<FocusOut>")
+    def outline() -> tuple[str, str]:                    # the ring around the field, then the field's own border
+        return dialog._ring.cget("bg"), dialog._field.cget("highlightbackground")
+    dialog._focus_ring(False)
+    assert outline() == (C["panel"], C["control_border"])
+    dialog._focus_ring(True)
+    assert outline() == (C["accent"], C["accent"])
+    dialog._focus_ring(False)
+    assert outline() == (C["panel"], C["control_border"])
+    dialog.close()
+
+
 def result_backgrounds(results) -> list[str]:
     """Fill of each result row's background, in row order, as drawn on the canvas."""
     c = results.canvas

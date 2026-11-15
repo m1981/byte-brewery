@@ -105,8 +105,8 @@ def test_des_vcs_088_check_reports_each_violation(repo, capsys, case):
 
 def test_des_vcs_088_check_skips_commits_outside_src_and_tests(repo, capsys):
     base = _base(repo)
-    _stage(repo, {f"{PKG}/docs/SPEC.md": "x\n", f"{PKG}/tools/t.py": "x = 1\n"})
-    _commit(repo, CO_AUTHOR)                                    # documents and tools only: skipped
+    _stage(repo, {f"{PKG}/docs/SPEC.md": "x\n", f"{PKG}/README.md": "x\n"})
+    _commit(repo, CO_AUTHOR)                                    # documents only: skipped
     tree = _stage(repo, {f"{PKG}/tests/test_m.py": "def test_x():\n    assert True\n"})
     _commit(repo, _verified(tree), CO_AUTHOR)                   # checked and correct
     _stage(repo, {f"{PKG}/src/vcs_lite/m.py": "x = 1\n"})
@@ -115,6 +115,15 @@ def test_des_vcs_088_check_skips_commits_outside_src_and_tests(repo, capsys):
     _commit(repo)                                               # neither <package>/src/ nor <package>/tests/
     assert _check(capsys, "--range", f"{base}..HEAD", "--repo", str(repo.path)) == (
         1, [f"{unverified}: DES-VCS-088: brak trailera Verified"])
+
+
+def test_des_vcs_088_check_covers_commits_that_change_only_tools(repo, capsys):
+    """DEC-VCS-156: a change of the gate's own tools is reviewed like the product and the tests."""
+    base = _base(repo)
+    _stage(repo, {f"{PKG}/tools/t.py": "x = 1\n"})
+    sha = _commit(repo, CO_AUTHOR)
+    assert _check(capsys, "--range", f"{base}..HEAD", "--repo", str(repo.path)) == (
+        1, [f"{sha}: DES-VCS-088: brak trailera Verified"])
 
 
 def test_des_vcs_088_check_takes_package_paths_from_option(repo, capsys):

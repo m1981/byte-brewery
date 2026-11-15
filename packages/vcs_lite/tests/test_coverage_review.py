@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import platform
+import subprocess
 import sys
 from importlib import metadata
 from pathlib import Path
@@ -76,8 +78,9 @@ class FakeRun:
 
 
 def _main(root: Path, out: Path, run: FakeRun, tree: str = TREE) -> int:
-    return coverage_review.main(["--root", str(root), "--out", str(out), "--version", "abc123", "--tree", tree], run=run,
-                                clock=iter([10.0, 22.5]).__next__)
+    return coverage_review.main(["--root", str(root), "--out", str(out), "--version", "abc123", "--tree", tree,
+                                 "--repo", str(root)], run=run, clock=iter([10.0, 22.5]).__next__,
+                                verify=lambda *_: [])   # the copy check has its own tests on real repositories
 
 
 def _outcome(root: Path, out: Path, run: FakeRun) -> int | str:
@@ -103,9 +106,10 @@ def test_des_vcs_087_exit_codes(root, tmp_path, pytest_code, executed, json_code
 
 def test_des_vcs_087_invalid_arguments_exit_2(root, tmp_path):
     with pytest.raises(SystemExit) as no_root:
-        coverage_review.main(["--out", str(tmp_path / "out"), "--version", "v", "--tree", TREE], run=FakeRun(0, []))
+        coverage_review.main(["--out", str(tmp_path / "out"), "--version", "v", "--tree", TREE, "--repo", str(root)], run=FakeRun(0, []))
     with pytest.raises(SystemExit) as out_inside:
-        coverage_review.main(["--root", str(root), "--out", str(root / "out"), "--version", "v", "--tree", TREE], run=FakeRun(0, []))
+        coverage_review.main(["--root", str(root), "--out", str(root / "out"), "--version", "v", "--tree", TREE, "--repo", str(root)],
+                             run=FakeRun(0, []))
     assert (no_root.value.code, out_inside.value.code) == (2, 2)
 
 
@@ -311,3 +315,108 @@ def test_des_vcs_088_missing_tool_version_is_reported_not_raised(root, tmp_path,
     assert _outcome(root, out, FakeRun(0, ALL_LINES)) == 0
     lines = (out / "raport.md").read_text(encoding="utf-8").splitlines()
     assert "- coverage: brak" in lines and f"- pytest: {metadata.version('pytest')}" in lines
+
+
+# ---------- DES-VCS-088: the copy is checked against the index (DEC-VCS-156), on real repositories ----------
+
+PKG = "packages/vcs_lite"
+PACKAGE_FILES = {f"{PKG}/src/vcs_lite/__init__.py": "", f"{PKG}/src/vcs_lite/m.py": MODULE_TEXT,
+                 f"{PKG}/tests/test_m.py": "from vcs_lite import m\n\ndef test_req_vcs_001_x():\n    assert m.used()\n",
+                 f"{PKG}/docs/POKRYCIE.md": "# R\n\n" + HEADER, f"{PKG}/pyproject.toml": "", f"{PKG}/tools/t.py": "x = 1\n",
+                 "README.md": "poza pakietem\n"}
+
+
+@pytest.fixture
+def exported(repo, tmp_path, monkeypatch):
+    """A repository with the package staged, the index tree, and a copy exported from that index."""
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for rel, text in PACKAGE_FILES.items():
+        repo.write(rel, text)
+    repo.git("add", "-A")
+    tree = repo.git("write-tree").decode().strip()
+    copy = tmp_path / "kopia"
+    repo.git("checkout-index", "--all", f"--prefix={copy}/")
+    return SimpleNamespace(repo=repo, tree=tree, copy=copy, root=copy / PKG)
+
+
+def _review(exported, out: Path, run: FakeRun, **changes) -> int | str:
+    args = {"--root": exported.root, "--out": out, "--version": "v", "--tree": exported.tree, "--repo": exported.repo.path,
+            **changes}
+    return _exit_code(lambda: coverage_review.main([str(x) for pair in args.items() for x in pair], run=run,
+                                                   clock=iter([10.0, 22.5]).__next__))
+
+
+def test_des_vcs_088_copy_equal_to_the_index_is_reviewed(exported, tmp_path):
+    out, run = tmp_path / "out", FakeRun(0, ALL_LINES)
+    assert _review(exported, out, run) == 0
+    assert (out / "trailer.txt").read_text(encoding="utf-8") == f"Verified: coverage_review=0 tests=5 tree={exported.tree}\n"
+    assert exported.repo.git("write-tree").decode().strip() == exported.tree   # the check left the index as it was
+
+
+def _index_changed(exported) -> str:
+    exported.repo.write(f"{PKG}/src/vcs_lite/m.py", MODULE_TEXT + "\nlater = 1\n")
+    exported.repo.git("add", "-A")                       # another session staged something after the export
+    return f"indeks zmienił się po eksporcie: git write-tree daje {exported.repo.git('write-tree').decode().strip()}"
+
+
+def _file_edited_in_copy(exported) -> str:
+    (exported.root / "src" / "vcs_lite" / "m.py").write_text(MODULE_TEXT + "x = 1\n", encoding="utf-8")
+    return f"{PKG}/src/vcs_lite/m.py: treść w kopii różni się od drzewa"
+
+
+def _file_missing_in_copy(exported) -> str:
+    (exported.root / "tools" / "t.py").unlink()
+    return f"{PKG}/tools/t.py: brak pliku w kopii"
+
+
+def _extra_file_in_copy(exported) -> str:
+    (exported.root / "tests" / "test_extra.py").write_text("def test_x():\n    assert True\n", encoding="utf-8")
+    return f"{PKG}/tests/test_extra.py: plik w kopii spoza drzewa"
+
+
+@pytest.mark.parametrize("case", [_index_changed, _file_edited_in_copy, _file_missing_in_copy, _extra_file_in_copy],
+                         ids=lambda case: case.__name__.strip("_"))
+def test_des_vcs_088_copy_differing_from_the_index_stops_with_5_and_no_trailer(exported, tmp_path, case):
+    difference = case(exported)
+    out, run = tmp_path / "out", FakeRun(0, ALL_LINES)
+    assert (_review(exported, out, run), run.calls) == (5, [])            # the suite never starts
+    assert sorted(p.name for p in out.iterdir()) == ["raport.md"]          # no trailer to paste
+    lines = (out / "raport.md").read_text(encoding="utf-8").splitlines()
+    assert f"- Drzewo indeksu: {exported.tree}" in lines
+    assert "- Kopia niezgodna z indeksem: suita nie wystartowała, trailer nie powstał." in lines
+    assert f"- {difference}" in lines
+
+
+def test_des_vcs_088_files_outside_the_package_do_not_count(exported, tmp_path):
+    (exported.copy / "README.md").write_text("zmienione poza pakietem\n", encoding="utf-8")
+    assert _review(exported, tmp_path / "out", FakeRun(0, ALL_LINES)) == 0
+
+
+def test_des_vcs_088_bytecode_written_by_the_tool_itself_does_not_count(exported, tmp_path):
+    """Importing tests/verification of the copy leaves __pycache__ there before the check runs."""
+    cache = exported.root / "tests" / "verification" / "__pycache__"
+    cache.mkdir(parents=True)
+    (cache / "corpus.cpython-312.pyc").write_bytes(b"\0")
+    assert _review(exported, tmp_path / "out", FakeRun(0, ALL_LINES)) == 0
+
+
+def test_des_vcs_088_a_folder_that_is_no_repository_stops_with_5(exported, tmp_path):
+    out, run = tmp_path / "out", FakeRun(0, ALL_LINES)
+    assert (_review(exported, out, run, **{"--repo": tmp_path / "nie-repo"}), run.calls) == (5, [])
+    assert "git write-tree" in (out / "raport.md").read_text(encoding="utf-8")
+
+
+def test_des_vcs_088_report_lists_at_most_20_differences(exported, tmp_path):
+    for n in range(23):
+        (exported.root / "tests" / f"test_extra_{n:02}.py").write_text("x = 1\n", encoding="utf-8")
+    out = tmp_path / "out"
+    assert _review(exported, out, FakeRun(0, ALL_LINES)) == 5
+    lines = (out / "raport.md").read_text(encoding="utf-8").splitlines()
+    assert sum("plik w kopii spoza drzewa" in line for line in lines) == 20
+    assert "- … i 3 kolejnych różnic" in lines
+
+
+def test_des_vcs_088_root_must_end_with_the_package_path(exported, tmp_path):
+    out, run = tmp_path / "out", FakeRun(0, ALL_LINES)
+    assert (_review(exported, out, run, **{"--package": "inny/pakiet"}), run.calls, out.exists()) == (2, [], False)

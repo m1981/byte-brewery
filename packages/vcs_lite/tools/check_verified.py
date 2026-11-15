@@ -2,7 +2,8 @@
 
 Usage:
     python tools/check_verified.py --range <A..B> [--repo <repozytorium>] [--package <ścieżka pakietu>]
-Checks every commit of the range that changes <package>/src/ or <package>/tests/ (paths from the repository root;
+Checks every commit of the range that changes <package>/src/, <package>/tests/ or <package>/tools/ (DEC-VCS-156; paths
+from the repository root;
 default package packages/vcs_lite); other commits are skipped. Each checked commit needs exactly one trailer
 `Verified: coverage_review=<code> tests=<n or ?> tree=<tree>` with coverage_review=0 and the tree of the commit.
 Prints one line per violation, `<short sha>: DES-VCS-088: <description>`, and a count line on stderr.
@@ -22,6 +23,7 @@ from typing import NamedTuple
 
 RULE = "DES-VCS-088"
 DEFAULT_PACKAGE = "packages/vcs_lite"
+CHECKED_FOLDERS = ("src", "tests", "tools")
 VALUE = re.compile(r"coverage_review=(?P<code>-?\d+) tests=(?:\d+|\?) tree=(?P<tree>[0-9a-f]{40}|[0-9a-f]{64})")
 FORMAT = "format:%h%x1f%T%x1f%(trailers:key=Verified,valueonly,unfold,separator=%x1e)"
 
@@ -33,7 +35,7 @@ class Commit(NamedTuple):
 
 
 def violations(commit: Commit) -> list[str]:
-    """What is wrong with the Verified trailer of one commit that changes src/ or tests/; [] when nothing."""
+    """What is wrong with the Verified trailer of one commit that changes src/, tests/ or tools/; [] when nothing."""
     return [f"{commit.short}: {RULE}: {description}" for description in descriptions(commit)]
 
 
@@ -78,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
         if git(args.repo, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{revision}^{{commit}}").returncode != 0:
             parser.error(f"--range: nieznana wersja {revision!r}")
     package = PurePosixPath(args.package)
-    pathspecs = [f":(top){package / 'src'}/", f":(top){package / 'tests'}/"]
+    pathspecs = [f":(top){package / folder}/" for folder in CHECKED_FOLDERS]
     log = git(args.repo, "log", "--reverse", "-z", f"--format={FORMAT}", args.revisions, "--", *pathspecs)
     total = git(args.repo, "rev-list", "--count", args.revisions, "--")
     if log.returncode != 0 or total.returncode != 0:
@@ -88,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     found = [line for commit in commits for line in violations(commit)]
     for line in found:
         print(line)
-    print(f"commity sprawdzone: {len(commits)}, pominięte (bez zmian w {package}/src/ i {package}/tests/): "
+    print(f"commity sprawdzone: {len(commits)}, pominięte (bez zmian w {package}/src/, {package}/tests/ i {package}/tools/): "
           f"{int(total.stdout) - len(commits)}, naruszenia: {len(found)}", file=sys.stderr)
     return 1 if found else 0
 
