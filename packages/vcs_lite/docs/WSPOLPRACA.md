@@ -68,7 +68,7 @@ flowchart TB
 - **Commit i push:** od 2026-10-26 obowiązuje polecenie użytkownika „rob commity po kazdym logicznym przyroscie”. Agent wykonuje commit po logicznym przyroście bez ponownego pytania. Push wykonuje użytkownik albo agent na wyraźne polecenie; zgoda na commit nie obejmuje pushowania. Ta reguła zastępuje dawną zasadę „commity i pushe robi użytkownik”.
 - **Jedna sesja commituje (DEC-VCS-155):** w repozytorium byte-brewery commituje tylko jedna sesja naraz (reguła stała, DEC-VCS-156). Gdy użytkownik prowadzi kilka sesji, wskazuje tę, która commituje; pozostałe czytają, analizują i raportują, ale nie dodają plików do indeksu i nie commitują. Wolne numery ID ustala sesja commitująca na bieżącym HEAD.
 - Dodawaj i commituj tylko jawnie wskazane ścieżki (`git add <ścieżki>`, `git commit -- <ścieżki>`), nigdy cały katalog. Zachowuj niezwiązane zmiany użytkownika w indeksie i kopii roboczej. Przed commitem sprawdź przygotowaną wersję: `git checkout-index --all --prefix=<katalog tymczasowy>/`, dobrane testy w tej kopii, [kontrola aktualności TRACE](#kontrola-aktualności-trace-na-kopii-indeksu) i pełny log wyniku. Dla samej dokumentacji wystarczy kontrola odnośników/treści i istniejące testy śledzenia, bez pełnej suity produktu.
-- **Pokrycie przy zmianie `src/` lub `tests/`** (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141, od 2026-11-12): pełną suitę na kopii indeksu uruchamia [przegląd pokrycia](#przegląd-pokrycia-na-kopii-indeksu) zamiast zwykłego pytest. Kod 3 blokuje commit; lukę rozstrzyga się w tym samym przyroście. Przyrost, który zmienia tylko dokumentację (`docs/`), nie wymaga przeglądu; zmiana samych testów wymaga, bo usunięty test może zostawić funkcję niewykonaną.
+- **Pokrycie przy zmianie `src/`, `tests/` lub `tools/`** (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141, od 2026-11-12; `tools/` od DEC-VCS-156): pełną suitę na kopii indeksu uruchamia [przegląd pokrycia](#przegląd-pokrycia-na-kopii-indeksu) zamiast zwykłego pytest. Kod 3 blokuje commit; lukę rozstrzyga się w tym samym przyroście. Przyrost, który zmienia tylko dokumentację (`docs/`), nie wymaga przeglądu; zmiana samych testów wymaga, bo usunięty test może zostawić funkcję niewykonaną.
 - Nowe wymagania: najpierw commit specyfikacji, potem kod z testami i wygenerowanym TRACE. Naprawa zachowania już wymaganego korzysta z istniejących ID.
 - TDD, nazwy testów od ID, linia `Trace:` w modułach.
 - **ID testu (DEC-VCS-144, DEC-VCS-151):** test nosi ID elementu (REQ, AT albo DES), który opisuje sprawdzane zachowanie tak, że z jego treści da się wyprowadzić oczekiwany wynik; nie ID „najbliższego” elementu ani ogólnego wzorca. Dotyczy zwłaszcza testu zamykającego lukę pokrycia. Gdy żaden element nie opisuje zachowania, test nie powstaje: sprawa trafia do użytkownika (CCIR) z propozycją zdania DES albo REQ, a test dopiero po decyzji. Test sprawdza skutek widoczny dla użytkownika albo wywołującego (np. kolor wiersza na Canvas), nie pole prywatne.
@@ -88,13 +88,13 @@ To kontrola wersji zapisanej i powiązań, nie dowód poprawności zachowania pr
 
 ## Przegląd pokrycia na kopii indeksu
 
-Dla przyrostu, który zmienia `src/` lub `tests/` (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141). Projekt: DES-VCS-086, DES-VCS-087, tabela [T-VCS-02](DESIGN.md#t-vcs-02--rozstrzygnięcie-funkcji-w-analizie-luk); pojęcia: [primer, rozdział 3](PRIMER-WERYFIKACJA.md#3-analiza-pokrycia-strukturalnego-structural-coverage-analysis).
+Dla przyrostu, który zmienia `src/`, `tests/` lub `tools/` (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141, DEC-VCS-156). Projekt: DES-VCS-086, DES-VCS-087, tabela [T-VCS-02](DESIGN.md#t-vcs-02--rozstrzygnięcie-funkcji-w-analizie-luk); pojęcia: [primer, rozdział 3](PRIMER-WERYFIKACJA.md#3-analiza-pokrycia-strukturalnego-structural-coverage-analysis).
 
 1. Przed `git add` sprawdź, że indeks nie zawiera cudzych zmian (`git diff --cached --name-only` pusty); jeśli zawiera, zatrzymaj się i zapytaj użytkownika — skrót drzewa indeksu ma być drzewem commita (decyzja agenta 2026-11-12, DEC-VCS-142). Po dodaniu plików przyrostu w korzeniu repozytorium zapisz `TREE=$(git write-tree)` (nie zmienia indeksu ani gałęzi), potem `git checkout-index --all --prefix=<kopia>/` i uruchom skrypt **z tej samej kopii** (importuje jej `tests/verification`), Pythonem z `.venv` repo głównego, z katalogiem wyników poza kopią; katalog wyników ma nie istnieć albo być pusty (narzędzie nie odczyta wyników poprzedniego przebiegu i niczego nie usuwa):
 
    ```bash
    python <kopia>/packages/vcs_lite/tools/coverage_review.py --root <kopia>/packages/vcs_lite --out <katalog wyników> \
-       --version "<commit bazowy + opis przyrostu>" --tree "$TREE"
+       --version "<commit bazowy + opis przyrostu>" --tree "$TREE" --repo <korzeń repozytorium>
    ```
 
    Skrypt: [tools/coverage_review.py](../tools/coverage_review.py). Wyniki: `pytest.log` (pełny log suity), `coverage-json.log`, `coverage.json`, `raport.md` (z drzewem indeksu, wersjami narzędzi i podsumowaniem pytest), `trailer.txt` (DES-VCS-088). Ten przebieg zastępuje zwykłą pełną suitę i zawiera test aktualności TRACE.
@@ -106,6 +106,7 @@ Dla przyrostu, który zmienia `src/` lub `tests/` (REQ-VCS-210, DEC-VCS-138, DEC
    | 1 | suita niezaliczona | napraw przyczynę według `pytest.log`; luk nie rozstrzygano |
    | 2 | błędne wywołanie, np. `--out` wewnątrz kopii albo niepusty, `--tree` niebędący skrótem drzewa | popraw polecenie; dla niepustego `--out` wskaż nowy katalog |
    | 3 | suita zaliczona, są blokady | rozstrzygnij każdą pozycję niżej, dodaj zmiany do indeksu, wyeksportuj **nową** kopię i powtórz |
+   | 5 | kopia niezgodna z indeksem: indeks zmienił się po `git write-tree` albo plik pakietu w kopii różni się od drzewa; suita nie wystartowała, `trailer.txt` nie powstał | sprawdź, kto zmienił indeks (DEC-VCS-155); zapisz drzewo i wyeksportuj **nową** kopię, powtórz z nowym `--out` |
    | 4 | awaria pomiaru: `coverage json` z kodem ≠ 0, bez `coverage.json` albo z plikiem nieczytelnym | nie commituj; usuń przyczynę według `raport.md` i `coverage-json.log`, powtórz z nowym `--out`; luk nie rozstrzygano |
 
 3. Rozstrzygnięcie pozycji raportu:
