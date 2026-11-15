@@ -65,7 +65,7 @@ def test_des_vcs_043_busy_bar_runs_only_during_an_operation(root, world):  # noq
     assert window.busy_bar.winfo_manager() == "" and not window.busy_animating  # no timer while idle (REQ-VCS-101)
 
 
-def test_des_vcs_043_reduced_motion_shows_a_still_bar_and_stops_cleanly(root, world):  # noqa: F811
+def test_des_vcs_089_reduced_motion_shows_a_still_bar_and_stops_cleanly(root, world):  # noqa: F811
     r = world.repo("alpha")
     r.write("a.py", "a\n"); r.git("add", "a.py")
     model = world.start("alpha")
@@ -86,15 +86,15 @@ def busy_segments(window) -> list[list[float]]:
 
 
 @pytest.mark.parametrize("reduce_motion", [True, False])
-def test_des_vcs_042_busy_bar_is_still_and_full_width_with_reduced_motion_and_slides_otherwise(
+def test_des_vcs_089_busy_bar_is_still_and_full_width_with_reduced_motion_and_slides_otherwise(
         tk_root, world, reduce_motion):  # noqa: F811
-    """UI-REFERENCE §8 P4: a 2 pt bar under the toolbar; a 30 % `accent` segment sliding left to right while an
-    operation runs; with reduced motion the full width, without animation. Reading the macOS setting:
-    `test_des_vcs_042_reduce_motion_follows_the_macos_setting`; no timer while idle and after the operation:
-    `test_des_vcs_043_busy_bar_runs_only_during_an_operation`, `test_des_vcs_043_reduced_motion_shows_a_still_bar_and_stops_cleanly`.
+    """DES-VCS-089 (UI-REFERENCE §8 P4): a 2 pt bar under the toolbar; a 30 % `accent` segment sliding left to right
+    while an operation runs; with reduced motion the full width, without animation, already at the first operation
+    after start. Reading the macOS setting: `test_des_vcs_089_reduce_motion_follows_the_macos_setting`; no timer
+    while idle and after the operation: `test_des_vcs_043_busy_bar_runs_only_during_an_operation`,
+    `test_des_vcs_089_reduced_motion_shows_a_still_bar_and_stops_cleanly`.
 
-    A mapped window, because the bar takes its width from the layout. The bar is measured at the second operation:
-    at the first one it is drawn before it has a width (product fault reported in step F3.1 of the repair plan)."""
+    A mapped window, because the bar takes its width from the layout."""
     r = world.repo("alpha")
     model = world.start("alpha")
     top = tk.Toplevel(tk_root)
@@ -103,14 +103,13 @@ def test_des_vcs_042_busy_bar_is_still_and_full_width_with_reduced_motion_and_sl
     window.pack(fill=tk.BOTH, expand=True)
     world.select("alpha")
     top.update()
-    for name in ("a.py", "b.py"):                       # the first commit only gives the bar its width
-        world.worker.settle()
-        r.write(name, "x\n"); r.git("add", name)
-        model.refresh_all(); world.worker.settle()
-        model.message = f"add {name}"
-        model.commit()
-        assert window.busy_text.cget("text") == "Zapisywanie commita…"
-        top.update()
+    world.worker.settle()
+    r.write("a.py", "x\n"); r.git("add", "a.py")
+    model.refresh_all(); world.worker.settle()
+    model.message = "add a.py"
+    model.commit()                                       # the first operation since the window was built
+    assert window.busy_text.cget("text") == "Zapisywanie commita…"
+    top.update()
     width = window.busy_bar.winfo_width()
     assert width > 100
     [before] = busy_segments(window)

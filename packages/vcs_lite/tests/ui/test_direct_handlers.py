@@ -194,7 +194,7 @@ def anchor(tk_root):
     label.destroy()
 
 
-def test_des_vcs_042_tooltip_waits_then_shows_its_text(anchor):
+def test_des_vcs_090_tooltip_waits_then_shows_its_text(anchor):
     tip = Tooltip(anchor, lambda: "Podpowiedź", follow_pointer=True)
     tip._schedule()
     assert tip._after is not None and tip._tip is None
@@ -205,7 +205,7 @@ def test_des_vcs_042_tooltip_waits_then_shows_its_text(anchor):
     assert tip._tip is None and tip._after is None
 
 
-def test_des_vcs_042_tooltip_moving_pointer_hides_and_waits_again(anchor):
+def test_des_vcs_090_tooltip_moving_pointer_hides_and_waits_again(anchor):
     tip = Tooltip(anchor, lambda: "Podpowiedź", follow_pointer=True)
     tip._show()
     tip._move()
@@ -213,7 +213,7 @@ def test_des_vcs_042_tooltip_moving_pointer_hides_and_waits_again(anchor):
     tip.hide()
 
 
-def test_des_vcs_042_tooltip_without_text_shows_nothing(anchor):
+def test_des_vcs_090_tooltip_without_text_shows_nothing(anchor):
     tip = Tooltip(anchor, lambda: None)
     tip._show()
     assert tip._tip is None

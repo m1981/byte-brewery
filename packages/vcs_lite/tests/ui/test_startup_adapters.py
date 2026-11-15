@@ -25,10 +25,9 @@ def test_des_vcs_019_settings_default_to_application_support(monkeypatch, tmp_pa
 
 @pytest.mark.parametrize("answer, still", [("1\n", True), ("0\n", False), ("", False), (OSError("brak"), False),
                                            (subprocess.TimeoutExpired("defaults", 2), False)])
-def test_des_vcs_042_reduce_motion_follows_the_macos_setting(monkeypatch, answer, still):
-    """UI-REFERENCE §8 P4 (adopted by DES-VCS-042): with reduced motion the progress bar is full width, without
-    animation. This reads the macOS setting; what the bar shows with it:
-    `test_des_vcs_042_busy_bar_is_still_and_full_width_with_reduced_motion_and_slides_otherwise`."""
+def test_des_vcs_089_reduce_motion_follows_the_macos_setting(monkeypatch, answer, still):
+    """DES-VCS-089: `1` turns reduced motion on; any other answer, an error or a timeout leaves it off. What the
+    bar shows with it: `test_des_vcs_089_busy_bar_is_still_and_full_width_with_reduced_motion_and_slides_otherwise`."""
     def defaults(cmd, **_options):
         assert cmd == ["defaults", "read", "com.apple.universalaccess", "reduceMotion"]
         if isinstance(answer, Exception):
@@ -65,7 +64,7 @@ def test_des_vcs_057_double_shift_measures_time_in_monotonic_milliseconds(monkey
 
 
 @pytest.mark.parametrize("tool", ["_diff_tool", "_markdown_tool", "_markdown_reader", "_text_reader"])
-def test_req_vcs_031_default_page_tools_read_the_theme_at_every_opening(tool, tmp_path):
+def test_des_vcs_060_default_page_tools_read_the_theme_at_every_opening(tool, tmp_path):
     """White box on purpose: the default tools are built inside AppModel and only their command shows the theme."""
     model = AppModel(Settings(), git=None, worker=None, confirm=lambda title, message: False)
     page_tool = getattr(model._pages, tool)

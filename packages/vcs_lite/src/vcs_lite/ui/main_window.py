@@ -1,6 +1,6 @@
 """Main window E-01 after the reference: toolbar, repositories, files, commit panel, status bar.
 
-Trace: DES-VCS-078, REQ-VCS-045, DES-VCS-071, REQ-VCS-041, DES-VCS-069, REQ-VCS-036, DEC-VCS-118, DES-VCS-063, REQ-VCS-035, DES-VCS-018, DES-VCS-057, REQ-VCS-033, DEC-VCS-097, REQ-VCS-015, DEC-VCS-059, DES-VCS-022, DES-VCS-024, DES-VCS-026, DES-VCS-045, DES-VCS-042, DES-VCS-043, REQ-VCS-002, REQ-VCS-021, REQ-VCS-022, REQ-VCS-025, REQ-VCS-027, REQ-VCS-031, REQ-VCS-032, DES-VCS-051, DEC-VCS-064, DEC-VCS-083, DEC-VCS-102, DEC-VCS-106, DEC-VCS-107, DEC-VCS-091, DEC-VCS-092, DEC-VCS-068, E-01, E-02
+Trace: DES-VCS-078, REQ-VCS-045, DES-VCS-071, REQ-VCS-041, DES-VCS-069, REQ-VCS-036, DEC-VCS-118, DES-VCS-063, REQ-VCS-035, DES-VCS-018, DES-VCS-057, REQ-VCS-033, DEC-VCS-097, REQ-VCS-015, DEC-VCS-059, DES-VCS-022, DES-VCS-024, DES-VCS-026, DES-VCS-045, DES-VCS-042, DES-VCS-043, DES-VCS-089, REQ-VCS-002, REQ-VCS-021, REQ-VCS-022, REQ-VCS-025, REQ-VCS-027, REQ-VCS-031, REQ-VCS-032, DES-VCS-051, DEC-VCS-064, DEC-VCS-083, DEC-VCS-102, DEC-VCS-106, DEC-VCS-107, DEC-VCS-091, DEC-VCS-092, DEC-VCS-068, E-01, E-02
 """
 
 from __future__ import annotations
@@ -169,6 +169,7 @@ class MainWindow(tk.Frame):
         self.busy_text = theme.label(bar, "busy_text", bg=C["panel"])  # P4
         self.busy_text.pack(side=tk.LEFT, padx=(S["toolbar_gap"], 0))
         self.busy_bar = tk.Canvas(bar, height=S["busy_bar_height"], bg=C["panel"], highlightthickness=0, bd=0)
+        self.busy_bar.bind("<Configure>", lambda _e: self._busy_shown and self._draw_busy())  # placed before sized
         self.refresh_button = button(bar, "⟳ Odśwież", C["panel"], command=self.model.refresh_all)
         self.refresh_button.pack(side=tk.RIGHT)
         button(bar, "Notatki", C["panel"], command=self.toggle_notes).pack(side=tk.RIGHT, padx=6)
@@ -557,19 +558,31 @@ class MainWindow(tk.Frame):
                 self.after_cancel(self._busy_after)
                 self._busy_after = None
 
-    def _animate_busy(self) -> None:
-        """A 30 % segment sliding left to right every 1.2 s; runs only while an operation is in progress."""
+    _BUSY_FRAME_MS = 16
+
+    def _busy_steps(self) -> int:
+        return S["busy_bar_period_ms"] // self._BUSY_FRAME_MS
+
+    def _draw_busy(self) -> None:
+        """The current frame at the bar's current width; a still full-width bar with reduced motion (P4, DES-VCS-089)."""
         c, width = self.busy_bar, max(self.busy_bar.winfo_width(), 1)
         c.delete("all")
-        if self._reduce_motion:  # still, full width (P4)
+        if self._reduce_motion:
             c.create_rectangle(0, 0, width, S["busy_bar_height"], fill=C["accent"], outline="")
             return
-        share, frame_ms = S["busy_bar_share"], 16
-        steps = S["busy_bar_period_ms"] // frame_ms
-        x = (self._busy_phase / steps) * width * (1 + share) - width * share
+        share = S["busy_bar_share"]
+        x = (self._busy_phase / self._busy_steps()) * width * (1 + share) - width * share
         c.create_rectangle(x, 0, x + width * share, S["busy_bar_height"], fill=C["accent"], outline="")
-        self._busy_phase = (self._busy_phase + 1) % steps
-        self._busy_after = self.after(frame_ms, self._animate_busy)
+
+    def _animate_busy(self) -> None:
+        """A 30 % segment sliding left to right every 1.2 s; runs only while an operation is in progress."""
+        self._draw_busy()
+        if not self._reduce_motion:
+            self._busy_after = self.after(self._BUSY_FRAME_MS, self._next_busy_frame)
+
+    def _next_busy_frame(self) -> None:
+        self._busy_phase = (self._busy_phase + 1) % self._busy_steps()  # the phase on screen, redrawn on resize
+        self._animate_busy()
 
     def _render_toolbar(self) -> None:
         self.repo_title.configure(text=self.model.selected or "")

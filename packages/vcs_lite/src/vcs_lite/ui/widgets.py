@@ -1,6 +1,6 @@
 """Small drawn widgets of the reference: rounded pills (chip, badge, kbd) and hover tooltips.
 
-Trace: DES-VCS-079, REQ-VCS-040, DES-VCS-074, REQ-VCS-042, REQ-VCS-043, DES-VCS-042, DES-VCS-051, DES-VCS-057, DEC-VCS-047, DEC-VCS-049, DEC-VCS-071, DEC-VCS-092
+Trace: DES-VCS-079, REQ-VCS-040, DES-VCS-074, REQ-VCS-042, REQ-VCS-043, DES-VCS-042, DES-VCS-051, DES-VCS-057, DES-VCS-090, DEC-VCS-047, DEC-VCS-049, DEC-VCS-071, DEC-VCS-092
 """
 
 from __future__ import annotations
