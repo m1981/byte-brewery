@@ -8,7 +8,7 @@ Wspólny język rozmów, makiet i kodu: [SLOWNIK.md](SLOWNIK.md). Dla paneli uż
 
 ## Model procesu
 
-Mapa procesu na jednej stronie (DEC-VCS-150): węzeł wskazuje plik, który go opisuje; szczegóły zostają w tych plikach. Linie przerywane to luki śledzone w Q-VCS-070 i kroku F4.4 [planu naprawczego](PLAN-NAPRAWCZY-2026-11.md#6-rejestr-postępu).
+Mapa procesu na jednej stronie (DEC-VCS-150): węzeł wskazuje plik, który go opisuje; szczegóły zostają w tych plikach. Linie przerywane to luki do zamknięcia w krokach F5.2, F5.3 i F4.4 [planu naprawczego](PLAN-NAPRAWCZY-2026-11.md#6-rejestr-postępu).
 
 ```mermaid
 flowchart TB
@@ -36,8 +36,8 @@ flowchart TB
     EV -->|podstawa| DEC
     RUN -->|raportuje| VIEW["Raport BLUF<br/>Punkt wznowienia"]
     VIEW -->|pokazuje| USER
-    TAG["Kamień milowy · tag · wersja w aplikacji"] -.->|brak, PW-05| INC
-    RISK["Rejestr założeń i niezgodności"] -.->|częściowy| REG
+    TAG["Kamień milowy · tag · wersja w aplikacji"] -.->|brak: F5.2, F4.4| INC
+    RISK["Rejestr założeń i niezgodności"] -.->|częściowy: F5.3| REG
     classDef luka stroke-dasharray:5 3,stroke-width:2px
     class TAG,RISK luka
 ```
@@ -66,6 +66,7 @@ flowchart TB
 
 - Język polski.
 - **Commit i push:** od 2026-10-26 obowiązuje polecenie użytkownika „rob commity po kazdym logicznym przyroscie”. Agent wykonuje commit po logicznym przyroście bez ponownego pytania. Push wykonuje użytkownik albo agent na wyraźne polecenie; zgoda na commit nie obejmuje pushowania. Ta reguła zastępuje dawną zasadę „commity i pushe robi użytkownik”.
+- **Jedna sesja commituje (DEC-VCS-155):** do wdrożenia F5.1 w repozytorium byte-brewery commituje tylko jedna sesja naraz. Gdy użytkownik prowadzi kilka sesji, wskazuje tę, która commituje; pozostałe czytają, analizują i raportują, ale nie dodają plików do indeksu i nie commitują. Wolne numery ID ustala sesja commitująca na bieżącym HEAD.
 - Dodawaj i commituj tylko jawnie wskazane ścieżki (`git add <ścieżki>`, `git commit -- <ścieżki>`), nigdy cały katalog. Zachowuj niezwiązane zmiany użytkownika w indeksie i kopii roboczej. Przed commitem sprawdź przygotowaną wersję: `git checkout-index --all --prefix=<katalog tymczasowy>/`, dobrane testy w tej kopii, [kontrola aktualności TRACE](#kontrola-aktualności-trace-na-kopii-indeksu) i pełny log wyniku. Dla samej dokumentacji wystarczy kontrola odnośników/treści i istniejące testy śledzenia, bez pełnej suity produktu.
 - **Pokrycie przy zmianie `src/` lub `tests/`** (REQ-VCS-210, DEC-VCS-138, DEC-VCS-141, od 2026-11-12): pełną suitę na kopii indeksu uruchamia [przegląd pokrycia](#przegląd-pokrycia-na-kopii-indeksu) zamiast zwykłego pytest. Kod 3 blokuje commit; lukę rozstrzyga się w tym samym przyroście. Przyrost, który zmienia tylko dokumentację (`docs/`), nie wymaga przeglądu; zmiana samych testów wymaga, bo usunięty test może zostawić funkcję niewykonaną.
 - Nowe wymagania: najpierw commit specyfikacji, potem kod z testami i wygenerowanym TRACE. Naprawa zachowania już wymaganego korzysta z istniejących ID.

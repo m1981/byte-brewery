@@ -92,10 +92,21 @@ Każda fala to osobne przyrosty w zwykłym trybie: decyzja → REQ/DES → test,
 | Dopisek do DEC-VCS-139 po decyzji z fali 0; dosłowne cytaty użytkownika zostają zasadą | PW-07, PW-19 | zapis zmiany przy decyzji |
 | Wersja (commit i znacznik „zmienione lokalnie”) w tytule okna albo w logu przy starcie, po decyzji | PW-05 | identyfikacja ładowanej konfiguracji |
 
+### Fala 5 — zlecenia, linia bazowa i jeden rejestr (DEC-VCS-152–154, po F3.2)
+
+Zapożyczenia z procesu projektu mieszkanie (`~/PycharmProjects/mieszkanie/docs/PROCES.md` §3, §4, §8.4–8.5). Wzór służy tylko jako punkt wyjścia: reguły, które przyjmujemy, zapisujemy w dokumentach vcs-lite, żeby zmiana w innym repozytorium ich po cichu nie zmieniała.
+
+| Krok | Ustalenia | Technika |
+|---|---|---|
+| Zlecenie wykonawcy jako niezmienny plik `docs/zlecenia/ZL-NNN.md`, wykonawca w osobnym drzewie git, narzędzie kontroli zakresu i testów zamrożonych na commicie; po wdrożeniu przestaje obowiązywać DEC-VCS-155 | PW-04 | kontrola konfiguracji zmiany (zakres i linia bazowa zlecenia) |
+| Tag gita jako linia bazowa na końcu etapu; lista kontrolna analizy wpływu w WSPOLPRACA; razem z decyzją o F4.4 | PW-05 | linia bazowa konfiguracji; analiza wpływu zmiany |
+| Jeden rejestr spraw i dziennik decyzji; migracja Q, OBS i PW. Przed migracją propozycja formatu ID i zmian reguł REQ-VCS-200–209 | PW-07, PW-19 | jeden rejestr z cyklem życia pozycji |
+
 ## 4. Kryteria zamknięcia
 
 - Każde ustalenie PW-01 do PW-14 ma rozstrzygnięcie: przyrost z commitem, decyzja „nie” z powodem albo przeniesienie z właścicielem.
 - Ostatni commit zmieniający `src/` lub `tests/` ma trailer `Verified`, a polecenie sprawdzające potwierdza zgodność skrótu drzewa.
+- Kroki fali 5 zrobione albo przeniesione z właścicielem; reguły zleceń i rejestru opisane w dokumentach vcs-lite.
 - Ponowny przegląd tym samym recenzentem, na zakresie od tego planu, nie zgłasza antywzorców o wadze wysokiej.
 
 ## 5. Ryzyka planu
@@ -127,10 +138,10 @@ Jedno źródło stanu planu. Aktualizuje agent główny po sprawdzeniu każdego 
 | F4.1 | 4 | PW-09 | `POKRYCIE.md`: kolumna „Sprawdzone (data, commit)” i odcisk treści funkcji; wpis podejrzany po zmianie | — | — | nie (DEC-VCS-149) | — | wpisy nieaktualne nadal zgłasza T-VCS-02 |
 | F4.2 | 4 | PW-12, PW-13 | Plan testów w DESIGN zamrożony; rozróżnienie celów i praktyk dodatkowych | agent główny | nie | czeka | — | — |
 | F4.3 | 4 | PW-14 | Errata primera | agent główny | nie | czeka | — | — |
+| F4.4 | 4 | PW-05 | Wersja działającej aplikacji (po decyzji użytkownika) | subagent | tak | czeka na decyzję | — | — |
 | F5.1 | 5 | PW-04 | Zlecenia `docs/zlecenia/ZL-NNN.md`, osobne drzewo git, narzędzie zakresu i zamrożonych testów (DEC-VCS-152) | agent główny + subagent (Sonnet) | tak dla narzędzia | czeka (po F3.2) | — | wzór: `~/PycharmProjects/mieszkanie/docs/PROCES.md` §8.4–8.5 |
 | F5.2 | 5 | PW-05 | Tag linii bazowej na końcu etapu; lista kontrolna analizy wpływu w WSPOLPRACA (DEC-VCS-153) | agent główny | nie | czeka | — | — |
 | F5.3 | 5 | PW-07, PW-19 | Jeden rejestr spraw i dziennik decyzji; migracja Q, OBS, PW (DEC-VCS-154) | agent główny (Opus), migracja mechaniczna Sonnet | nie: sprawdzana regułami 200–209 | czeka (po F3.2) | — | — |
-| F4.4 | 4 | PW-05 | Wersja działającej aplikacji (po decyzji użytkownika) | subagent | tak | czeka na decyzję | — | — |
 
 ## 7. Praca subagentów
 
